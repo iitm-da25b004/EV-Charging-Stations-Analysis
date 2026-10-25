@@ -1,0 +1,603 @@
+uid,title,operator,lon,lat,access,capacity,fee,state
+relation/20357586,,Bolt Earth,77.7448798,12.9293344,private,,yes,Karnataka
+way/359699641,,,73.7488124,18.5912547,yes,,,Maharashtra
+way/360242628,,,73.784882,18.5882782,yes,1,,Maharashtra
+way/639223862,,KSEB,76.3467396,9.4254744,,,,Kerala
+node/763446417,,,73.8088593,18.496101,,,,Maharashtra
+way/858680571,E bus Depot,smart city srinagar,74.8770646,34.0382201,,,,Jammu and Kashmir
+node/1024717983,Cycle Kiosk / E-Vehicle Recharge,,79.8100656,12.0010333,,,,Tamil Nadu
+way/1097173824,,,81.862514,25.4161544,permit,,,Uttar Pradesh
+way/1150511285,,Shell,77.7078105,12.9725414,customers,4,no,Karnataka
+way/1150599656,,EV charging station,80.2407412,26.5099261,,,,Uttar Pradesh
+way/1152420782,,Tata Power,73.7476226,18.6165794,yes,2,,Maharashtra
+way/1152421163,,Tata Power,73.7454767,18.6234031,yes,2,,Maharashtra
+way/1152424877,,,73.7807696,18.5994671,yes,1,,Maharashtra
+way/1152427340,,,73.8158088,18.5807735,yes,1,,Maharashtra
+way/1198553894,,Government,76.9460986,8.5086606,yes,,,Kerala
+way/1200990773,,,77.2530636,28.5888756,,4,,Delhi
+way/1215901273,,KSEB,76.319215,9.9629214,yes,4,yes,Kerala
+way/1217492370,,,76.5244079,9.632726,,,,Kerala
+way/1221529119,Shell EV Charging Station,Shell,73.8053923,18.4571766,,,,Maharashtra
+way/1222357597,,,73.73858,18.5794696,private,7,,Maharashtra
+way/1230812469,,TerraCharge,77.3055103,28.6250807,,,,Delhi
+way/1231361851,,KSEB,76.5651977,10.0159012,yes,100,yes,Kerala
+way/1250660872,,O S Overseas,73.9990571,18.4926136,customers,,,Maharashtra
+way/1299079174,,FreshBus Charging Point,78.3333396,17.4048114,private,,,Telangana
+way/1318570394,,,77.2488941,28.5658947,,,,Delhi
+way/1334165085,,Jio BP,77.7024581,12.9517505,,,,Karnataka
+way/1353053241,Jio BP,,77.6601841,13.0878799,,,,Karnataka
+way/1354947073,,ather,76.3407691,10.1229471,yes,,,Kerala
+way/1362135033,,Kerala State Electricity Board,76.5141398,9.5428922,,,,Kerala
+way/1362820338,Urja Charging Station,,74.7937015,13.0089749,,5,,Karnataka
+way/1385715146,,ChargeZone,73.2163384,22.3327298,permissive,2,yes,Gujarat
+way/1385850870,,ChargeZone,73.17047,22.3247522,,60,yes,Gujarat
+way/1387453961,,Kerala State Electricity Board,76.0857412,10.6327721,,,,Kerala
+way/1388052885,,Kerala State Electricity Board,76.2605525,10.6571627,,,,Kerala
+way/1412674423,,EESL,76.3336829,9.6338224,,,,Kerala
+way/1428252016,,Statiq,78.041805,30.3245543,yes,,,Uttarakhand
+way/1453071780,,BESCOM,77.6792437,13.1831753,,,,Karnataka
+way/1476227828,,Nashik Municipal Corporation,73.72786,19.9730341,yes,,,Maharashtra
+way/1478610222,Charj Karo,HLL Infra Tech Services,77.216504,28.6335149,,,,Delhi
+way/1491010012,,Bolt Earth,77.7459842,12.9284786,private,,yes,Karnataka
+way/1491224554,,Bolt Earth,77.7442461,12.9301172,private,,yes,Karnataka
+way/1491224555,,Bolt Earth,77.7463558,12.9321299,private,,yes,Karnataka
+way/1496159597,,Kerala State Electricity Board,75.9558235,11.4440948,customers,,,Kerala
+way/1510242804,,Uplug,74.4053918,16.9459866,yes,60,yes,Maharashtra
+way/1528697596,,,77.3554084,28.5745564,,,,Uttar Pradesh
+way/1531209911,,Shell,80.1654923,12.9221172,,,yes,Tamil Nadu
+way/1536737974,,Indofast Energy,76.8972637,8.5104241,,,,Kerala
+node/2636339970,,tata,83.3107898,17.7085964,yes,50,yes,Andhra Pradesh
+node/3485765661,,BMW,80.6192659,16.511133,yes,20,yes,Andhra Pradesh
+node/3612553734,,,78.4749286,17.3649588,,,,Telangana
+node/4376874204,,PRSANNA,79.3168107,19.9245214,,,,Maharashtra
+node/4376876211,,,79.308204,19.9677547,,,,Maharashtra
+node/4376876214,,INDIAN OILS,79.3164742,19.9584753,,,,Maharashtra
+node/4376877604,,Hindustan petroleum,79.2979527,19.9503234,,,,Maharashtra
+node/4376878409,,,80.568888,25.8275913,,,,Uttar Pradesh
+node/4434163189,Elanthikkara,KSEB,76.2673207,10.1796957,,,,Kerala
+node/4845919917,,Tata power,83.298845,17.7131833,yes,50,yes,Andhra Pradesh
+node/5295274409,,voltran,82.9994147,17.8384022,yes,10,yes,Andhra Pradesh
+node/5295276530,,Ather,82.9998377,17.840483,yes,10,yes,Andhra Pradesh
+node/5305546325,,KPTCL,75.7157248,16.8129246,,,,Karnataka
+node/5694140128,,,77.228418,28.555381,,,,Delhi
+node/6116153836,,PowerUP,73.7719864,18.567214,,,,Maharashtra
+node/6128146875,,,77.1444785,16.8075405,,,,Karnataka
+node/6128170285,,,76.9843397,16.8860925,,,,Karnataka
+node/6305362606,,,79.8007503,12.0045118,,,,Tamil Nadu
+node/6404118987,,Energy Efficiency Services Limited (EESL),77.2219946,28.6336834,,1,,Delhi
+node/6404118988,,Energy Efficiency Services Limited (EESL),77.2218243,28.6336147,,2,,Delhi
+node/6562168075,,,77.099711,28.9311189,,,,Haryana
+node/6757221285,,ZEVFY,88.4239516,26.719541,,,,West Bengal
+node/6761961056,,,77.2202799,28.6341092,,1,,Delhi
+node/6761961057,,Energy Efficiency Services Limited (EESL),77.2208339,28.633798,,1,,Delhi
+node/6769723885,,Solar Powered Charging Station,79.7768883,11.9808709,,,,Tamil Nadu
+node/6798121626,C.S.R. Hospital,tata power,83.3068947,17.706036,yes,5,yes,Andhra Pradesh
+node/6918479540,,,77.2203893,28.5854347,,,,Delhi
+node/6918479558,,,77.2120476,28.587056,,,,Delhi
+node/6961442929,,,77.1934263,28.5865591,,,,Delhi
+node/6961442954,,,77.1934058,28.5866112,,,,Delhi
+node/6988161557,,,77.2206422,28.6342608,,,,Delhi
+node/6988161559,,,77.2209612,28.634276,,,,Delhi
+node/7083796927,,,77.2197325,28.6350123,,,,Delhi
+node/7083916144,,EESL,77.217651,28.6341151,,1,,Delhi
+node/7123744187,,,76.0710605,10.6488315,,,,Kerala
+node/7241502289,,Afzal,73.1020851,17.8029367,,,,Maharashtra
+node/7274257107,,,77.2228545,28.6327684,,1,,Delhi
+node/7333964934,Essar petrol pump,,76.5861987,9.4781662,,,,Kerala
+node/7334004308,Hindhusthan petrolium,,76.5817059,9.4772838,,,,Kerala
+node/7387205059,FCS,,77.3739552,28.6680488,,,,Uttar Pradesh
+node/7387324503,FCS -2,AB,77.3792992,28.6699882,,20,,Uttar Pradesh
+node/7387335133,FCS,,77.3716593,28.6669889,,,,Uttar Pradesh
+node/7554422920,GBU- CHARGING STATION,AB,77.5209704,28.4245314,,,,Uttar Pradesh
+node/7570518867,BISRAKH FCS,AB,77.4453156,28.5747161,,,,Uttar Pradesh
+node/7572304299,BOTANICAL FCS,,77.3343937,28.5651948,,,,Uttar Pradesh
+node/8189928160,,Tata power,83.326209,17.7163716,yes,50,,Andhra Pradesh
+node/8212529301,,tata power,83.3011276,17.710847,yes,50,yes,Andhra Pradesh
+node/8286066651,KSEB charging station,Kerala State Electricity Board,76.5790255,8.8926952,yes,2,yes,Kerala
+node/8836770673,KEL Charging Station,,76.383094,9.9488824,,,,Kerala
+node/8893808042,Electric Vehicle Charging Station,,76.9126537,8.4810673,,,,Kerala
+node/8901628132,ELECTRICITY HOUSE,,78.0735323,27.8943813,,,,Uttar Pradesh
+node/8919501650,Tata Motors True Sai Works FC,Tata Power EZ Charge,78.1260507,11.6828829,customers,25,,Tamil Nadu
+node/8919511936,Zeon Charging Navakkarai,Zeon,76.8624485,10.8559725,yes,50,yes,Tamil Nadu
+node/8948790096,Plug N Go,,77.2936333,28.6214714,,,,Delhi
+node/9096832477,Ather Energy Charging Point,,76.317433,9.9804506,,,,Kerala
+node/9104747115,,,77.2137728,28.5288838,,,,Delhi
+node/9202909866,Ather Charging Grid,Ather Energy,77.6413089,12.975668,yes,8,,Karnataka
+node/9204462345,veev,veev,76.902597,11.3300012,,,yes,Tamil Nadu
+node/9204495608,srt tata ev charging station,tata power,76.9515473,11.022897,,2,yes,Tamil Nadu
+node/9215039103,Fortum EV Charger,Fortum,72.9760606,19.2329576,,1,yes,Maharashtra
+node/9237403818,,,77.2233578,28.630944,,,,Delhi
+node/9237403820,,,77.2230955,28.6310563,,,,Delhi
+node/9252505223,PowerGrid Charging Station,PowerGrid,73.0135121,19.0245243,yes,,yes,Maharashtra
+node/9411828530,,Ather Energy,73.8037729,18.5071941,yes,,yes,Maharashtra
+node/9508125095,Ather Charging Station,Ather Grid,76.9405241,11.1380148,,1,,Tamil Nadu
+node/9524427359,TATA Charging Station,TATA,76.3376442,10.0773023,yes,,,Kerala
+node/9527221544,veev,veev,76.9162515,11.3217865,,2,yes,Tamil Nadu
+node/9527967749,,,77.6204588,13.0415766,,,,Karnataka
+node/9529343817,,,78.0407736,27.2708197,,,,Uttar Pradesh
+node/9684753376,,,77.1977963,28.6040475,,,,Delhi
+node/9684753377,,,77.1977808,28.6040394,,,,Delhi
+node/9684753378,,,77.1977661,28.6040316,,,,Delhi
+node/9717918117,Electric vehicle charging station,,88.3680476,22.5408647,,,,West Bengal
+node/9717920317,Electric vehicle chargeing station,,88.3521064,22.5665448,,,,West Bengal
+node/9717923217,Electric vehicle charging station tata,,88.3495487,22.5475251,,,,West Bengal
+node/9717925317,Electric Vehicle Charging Station,,88.3421409,22.5813902,,,,West Bengal
+node/9739308831,EV Charging station,,76.9697219,9.5798915,,,,Kerala
+node/9739382793,,,77.2547221,28.5483686,,,,Delhi
+node/9739382794,,,77.2545695,28.5482674,,,,Delhi
+node/9739382795,,,77.2547099,28.5483966,,,,Delhi
+node/9740697395,,,75.7769537,31.2197083,,,,Punjab
+node/9780694390,Zeon Charging station,Zeon Network,77.9350619,11.5193364,yes,50,,Tamil Nadu
+node/9780784996,Zeon Charging station,Zeon Network,78.1987759,11.7783495,yes,22,,Tamil Nadu
+node/9793208900,EV Charging Station,,72.1589043,22.4628605,,,,Gujarat
+node/9796873472,,BESCOM,77.6993007,12.9947371,,2,,Karnataka
+node/9811396097,,,77.6389895,12.9775829,yes,,,Karnataka
+node/9837771580,Electric Vehicle Charging Station,Plug Share,85.314143,23.3962613,,,,Jharkhand
+node/9837771581,Electric Vehicle Charging Station,Plug Share,85.3261981,23.371942,,,,Jharkhand
+node/9917415768,,,77.6357561,12.9733967,,,,Karnataka
+node/9917415769,,,77.6357554,12.9733738,,,,Karnataka
+node/9952180939,Autocraft charging,,76.3336507,9.6338138,,,,Kerala
+node/9952802373,,ElectriVa,77.1884585,28.5692695,,,,Delhi
+node/9952802374,,ElectriVa,77.1883649,28.5692799,,,,Delhi
+node/9956403209,Zeon Charging Station,Zeon Network,78.0509746,11.7553892,yes,,,Tamil Nadu
+node/9956542246,Zeon Charging Station,Zeon Network,78.1536802,11.4925016,yes,50,no,Tamil Nadu
+node/9992403939,,,80.2810805,13.1085033,,,,Tamil Nadu
+node/10000890138,,Tata Power,74.1802556,17.273827,yes,4,yes,Maharashtra
+node/10008994593,,,77.290246,28.622372,,,,Delhi
+node/10008994594,,,77.2902508,28.6223602,,,,Delhi
+node/10013758817,,Tata power,73.7831554,18.6111535,,2,yes,Maharashtra
+node/10036499344,,,80.2419487,13.0317217,,,,Tamil Nadu
+node/10048789353,Sai Krupa,Nikol EV,74.2068907,19.3480213,,2,yes,Maharashtra
+node/10049044828,,Car Mall,73.7539002,19.9518444,yes,2,yes,Maharashtra
+node/10050798916,Hotel Sanskruti,Tata Power,73.6802627,19.97183,yes,2,yes,Maharashtra
+node/10053873979,,Laxmi Refreshments,74.1749919,19.3166356,,1,yes,Maharashtra
+node/10055287289,,Shridha,73.9427761,18.9913873,yes,2,yes,Maharashtra
+node/10089151842,,ElectriVa,77.2219126,28.5426954,,4,,Delhi
+node/10097434142,,Bolt,73.8147009,18.5095633,,8,,Maharashtra
+node/10097434143,,Ather Energy,73.781902,18.5105681,,1,,Maharashtra
+node/10097434144,,Ather Energy,73.8496753,18.4844962,,1,yes,Maharashtra
+node/10097460085,,Ather Energy,73.8304638,18.5189771,,,,Maharashtra
+node/10115952217,Electric vehicle charging station,,88.3922575,22.6075228,,,,West Bengal
+node/10115962717,Electric vehicle charging station 20kw &7kw,CESC,88.3674117,22.5093598,,,,West Bengal
+node/10121102748,Indian oil mammoodu,,76.599247,9.4804068,,,,Kerala
+node/10137291010,Zeon Charging,Zeon Network,78.9619166,12.9069204,,50,,Tamil Nadu
+node/10177662896,,,77.6441735,12.9137732,,1,,Karnataka
+node/10178076779,,,77.7076171,13.1973512,,,,Karnataka
+node/10197717353,,,78.2159576,9.9732863,yes,,,Tamil Nadu
+node/10203122676,Statiq Nandagav,Statiq,72.9004606,18.6186752,,,yes,Maharashtra
+node/10205648223,Go e go,,72.8762211,18.6433491,yes,4,yes,Maharashtra
+node/10240014908,,,77.2234733,28.633573,,,,Delhi
+node/10241768254,,,77.2201483,28.5903206,,,,Delhi
+node/10241775591,,,77.2197587,28.5902808,,,,Delhi
+node/10241805232,,,77.2201225,28.5903207,,,,Delhi
+node/10241808063,,,77.2199561,28.5903054,,,,Delhi
+node/10250046452,,Tata,73.806562,18.5536336,yes,2,,Maharashtra
+node/10258816479,,,76.5755312,9.4166463,,,,Kerala
+node/10285005409,Maa Tara Fuel Centre,,87.3612525,25.6536964,,,,Bihar
+node/10285393622,Tata Power,Tata Power,73.1627884,18.9561767,yes,1,,Maharashtra
+node/10285406628,Jio-BP,Jio-BP,73.0796316,19.0874903,yes,2,,Maharashtra
+node/10290789663,,Go Ego,73.7624887,18.5788787,,,,Maharashtra
+node/10293872605,inGO,,77.6078832,12.9712776,,,,Karnataka
+node/10294506356,,Yulu,77.6268299,12.9764825,,,,Karnataka
+node/10553764693,,Tata power,72.858293,19.1597944,,,yes,Maharashtra
+node/10553919109,Electric Vehicle Charging Station,,88.4719544,22.5942498,,,,West Bengal
+node/10553919709,Electric Vehicle Charging Station,,88.4719664,22.5994781,,,,West Bengal
+node/10553919710,Electric Vehicle Charging Station,,88.4908908,22.5845228,,,,West Bengal
+node/10553924809,Mahindra Charging Station,,88.4529998,22.5785223,,,,West Bengal
+node/10553925409,EESL Charging Station,,88.4526568,22.5785173,,,,West Bengal
+node/10553967709,Electric Vehicle Charging Station,,88.4481696,22.5815869,,,,West Bengal
+node/10554039609,Electric Vehicle Charging Station,,88.4418053,22.6606704,,,,West Bengal
+node/10554040909,Electric Vehicle Charging Station,,88.4217376,22.6308074,,,,West Bengal
+node/10564130631,,,77.2267809,28.6003513,,,,Delhi
+node/10564291409,Electric Vehicle Charging Station,,88.4131756,22.6256458,,,,West Bengal
+node/10573903209,,relux,77.600583,11.3021696,,,yes,Tamil Nadu
+node/10576228241,,,77.2229085,28.596925,yes,,,Delhi
+node/10593602327,,,77.0392065,28.4188726,,,,Haryana
+node/10596152553,,relux,77.2845422,11.1824544,,,yes,Tamil Nadu
+node/10609400587,,Electriva,80.3149431,26.4783538,,,yes,Uttar Pradesh
+node/10615755147,,Trimurti Motors,73.7770341,18.5114349,yes,1,,Maharashtra
+node/10617217605,Tata EZ power Charging station,Tata Power,76.3686533,10.2497804,,,,Kerala
+node/10661050413,Electric vehicle charging,,76.5252561,9.5923007,,,,Kerala
+node/10671202586,,Shell,73.7817517,18.5857278,yes,3,yes,Maharashtra
+node/10694479767,,,77.2647745,28.563383,,2,,Delhi
+node/10703875766,,,77.1628441,28.7263595,,,,Delhi
+node/10719100420,,goEgo Charging Station,73.7673099,18.6170757,,1,,Maharashtra
+node/10763275239,Magenta ChargeGrid Charging Station,Magenta Group,77.6158909,12.9154635,,,yes,Karnataka
+node/10778185195,,IOCL,80.5815147,21.3830946,,2,,Madhya Pradesh
+node/10778957417,,,77.1802238,28.7242899,private,,,Delhi
+node/10797010207,,Tata power,73.7548665,18.5998693,,,,Maharashtra
+node/10797010208,,Tata power,73.7548745,18.5995979,,,,Maharashtra
+node/10827297703,,Mahavitaran,73.0075344,19.0671494,yes,,yes,Maharashtra
+node/10830973004,,,77.1263081,32.0855844,no,30,,Himachal Pradesh
+node/10841782157,,Ather Energy,73.7827295,18.5887644,yes,1,yes,Maharashtra
+node/10844985580,,,73.9073489,18.5778315,yes,2,yes,Maharashtra
+node/10870849607,,GoEgo,73.7457888,18.5906635,,,yes,Maharashtra
+node/10905351902,,,77.2195272,28.6342282,,,,Delhi
+node/10908485585,,,77.203949,28.6993047,,,,Delhi
+node/10908485595,,,77.203999,28.6992861,,,,Delhi
+node/10917018646,,Ather grid,76.9637875,11.2870573,,,yes,Tamil Nadu
+node/10922054270,,,77.2199032,28.6315233,,,,Delhi
+node/10948867107,,,77.2349474,28.5404442,,,,Delhi
+node/10978384002,"KSEB Charging station, Kottiyam",Kerala State Electricity Board,76.6688105,8.8664309,yes,,yes,Kerala
+node/11005778506,,Jio pulse,73.8068573,18.5638072,yes,,yes,Maharashtra
+node/11021950303,,Tata power,82.9597409,17.8277665,yes,5,yes,Andhra Pradesh
+node/11021950304,,tata power,82.9600491,17.828448,yes,5,yes,Andhra Pradesh
+node/11030050466,,,77.2369501,28.5715108,,,,Delhi
+node/11030050467,,,77.2369881,28.5715706,,,,Delhi
+node/11033745938,,Tata Power,73.7381716,18.5897559,,2,yes,Maharashtra
+node/11034491772,,,78.0642455,12.6406664,yes,,yes,Tamil Nadu
+node/11052398205,KSEB,,76.8976448,8.601781,,,,Kerala
+node/11083172400,,Charge Karo,77.2455856,28.5443474,,6,,Delhi
+node/11083172401,,Charge Karo,77.2455165,28.5443273,,,,Delhi
+node/11111611044,,KSEB Charging Station,76.4872287,10.5972682,,,,Kerala
+node/11116285790,ATHER Fast Charger,,76.3616989,10.0029987,,,,Kerala
+node/11132023351,,,77.2205342,28.5844378,,,,Delhi
+node/11132025761,,,76.3031193,9.9490802,,,,Kerala
+node/11148213616,,,77.2890724,28.622435,,,yes,Delhi
+node/11157574366,EV Super charging station,,76.6982216,10.7740371,,,,Kerala
+node/11178123519,,Ather,77.5684466,12.9576825,,,,Karnataka
+node/11214889013,Pulse,,77.5978893,12.9805484,,,,Karnataka
+node/11215379064,Ather Grid,,73.8141229,15.6141958,,,,Goa
+node/11217502924,,Westend Mall,73.8069355,18.5623306,yes,5,,Maharashtra
+node/11283405698,Ola Hypercharger,,77.6142725,12.9322172,,4,,Karnataka
+node/11286212936,,BESCOM,77.6102709,12.916907,yes,2,,Karnataka
+node/11288409893,KSEB,,76.2152726,10.3314912,,,,Kerala
+node/11288533005,,,77.2594429,28.5497356,,,,Delhi
+node/11288533006,,,77.2594888,28.5497042,,,,Delhi
+node/11288533008,,,77.2595584,28.5496589,,,,Delhi
+node/11288533010,,,77.2595256,28.5496792,,,,Delhi
+node/11288533011,,,77.2594016,28.5497534,,,,Delhi
+node/11297781805,,Hero Vida,77.597788,12.9710109,,,,Karnataka
+node/11338045964,,Hitachi,77.8950343,29.864049,,,,Uttarakhand
+node/11368545133,,Charge Karo,77.2381099,28.5697606,,,,Delhi
+node/11406900271,,Tata Power,77.2372754,28.6019401,,1,,Delhi
+node/11408768738,,,77.5830855,12.9736666,,,,Karnataka
+node/11414388215,,,77.2343743,28.5508417,,,,Delhi
+node/11414388216,,,77.2343614,28.5508303,,,,Delhi
+node/11421789517,,,77.28703,28.6177007,,,,Delhi
+node/11421789521,,,77.2870367,28.6176864,,,,Delhi
+node/11449177423,,,77.1433393,28.6606575,,,,Delhi
+node/11452082417,,,73.7990514,18.6347952,,,,Maharashtra
+node/11454822427,,,77.2532299,28.6672518,,,,Delhi
+node/11454822430,,,77.2532856,28.6672527,,,,Delhi
+node/11454822431,,,77.2532583,28.667252,,,,Delhi
+node/11463172582,,Honda e:swap,77.614821,12.9302614,,,,Karnataka
+node/11478464616,,,77.2989161,28.6229566,,,,Delhi
+node/11505634206,ather,ather energy,83.3855776,18.0801331,yes,type2,,Andhra Pradesh
+node/11536826351,,jio-bp pulse ev charging station,76.9478415,11.2789059,,,yes,Tamil Nadu
+node/11542817290,,,77.6076884,12.9362684,,,yes,Karnataka
+node/11574632419,Ola Hypercharger,OLA Electric,76.2156115,10.5352175,yes,2,,Kerala
+node/11578223404,,Zeal Energy Services,73.786174,18.4600725,,,,Maharashtra
+node/11601441778,,,77.1562309,28.6531076,,,,Delhi
+node/11601441779,Switch Station,,77.1563495,28.6530158,,,,Delhi
+node/11601441781,,,77.1561984,28.6531276,,,,Delhi
+node/11637354348,,,77.2175045,28.6338798,,,,Delhi
+node/11642004107,,,77.2319249,28.6272979,,,,Delhi
+node/11669054294,,KSEB,77.0613927,10.0696976,,5,,Kerala
+node/11697454694,,,77.2510865,28.5508115,,,,Delhi
+node/11697454712,,,77.2510569,28.5508585,,,,Delhi
+node/11738870963,,,83.4066291,17.9053122,,,,Andhra Pradesh
+node/11748976480,,tata power,83.317447,17.7118163,yes,50,yes,Andhra Pradesh
+node/11771960493,,,77.195939,28.5544887,,,,Delhi
+node/11795617114,,Xicom,77.2196866,28.6286105,,1,,Delhi
+node/11818010038,,Tata,83.3107145,17.7241475,yes,20,yes,Andhra Pradesh
+node/11818587530,GLIDA Charging Station,,77.6760596,13.1831411,,15,yes,Karnataka
+node/11818587531,BluSmart Charging Station,,77.6710546,13.1821565,,24,yes,Karnataka
+node/11821495340,,Charj Karo,77.2085882,28.6799791,,3,,Delhi
+node/11849592981,,ChargeZone,74.0123809,17.6377006,,,yes,Maharashtra
+node/11854233582,Gogate Plaza,Tata Power,74.5291412,15.9287213,,3,yes,Karnataka
+node/11864351274,Tata Power TSS Sirsi,Tata power,74.8415578,14.6243646,yes,4,yes,Karnataka
+node/11871740090,,,77.2245367,28.5649281,,,,Delhi
+node/11873258339,,,77.212758,28.5540272,,,,Delhi
+node/11875814624,Ganpati Smart Point,,77.2080457,28.6775315,,,yes,Delhi
+node/11875926233,,EESL,77.1948236,28.6219707,,4,no,Delhi
+node/11882034350,,,77.2328267,28.5416057,,,,Delhi
+node/11882034351,,,77.2317719,28.5333783,,,,Delhi
+node/11882034353,,,77.2328551,28.541597,,,,Delhi
+node/11891087067,,,77.2547433,28.5483295,,,,Delhi
+node/11891087068,,,77.2547553,28.5482916,,,,Delhi
+node/11898903434,,,76.9033098,30.7448331,,,,Haryana
+node/11902522652,,Okaya,76.3227725,9.9670832,no,,,Kerala
+node/11919269548,,Hyundai,78.1463084,12.5884081,,2,yes,Tamil Nadu
+node/11924865741,,,76.8142379,9.2552998,,,,Kerala
+node/11924937497,,KSEB charging station,76.808217,9.2644997,,16kW,,Kerala
+node/11927677057,Ola Hyper Charger,ChargePoint,77.6236693,12.9337755,yes,2,no,Karnataka
+node/11927677058,Battery Swap,ChargePoint,77.6241904,12.9285835,yes,,,Karnataka
+node/11934109023,Ather Grid,,73.9599198,15.2649717,,,,Goa
+node/11934676233,,,77.2407912,28.586642,,,,Delhi
+node/11936564076,Ather Charging Station,ChargePoint,77.6238461,12.9311453,yes,,no,Karnataka
+node/11962153068,,Colombierlabs,76.3885362,9.9323551,,,,Kerala
+node/11964269550,,KSEB,76.2659936,9.9916932,,,,Kerala
+node/11964269551,,Porsche Destination Charging,76.2643992,9.9876654,,,,Kerala
+node/11964275810,,E Drive Charging Station,76.2712145,9.9905715,,,,Kerala
+node/11964375344,,GOEC,76.4457594,10.1166661,,,,Kerala
+node/11964400670,,,76.3474161,10.099556,,,,Kerala
+node/11964404840,,Exicom,76.3337758,10.0722779,,,,Kerala
+node/11964404990,EVOK Charging Station,,76.3399993,10.0819847,,,,Kerala
+node/11964409805,,KSEB,76.4230504,10.0889338,,,,Kerala
+node/11964604757,,KSEB,76.2210572,10.0334782,,,,Kerala
+node/11964630608,,KSEB,76.2704908,10.0758202,,,,Kerala
+node/11964642849,,GOEC,76.31863,9.9478069,,,,Kerala
+node/11964645149,,EESL,76.2774341,9.9774283,,,,Kerala
+node/11964655417,,EESL,76.2777053,9.9768976,,,,Kerala
+node/11970079921,,,76.3131132,10.0187038,,,,Kerala
+node/11970092378,,,76.3211413,10.0628926,,,,Kerala
+node/11970092379,,,76.3230895,10.0348207,,,,Kerala
+node/11970095292,,EVOK,76.339378,10.0463291,,,,Kerala
+node/11970103073,,,76.306108,10.0153299,,,,Kerala
+node/11970115721,,,76.3274149,9.993494,,,,Kerala
+node/11970662648,,,76.3447159,10.0208814,,,,Kerala
+node/11970671706,,,76.3364536,10.0324149,,,,Kerala
+node/11970686660,,,76.341238,10.0231528,,,,Kerala
+node/11970703533,,,76.3385796,10.0404762,,,,Kerala
+node/11970703598,,,76.3488958,10.0173589,,,,Kerala
+node/11970725379,,,76.3268137,10.0540834,,,,Kerala
+node/11970726776,,,76.334191,10.0215768,,,,Kerala
+node/11982372933,,One Delhi,77.2935572,28.5964138,,,,Delhi
+node/11982458750,,CESL,77.2935572,28.5964138,,,,Delhi
+node/11987023859,BluSmart Charging Station,,77.6630831,13.1776646,,,yes,Karnataka
+node/12002046035,,,77.5812757,12.977855,,,yes,Karnataka
+node/12016136802,,,77.5425776,13.027001,,,,Karnataka
+node/12031201050,Swap Point,Sun Mobility,77.264671,28.5442512,,,,Delhi
+node/12064267225,,,77.2873054,28.6382309,,,,Delhi
+node/12078138004,,,77.5966804,12.9810756,,,,Karnataka
+node/12090459397,,Zeon,77.647312,11.3718054,,120,,Tamil Nadu
+node/12096869239,,HP eCharge EV Charging Station,83.4437435,17.9034473,,,,Andhra Pradesh
+node/12098546110,,Energy Efficiency Services Limited (EESL),77.222004,28.6316265,,2,,Delhi
+node/12100028686,Honda e:swap,Honda e:swap,77.5499059,13.0000143,,,yes,Karnataka
+node/12101733050,,Ola Hypercharger,77.6002473,12.965406,yes,,,Karnataka
+node/12123396312,,Yuma,77.2153259,28.6952457,,,,Delhi
+node/12125802596,Honda e:swap,Honda e:swap,77.6389105,12.9781045,,,yes,Karnataka
+node/12135600916,Bharat Petroleum,KOTPALLIWAR,79.2871566,19.9724104,,,,Maharashtra
+node/12169023077,Battery Swapping Station,,77.5563647,12.8894274,,,,Karnataka
+node/12181413140,,Zeon Charging,76.5424575,9.4552131,yes,,,Kerala
+node/12183518228,KSEB EV Charging Station,,75.9471268,10.7727816,,,,Kerala
+node/12192527479,,Statiq,77.1860742,28.5133039,,,yes,Delhi
+node/12192684763,Ather charger,,78.2138537,12.3323233,,,,Tamil Nadu
+node/12196467738,,Battery Smart,77.2067275,28.688648,,3,yes,Delhi
+node/12197027554,,Ather,76.6377821,10.7702552,private,,,Kerala
+node/12224096371,,,77.7360648,10.163392,,,yes,Tamil Nadu
+node/12327155403,EV Point,,76.2975931,10.3806893,,,,Kerala
+node/12334310661,,kazam,73.7941778,18.4979616,,,,Maharashtra
+node/12350373268,,EV Dock,73.734433,18.5857921,customers,,yes,Maharashtra
+node/12350440058,,Shell,73.7410354,18.5907601,customers,30 kw,yes,Maharashtra
+node/12350467611,,Bijlify,73.7368921,18.5781719,customers,20 kw,yes,Maharashtra
+node/12352455245,,,77.316582,28.6492602,,,,Delhi
+node/12410120832,,ElectriGo,76.2941177,9.9647636,,2,,Kerala
+node/12431364584,Ather Grid,,88.2663931,27.0402782,,,,West Bengal
+node/12432219066,,Shell,77.702793,13.1543775,unknown,41,,Karnataka
+node/12439001141,VoltronEV,,80.5667983,16.5580075,,,yes,Andhra Pradesh
+node/12450672051,,Ola fast charger,75.9472621,10.7292683,,3,no,Kerala
+node/12458871181,,Statiq,73.8070465,18.5638929,yes,60,yes,Maharashtra
+node/12468474654,,Zeon Charging,80.1977797,12.6245373,yes,22kw,,Tamil Nadu
+node/12468514473,,Minooki Mobility,80.2004767,12.6430987,yes,,,Tamil Nadu
+node/12468546310,,Chargezone,80.1706767,12.6133518,yes,60kw,,Tamil Nadu
+node/12470580711,Super Hub EV Charging Hub,,79.662529,12.2401178,,,,Tamil Nadu
+node/12473454969,,Bijlify,73.8410529,18.5228186,yes,,yes,Maharashtra
+node/12492566397,Honda e:swap,Honda e:swap,77.5802162,12.9383537,,,yes,Karnataka
+node/12492581619,Honda e:swap,Honda e:swap,77.5805052,12.9217078,,,yes,Karnataka
+node/12509386001,Electric vehicle charging station,,76.3476112,9.9489443,,,,Kerala
+node/12519643346,Honda e:swap,Honda e:swap,77.533757,13.0330528,,,yes,Karnataka
+node/12534145133,Honda e:swap,,77.7043141,12.993427,,,,Karnataka
+node/12534184756,Honda e:swap,,77.7043141,12.993427,,,,Karnataka
+node/12550935042,,ChargeMOD,76.2439317,9.9657227,,,,Kerala
+node/12595513176,,,78.2392668,29.1437683,,,,Uttar Pradesh
+node/12596454002,,Ather energy,83.0032971,25.2815281,yes,3,,Uttar Pradesh
+node/12596574170,,Electric Vehicle Charging Station,77.3000898,28.6622203,,,,Delhi
+node/12624560446,,eesl,80.261572,13.0791255,,60,no,Tamil Nadu
+node/12647193426,,Yuma,77.0429824,28.5910595,,,,Delhi
+node/12672890507,,,77.2331036,28.5904687,,,yes,Delhi
+node/12679343545,,Necell,72.6662988,23.2297636,yes,,yes,Gujarat
+node/12788139581,Honda e:swap,Honda e:swap,77.6156891,12.9861844,,,yes,Karnataka
+node/12791449753,,Jio Bp,76.6647262,10.7736633,,,yes,Kerala
+node/12793391154,,go ec,78.0502782,11.7410487,,,yes,Tamil Nadu
+node/12811975823,,Okaya,77.2427016,28.5679245,,,,Delhi
+node/12823839873,,,77.3056013,28.6251684,,,,Delhi
+node/12828589994,,Esygo,76.65726,10.7719508,,30,,Kerala
+node/12864701235,,,83.2965766,17.7021023,,,,Andhra Pradesh
+node/12880786515,,Jio BP Pulse,88.472598,22.5682609,unknown,,,West Bengal
+node/12894372007,,,77.2449181,28.6112384,,,,Delhi
+node/12901933482,,,77.226213,28.5875463,,,,Delhi
+node/12901933483,,,77.226218,28.58752,,,,Delhi
+node/12903526837,,Yuma,77.2390952,28.5810704,,,,Delhi
+node/12918480635,,,79.0819574,21.22498,,1,,Maharashtra
+node/12946107084,,Hero Electric Charging Station,88.309999,22.4701255,,,,West Bengal
+node/12968864355,,,77.6929133,13.020096,private,,yes,Karnataka
+node/12972970667,,,77.1883978,28.5793023,,,,Delhi
+node/12973875562,,,77.0813217,28.5613597,no,,,Delhi
+node/12982255490,,êpump,77.7471967,12.9421168,,1,,Karnataka
+node/12990861171,,TGRedCo,78.3499994,17.4943813,yes,1,,Telangana
+node/12993620112,,Électricité de France,80.7204214,16.5094737,,,,Andhra Pradesh
+node/13040660047,,,76.2276618,10.5220574,,,yes,Kerala
+node/13110034737,,BAAZ,77.205345,28.6856903,,,yes,Delhi
+node/13110034738,,Charj Karo,77.2053595,28.6857175,,,yes,Delhi
+node/13124549208,,Jio-bp,72.9525828,26.2382501,yes,,yes,Rajasthan
+node/13138300765,,,88.7206674,26.521324,,,yes,West Bengal
+node/13152054327,,,88.415126,26.725708,,,yes,West Bengal
+node/13152066443,,,88.5404974,26.5715619,,,yes,West Bengal
+node/13164715323,,,77.7195645,29.5247059,,,,Uttar Pradesh
+node/13172547338,,TATA,85.350754,23.3712794,,,,Jharkhand
+node/13198115513,,,77.6637027,13.1778318,,,,Karnataka
+node/13208141191,,Nuego,79.5216444,17.1658504,private,,,Telangana
+node/13238855163,,Glida,76.7885149,12.9662557,yes,,yes,Karnataka
+node/13243279486,,,77.0956185,28.4600091,,2,,Haryana
+node/13244932408,,Nayara,75.131832,20.002346,,,,Maharashtra
+node/13245932038,,,77.0912527,28.4951713,,4,,Haryana
+node/13246292161,,Drive,75.4208946,19.8655711,,,,Maharashtra
+node/13246305030,,Drive,75.6074145,19.8690962,,,,Maharashtra
+node/13246707689,,Mercedes-Benz,77.0956771,28.4601725,,4,,Haryana
+node/13249124236,,Exiom Charging Station,76.2794738,10.7731122,,,,Kerala
+node/13276174617,,Ather Grid,76.8561732,9.0712255,,,,Kerala
+node/13277046524,Honda e:swap,Honda e:swap,77.5497316,13.0235213,,12,yes,Karnataka
+node/13277046525,Honda e:swap,Honda e:swap,77.5497115,13.0235317,,12,yes,Karnataka
+node/13289292621,,,77.6738012,13.1824621,,2,,Karnataka
+node/13289292622,,,77.6808688,13.1842301,,,,Karnataka
+node/13294609048,,,77.2413624,28.587169,,,,Delhi
+node/13300936973,,,77.0880137,28.4952305,,2,,Haryana
+node/13314245144,,Tata power,83.3029208,17.7000535,yes,4,yes,Andhra Pradesh
+node/13351067902,,,77.2871601,28.6185254,,,,Delhi
+node/13442312863,,,88.6902787,26.535092,yes,,yes,West Bengal
+node/13506982427,Ather Grid Charging station,Ather energy,84.8749989,19.3242434,yes,3,yes,Odisha
+node/13516555501,ചാർജ് മോഡ്,KSEB,76.4549754,9.2814528,,,,Kerala
+node/13537485378,Ather Grid 6kW,Ather energy,85.8246467,20.2965484,yes,6,yes,Odisha
+node/13556517113,EZYGO,EZYGO,76.6561304,10.7844884,,60,yes,Kerala
+node/13566426890,,Sun Mobility,77.6869647,13.0001758,,,,Karnataka
+node/13586349702,,EVOK ( Electric Vehicle Owners Kerala ),76.1424753,10.4315979,,,,Kerala
+node/13589225004,Hyundai EV Charging Station,Hyundai,78.4346233,12.3574005,yes,2,yes,Tamil Nadu
+node/13593376578,,,76.3203607,9.490134,,,,Kerala
+node/13609193888,,Indian Oil,76.4870945,10.1168975,,,,Kerala
+node/13619600201,,,80.273731,13.0433272,,,,Tamil Nadu
+node/13624573647,,EESL,77.2326653,28.5564985,,1,yes,Delhi
+node/13624573656,,EESL,77.2326631,28.5564627,,1,yes,Delhi
+node/13625197611,,,77.3303554,12.765215,,,,Karnataka
+node/13626520058,,,88.3785356,26.7700686,,,yes,West Bengal
+node/13629431945,,,72.8046553,18.9048855,permissive,,,Maharashtra
+node/13632992904,,Honda e:swap,77.2332995,28.6253953,,,,Delhi
+node/13632992905,,Yuma,77.2331692,28.625397,,,,Delhi
+node/13633628620,,Ather,77.2092134,28.6915005,,,yes,Delhi
+node/13639965597,,tata power,83.3029199,17.7000601,yes,4,yes,Andhra Pradesh
+node/13639989058,,,83.2922641,17.6935649,,,,Andhra Pradesh
+node/13639995467,,ather energy,83.3855754,18.0801417,yes,type2,,Andhra Pradesh
+node/13640015379,,tata power,83.3011869,17.7106183,yes,5,yes,Andhra Pradesh
+node/13640131586,,,83.4064333,18.0390176,,,,Andhra Pradesh
+node/13640131587,,rama chandra agencies,83.4064315,18.0390223,yes,type120kw,,Andhra Pradesh
+node/13640142200,,ather energy,83.5249789,18.2791114,yes,,,Andhra Pradesh
+node/13640389831,,Zeon,83.3071947,17.7269954,yes,20,yes,Andhra Pradesh
+node/13640768575,,EVRE,80.6188172,16.5112068,yes,20,yes,Andhra Pradesh
+node/13640776732,,Ather grid,80.615821,16.5070863,yes,50,yes,Andhra Pradesh
+node/13668832204,,,70.889677,26.9451215,,,,Rajasthan
+node/13688377301,Tesla Supercharger,Tesla,77.1218893,28.5515313,yes,,yes,Delhi
+node/13688377501,Tesla Supercharger,Tesla,77.0368971,28.42597,yes,4,yes,Haryana
+node/13688398004,,,77.121598,28.5515415,yes,,yes,Delhi
+node/13688398203,,,77.0367783,28.4261625,yes,,yes,Haryana
+node/13737444601,,Infopark,76.3647003,10.0083095,,,,Kerala
+node/13746020730,,,77.2044503,28.5694639,,,,Delhi
+node/13746020743,,Yuma,77.1950119,28.5466296,,,,Delhi
+node/13757728976,,,77.1796965,28.5805655,,,,Delhi
+node/13775144001,,Zeon,77.7453537,11.4470857,,,,Tamil Nadu
+node/13775144101,,Zeon,77.7451856,11.4469901,,,,Tamil Nadu
+node/13775144302,,Ather Grid,77.7453455,11.4470328,,,,Tamil Nadu
+node/13786947403,,Magenta,74.4013203,17.2296337,,1,,Maharashtra
+node/13800324487,,,77.2046077,28.5962686,,,,Delhi
+node/13805934243,,Uplug,74.4053945,16.9460013,yes,60,yes,Maharashtra
+node/13805934247,,,74.4053213,16.9460728,,,,Maharashtra
+node/13807361239,,,77.1793725,28.5805088,,,,Delhi
+node/13820100532,,Vida,77.232144,28.5592932,,,,Delhi
+node/13821901602,Shri Datt Smart EV Charging Station,Shri Datt Smart EV Charging Station,72.4086733,24.1342185,,,,Gujarat
+node/13857810662,,Bharat Petroleum,79.6113871,12.1640693,,,yes,Tamil Nadu
+node/13864933927,,,74.0356876,15.1124745,,,,Goa
+node/13890311968,IGL EV charging station,,77.229278,28.5899305,,,,Delhi
+node/13913881928,,,75.8363276,22.7217837,,,,Madhya Pradesh
+node/13917513464,,,75.8759735,22.7157725,,,,Madhya Pradesh
+node/13917515273,,,75.8816036,22.7251301,,,,Madhya Pradesh
+node/13919645475,,,76.8760406,23.1027843,,,,Madhya Pradesh
+node/13931872808,,,77.333309,28.5641298,,,,Uttar Pradesh
+node/13952066560,,,77.7557237,27.5495366,,,,Uttar Pradesh
+node/13952067947,,,77.7553038,27.5495279,,1,,Uttar Pradesh
+node/13955464891,,Tata,77.5517525,28.3190968,,6,,Uttar Pradesh
+node/13955495821,,,77.5515785,28.3189147,,1,,Uttar Pradesh
+node/13957568498,,,78.1141208,27.203849,,,,Uttar Pradesh
+node/13961992931,,Adani,78.2727739,27.0572006,,,,Uttar Pradesh
+node/13962501791,,GOEC Charging Station,76.3364986,10.0355871,yes,30,no,Kerala
+node/13969467531,,ElectriVa,77.1852904,28.5698471,,,,Delhi
+node/13969467543,,,77.1651098,28.5694049,,,,Delhi
+node/13969665737,EV Charging,,79.7969919,11.941349,,,,Puducherry
+node/13982741917,,Yuma,77.2312484,28.5610466,,,,Delhi
+node/13982895901,,Switch Delhi,77.069508,28.576123,,,,Delhi
+node/13990548253,,,76.8662104,8.578671,,,,Kerala
+node/13992548532,Zeon,,76.2589869,10.5126417,yes,,yes,Kerala
+node/13995333421,EV charging station,,78.794014,10.0854803,,,,Tamil Nadu
+node/13996697111,,,92.9832015,12.040732,,,,Andaman and Nicobar
+node/13997229280,Maha,,77.0271035,8.4343849,,,,Kerala
+node/13997784674,,,77.2214679,28.5688051,,,,Delhi
+node/13999844990,,ElectriVa,77.2195292,28.5686034,,,,Delhi
+node/13999844996,,Yuma,77.2204883,28.5686067,,,,Delhi
+node/14000305693,Plug pe,,78.794115,10.089479,,2,,Tamil Nadu
+node/14000325470,,Ather,76.3735427,10.2405182,,,,Kerala
+node/14000397140,,GO EC,76.3233259,10.0323811,,,,Kerala
+node/14000450128,,Daffodils,76.323341,10.0320751,,,,Kerala
+node/14001726782,vida charging station,vida,77.0145419,11.0540118,,2,yes,Tamil Nadu
+node/14002814701,,,75.8019461,11.2408331,,,,Kerala
+node/14005707553,Yash Square GOEC Electric Vehicle (Car) Charging Station 2x60 KW CCS2,,76.3727711,10.1105981,,,,Kerala
+node/14016861905,,,77.2204289,28.584619,,,,Delhi
+node/14017165298,,Glida,77.2235189,28.5680604,,2,yes,Delhi
+node/14017179737,,Reliable Charge,77.2511763,28.5827644,,,yes,Delhi
+node/14017179749,,,77.2502725,28.5838252,,,,Delhi
+node/14017179796,,Honda,77.2400299,28.564806,,,,Delhi
+node/14017751400,,,77.2578799,28.5719035,,,,Delhi
+node/14017793416,,,77.2205477,28.5685287,,,,Delhi
+node/14027946995,Ather Grid Charging station,Ather Energy,77.0027863,11.0792591,,2,yes,Tamil Nadu
+node/14028005231,Ather Grid Charging station,Ather Energy,77.0080344,11.074846,,3.3,yes,Tamil Nadu
+node/14028012667,Ather Grid Charging station,Ather Energy,77.0154671,11.0957151,,2,yes,Tamil Nadu
+node/14028047524,Ather Grid Charging station,Ather Energy,76.9933971,11.0809332,,2,yes,Tamil Nadu
+node/14028054151,Ather Grid Charging station,Ather Energy,76.9852954,11.0733347,,2,yes,Tamil Nadu
+node/14028521564,Ather Grid Charging station,Ather Energy,77.011191,11.0250065,,2,yes,Tamil Nadu
+node/14028540743,vida charging station,vida,76.9788275,11.0253086,,2,yes,Tamil Nadu
+node/14029112723,,,77.2209605,28.5805091,,,,Delhi
+node/14038442342,Ather Grid Charging station,Ather Energy,76.9468752,11.0462531,,1,yes,Tamil Nadu
+node/14046155283,,,77.1745787,28.5597846,,,,Delhi
+node/14047497970,,Statiq,80.2223305,13.071801,,1,,Tamil Nadu
+node/14058615793,,Ather Grid,76.9492139,11.1658867,,2,yes,Tamil Nadu
+node/14058958230,,Honda,77.2093354,28.6938836,,,,Delhi
+node/14058958254,,,77.2092722,28.6914839,,,yes,Delhi
+node/14058958262,,,77.2092346,28.6914946,,,yes,Delhi
+node/14058958287,,Lectrix EV,77.2092591,28.6914877,,,yes,Delhi
+node/14058958324,,Vinfast,77.2092831,28.6914752,,,yes,Delhi
+node/14059886602,BPCL Charging Station,,80.2384469,13.0979111,,,,Tamil Nadu
+node/14063411321,Chargezone EV Charging,,78.1435604,12.5894797,yes,2,yes,Tamil Nadu
+node/14066036841,,ElectriVa,77.1802808,28.5723516,,,,Delhi
+node/14067934164,,HP eCharge,76.9708429,11.2831841,,2,yes,Tamil Nadu
+node/14072658776,,,87.8391376,23.2620619,,,,West Bengal
+node/14073868040,Ather Grid Charging station,Ather Energy,76.9275036,11.0366665,,2,yes,Tamil Nadu
+node/14074085866,Tata Power EV Charging,Tata Power,77.1333487,28.5947709,permissive,30,,Delhi
+node/14074469426,Hyundai Hotel Arabian Station,Hyundai,76.9594139,11.2265873,,2,yes,Tamil Nadu
+node/14074469427,Ather Grid Charging station,Ather Energy,76.9596876,11.2266184,,1,yes,Tamil Nadu
+node/14074612257,,,77.2070216,28.6890231,,,,Delhi
+node/14078531523,vida charging station MRG hero,vida,76.9779353,11.0324857,,2,yes,Tamil Nadu
+node/14081555701,Jio BP Pulse,,75.7391642,16.9357078,,,,Karnataka
+node/14081749954,,Adani,76.0655753,17.595456,,,,Maharashtra
+node/14090981021,,HP eCharge,76.9565426,11.2473846,,2,yes,Tamil Nadu
+node/14091005515,,,76.9353761,11.1133057,,2,yes,Tamil Nadu
+node/14094178511,,,77.2183933,28.693914,,,,Delhi
+node/14094459866,,,77.2393014,28.5584955,,,,Delhi
+node/14096406876,Chargezone EV Charging (Gentari),,78.1725206,12.5701391,,,,Tamil Nadu
+node/14096682501,,Tata Power Charging Station,75.1491202,27.5725047,,,,Rajasthan
+node/14096683901,,Electric Vehicle Charging Station,75.1496179,27.5721525,,,,Rajasthan
+node/14100919780,,,77.2194753,28.5688941,,,,Delhi
+node/14100919787,,Blu Smart Charge,77.2200938,28.5680283,,2,,Delhi
+node/14100954403,,,77.1868818,28.5579483,,,,Delhi
+node/14100954447,,,77.1880625,28.5611893,,,,Delhi
+node/14100954555,,,77.1864405,28.556706,,,,Delhi
+node/14101571501,TATA power,,72.7596099,23.2813742,,,,Gujarat
+node/14101585227,,,77.1765669,28.5556409,,,,Delhi
+node/14101585231,,,77.2272712,28.5422697,,,,Delhi
+node/14101585246,,,77.2045958,28.5439827,,,,Delhi
+node/14101585269,,,77.1663358,28.5663604,,,,Delhi
+node/14101585281,,,77.1970866,28.5459239,,,,Delhi
+node/14101585294,,,77.1708457,28.5600235,,,,Delhi
+node/14106405348,,,77.2871019,28.6183593,,,,Delhi
+node/14107361746,,,76.3868679,15.283211,,,,Karnataka
+node/14110771703,,,83.307115,17.7216493,,,,Andhra Pradesh
+node/14114661618,,,75.2130756,15.3626357,,,,Karnataka
+node/14115719957,,Vinfast,77.2211638,28.6883428,,,,Delhi
+node/14115719958,,Ather,77.2211596,28.6883767,,,,Delhi
+node/14115719961,,Lectrix EV,77.2211588,28.6884319,,,,Delhi
+node/14127552402,ചാർജമോഡ് ഇവി ചാർജിങ് സ്റ്റേഷൻ,KSEB,76.4290674,9.3143146,,,,Kerala
+node/14131315924,,,77.2361389,28.5592915,,,,Delhi
+node/14133758030,,,78.1571461,12.5820463,,,,Tamil Nadu
+node/14158954590,,Honda,72.8336534,19.146307,,,,Maharashtra
+node/14159740576,Ather Fast Charger,,77.703681,12.8316517,,,,Karnataka
+node/14166994014,,,77.1820925,28.7066521,,,,Delhi
+node/14168509564,KSEB Charging Station,KSEB,76.2702145,10.5605486,yes,,yes,Kerala
+node/14188555471,,Yuma,77.0906876,28.4505419,,,,Haryana
+node/14190528261,Zeon,Zeon,77.5577801,11.2808074,,,yes,Tamil Nadu
+node/14190626710,Ather,Ather,77.5577496,11.2808334,,,,Tamil Nadu
+node/14197852532,,,72.8314106,19.1302336,,,,Maharashtra
+node/14206472850,Ather Grid,,73.8227874,15.6060819,,,,Goa
+node/14209698341,,Tajalli Tech Pvt Ltd,80.9460332,26.8887622,yes,7.4,no,Uttar Pradesh
+node/14214180458,,BSES,77.2108081,28.5732896,,,,Delhi
+node/14236721105,vida charging station,vida,76.9490164,11.1644682,,1,yes,Tamil Nadu
+node/14236728075,vida charging station,vida,76.9417466,11.0747855,,1,yes,Tamil Nadu
+node/14241358114,,"Charge Zone , Charging Station",78.1279998,15.7064165,,,,Andhra Pradesh
+node/14243811707,procharge,procharge,79.0840447,12.2103972,yes,2,yes,Tamil Nadu
+node/14250100816,,,78.0505436,11.7529748,,,yes,Tamil Nadu

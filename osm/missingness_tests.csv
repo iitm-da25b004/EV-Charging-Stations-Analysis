@@ -1,0 +1,5 @@
+test,statistic,p
+network missing ~ state group (chi2),62.404238470834756,1.4596519466574563e-11
+"access missing ~ network known (Fisher, OR)",0.20454545454545456,1.49307967614148e-10
+"capacity missing ~ network known (Fisher, OR)",0.22675879396984924,1.9786921191351023e-09
+network missing ~ element type (chi2),3.6559618059062973,0.16073778553956153
