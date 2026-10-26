@@ -1,51 +1,6 @@
 osm_uid,osm_type,lat,lon,state,name,network,network_source,access,fee,capacity_points_observed,max_kw,opening_hours,price_inr,price_excl_gst,check_date,n_osm_records,merged_uids
-relation/20357586,relation,12.9293344,77.7448798,Karnataka,,Bolt Earth,brand,private,True,,,,,,,1,relation/20357586
-way/359699641,way,18.5912547,73.7488124,Maharashtra,,,,public,,,,,,,,1,way/359699641
-way/360242628,way,18.5882782,73.784882,Maharashtra,,,,public,,1.0,,,,,,1,way/360242628
-way/639223862,way,9.4254744,76.3467396,Kerala,,KSEB,brand,,,,,,,,,1,way/639223862
 node/763446417,node,18.496101,73.8088593,Maharashtra,,,,,,,,,,,2026-03-15,1,node/763446417
-way/858680571,way,34.0382201,74.8770646,Jammu and Kashmir,E bus Depot,Smart City Srinagar,operator,,,,,,,,,1,way/858680571
 node/1024717983,node,12.0010333,79.8100656,Tamil Nadu,Cycle Kiosk / E-Vehicle Recharge,,,,,,,,,,,1,node/1024717983
-way/1097173824,way,25.4161544,81.862514,Uttar Pradesh,,,,customers,,,,,,,,1,way/1097173824
-way/1150511285,way,12.9725414,77.7078105,Karnataka,,Shell,brand,customers,False,4.0,,,,,,1,way/1150511285
-way/1150599656,way,26.5099261,80.2407412,Uttar Pradesh,,,,,,,,,,,,1,way/1150599656
-way/1152420782,way,18.6165794,73.7476226,Maharashtra,,Tata Power,brand,public,,2.0,,,,,,1,way/1152420782
-way/1152421163,way,18.6234031,73.7454767,Maharashtra,,Tata Power,brand,public,,2.0,,,,,,1,way/1152421163
-way/1152424877,way,18.5994671,73.7807696,Maharashtra,,,,public,,1.0,,,,,,1,way/1152424877
-way/1152427340,way,18.5807735,73.8158088,Maharashtra,,,,public,,1.0,,,,,,1,way/1152427340
-way/1198553894,way,8.5086606,76.9460986,Kerala,,Anert,brand,public,,,,,,,,1,way/1198553894
-way/1200990773,way,28.5888756,77.2530636,Delhi,,,,,,4.0,,,,,,1,way/1200990773
-way/1215901273,way,9.9629214,76.319215,Kerala,,KSEB,brand,public,True,4.0,,,,,,1,way/1215901273
-way/1217492370,way,9.632726,76.5244079,Kerala,,,,,,,,,,,,1,way/1217492370
-way/1221529119,way,18.4571766,73.8053923,Maharashtra,Shell EV Charging Station,Shell,operator,,,,,,,,,1,way/1221529119
-way/1222357597,way,18.5794696,73.73858,Maharashtra,,,,private,,7.0,,,,,,1,way/1222357597
-way/1230812469,way,28.6250807,77.3055103,Delhi,,TerraCharge,brand,,,,,,,,,2,way/1230812469;node/12823839873
-way/1231361851,way,10.0159012,76.5651977,Kerala,,KSEB,brand,public,True,,,,,,,1,way/1231361851
-way/1250660872,way,18.4926136,73.9990571,Maharashtra,,O S Overseas,operator,customers,,,,,,,,1,way/1250660872
-way/1299079174,way,17.4048114,78.3333396,Telangana,,FreshBus Charging Point,brand,private,,,,,,,,1,way/1299079174
-way/1318570394,way,28.5658947,77.2488941,Delhi,,,,,,,,,,,,1,way/1318570394
-way/1334165085,way,12.9517505,77.7024581,Karnataka,,Jio-bp Pulse,brand,,,,,,,,,1,way/1334165085
-way/1353053241,way,13.0878799,77.6601841,Karnataka,Jio BP,Jio-bp Pulse,name,,,,,,,,,1,way/1353053241
-way/1354947073,way,10.1229471,76.3407691,Kerala,,Ather Grid,brand,public,,,,,,,,1,way/1354947073
-way/1362135033,way,9.5428922,76.5141398,Kerala,,KSEB,operator,,,,,,,,,1,way/1362135033
-way/1362820338,way,13.0089749,74.7937015,Karnataka,Urja Charging Station,,,,,5.0,,,,,,1,way/1362820338
-way/1385715146,way,22.3327298,73.2163384,Gujarat,,ChargeZone,brand,public,True,2.0,60.0,,21.0,,,1,way/1385715146
-way/1385850870,way,22.3247522,73.17047,Gujarat,,ChargeZone,brand,,True,,60.0,24/7,,,,1,way/1385850870
-way/1387453961,way,10.6327721,76.0857412,Kerala,,KSEB,operator,,,,,,,,,1,way/1387453961
-way/1388052885,way,10.6571627,76.2605525,Kerala,,KSEB,operator,,,,,,,,,1,way/1388052885
-way/1412674423,way,9.6338224,76.3336829,Kerala,Autocraft charging,EESL,brand,,,,,,,,,2,way/1412674423;node/9952180939
-way/1428252016,way,30.3245543,78.041805,Uttarakhand,,Statiq,brand,public,,,,,,,,1,way/1428252016
-way/1453071780,way,13.1831753,77.6792437,Karnataka,,BESCOM,operator,,,,,,,,,1,way/1453071780
-way/1476227828,way,19.9730341,73.72786,Maharashtra,,Nashik Municipal Corporation,operator,public,,,,,,,,1,way/1476227828
-way/1478610222,way,28.6335149,77.216504,Delhi,Charj Karo,Charge Karo,name,,,,,,,,,1,way/1478610222
-way/1491010012,way,12.9284786,77.7459842,Karnataka,,Bolt Earth,brand,private,True,,,,,,,1,way/1491010012
-way/1491224554,way,12.9301172,77.7442461,Karnataka,,Bolt Earth,brand,private,True,,,,,,,1,way/1491224554
-way/1491224555,way,12.9321299,77.7463558,Karnataka,,Bolt Earth,brand,private,True,,,,,,,1,way/1491224555
-way/1496159597,way,11.4440948,75.9558235,Kerala,,KSEB,operator,customers,,,,,,,,1,way/1496159597
-node/13805934243,node,16.9460013,74.4053945,Maharashtra,,Uplug,brand,public,True,,60.0,,21.0,,,3,node/13805934243;way/1510242804;node/13805934247
-way/1528697596,way,28.5745564,77.3554084,Uttar Pradesh,,,,,,,,,,,,1,way/1528697596
-way/1531209911,way,12.9221172,80.1654923,Tamil Nadu,,Shell,operator,,True,,,,,,,1,way/1531209911
-way/1536737974,way,8.5104241,76.8972637,Kerala,,Indofast Energy,brand,,,,,,,,,1,way/1536737974
 node/2636339970,node,17.7085964,83.3107898,Andhra Pradesh,,Tata Power,brand,public,True,,50.0,,,,,1,node/2636339970
 node/3485765661,node,16.511133,80.6192659,Andhra Pradesh,,BMW,brand,public,True,,20.0,,,,,1,node/3485765661
 node/3612553734,node,17.3649588,78.4749286,Telangana,,,,,,,,,,,,1,node/3612553734
@@ -127,6 +82,7 @@ node/9811396097,node,12.9775829,77.6389895,Karnataka,,,,public,,,,,,,,1,node/981
 node/9837771580,node,23.3962613,85.314143,Jharkhand,Electric Vehicle Charging Station,Plug Share,operator,,,,,,,,,1,node/9837771580
 node/9837771581,node,23.371942,85.3261981,Jharkhand,Electric Vehicle Charging Station,Plug Share,operator,,,,,,,,,1,node/9837771581
 node/9917415768,node,12.9733967,77.6357561,Karnataka,,,,,,,,,,,,2,node/9917415768;node/9917415769
+way/1412674423,way,9.6338224,76.3336829,Kerala,Autocraft charging,EESL,brand,,,,,,,,,2,way/1412674423;node/9952180939
 node/9952802373,node,28.5692695,77.1884585,Delhi,,ElectriVa,operator,,,,,,,,,2,node/9952802373;node/9952802374
 node/9956403209,node,11.7553892,78.0509746,Tamil Nadu,Zeon Charging Station,Zeon,operator,public,,,24.0,,,,,1,node/9956403209
 node/9956542246,node,11.4925016,78.1536802,Tamil Nadu,Zeon Charging Station,Zeon,operator,public,False,,50.0,,,,,1,node/9956542246
@@ -356,6 +312,7 @@ node/12788139581,node,12.9861844,77.6156891,Karnataka,Honda e:swap,Honda e:Swap,
 node/12791449753,node,10.7736633,76.6647262,Kerala,,Jio-bp Pulse,operator,,True,,,,,,,1,node/12791449753
 node/12793391154,node,11.7410487,78.0502782,Tamil Nadu,,GOEC,brand,,True,,,,,,,1,node/12793391154
 node/12811975823,node,28.5679245,77.2427016,Delhi,,Okaya,brand,,,,,,,,,1,node/12811975823
+way/1230812469,way,28.6250807,77.3055103,Delhi,,TerraCharge,brand,,,,,,,,,2,way/1230812469;node/12823839873
 node/12828589994,node,10.7719508,76.65726,Kerala,,Ezygo,brand,,,,30.0,,,,,1,node/12828589994
 node/12864701235,node,17.7021023,83.2965766,Andhra Pradesh,,,,,,,,,,,,1,node/12864701235
 node/12880786515,node,22.5682609,88.472598,West Bengal,,Jio-bp Pulse,brand,,,,,,,,,1,node/12880786515
@@ -432,6 +389,7 @@ node/13775144001,node,11.4470857,77.7453537,Tamil Nadu,,Zeon,operator,,,,,,,,,2,
 node/13775144302,node,11.4470328,77.7453455,Tamil Nadu,,Ather Grid,operator,,,,,,,,,1,node/13775144302
 node/13786947403,node,17.2296337,74.4013203,Maharashtra,,Magenta,brand,,,1.0,,,,,2026-05-02,1,node/13786947403
 node/13800324487,node,28.5962686,77.2046077,Delhi,,,,,,,,,,,,1,node/13800324487
+node/13805934243,node,16.9460013,74.4053945,Maharashtra,,Uplug,brand,public,True,,60.0,,21.0,,,3,node/13805934243;way/1510242804;node/13805934247
 node/13820100532,node,28.5592932,77.232144,Delhi,,Hero Vida,brand,,,,,,,,,1,node/13820100532
 node/13821901602,node,24.1342185,72.4086733,Gujarat,Shri Datt Smart EV Charging Station,Shri Datt Smart,operator,,,,,24/7,,,,1,node/13821901602
 node/13857810662,node,12.1640693,79.6113871,Tamil Nadu,,BPCL,brand,,True,,,,,,,1,node/13857810662
@@ -541,3 +499,52 @@ node/14236728075,node,11.0747855,76.9417466,Tamil Nadu,vida charging station,Her
 node/14241358114,node,15.7064165,78.1279998,Andhra Pradesh,,ChargeZone,brand,,,,,,,,,1,node/14241358114
 node/14243811707,node,12.2103972,79.0840447,Tamil Nadu,procharge,Procharge,brand,public,True,2.0,,,,,,1,node/14243811707
 node/14250100816,node,11.7529748,78.0505436,Tamil Nadu,,,,,True,,,,,,2026-10-05,1,node/14250100816
+node/14303949793,node,10.9731816,76.8722075,Tamil Nadu,,Ather Grid,brand,,,,,,,,,1,node/14303949793
+node/14305492280,node,10.7672518,76.6537921,Kerala,,Evee,operator,,True,,,,,,2026-10-21,1,node/14305492280
+node/14307195533,node,11.3297702,76.9034108,Tamil Nadu,,,,,,,,,,,,1,node/14307195533
+node/14307195656,node,11.3792372,76.7465257,Tamil Nadu,,,,,,,,,,,,1,node/14307195656
+node/14307195830,node,11.3316958,76.7941938,Tamil Nadu,,,,,,,,,,,,1,node/14307195830
+node/14310379972,node,18.0928163,83.3882639,Andhra Pradesh,,,,,,,,,,,2026-10-12,1,node/14310379972
+node/14315904572,node,11.3206509,76.9181103,Tamil Nadu,,,,,,,,,,,,1,node/14315904572
+way/359699641,way,18.5912547,73.7488124,Maharashtra,,,,public,,,,,,,,1,way/359699641
+way/360242628,way,18.5882782,73.784882,Maharashtra,,,,public,,1.0,,,,,,1,way/360242628
+way/639223862,way,9.4254744,76.3467396,Kerala,,KSEB,brand,,,,,,,,,1,way/639223862
+way/858680571,way,34.0382201,74.8770646,Jammu and Kashmir,E bus Depot,Smart City Srinagar,operator,,,,,,,,,1,way/858680571
+way/1097173824,way,25.4161544,81.862514,Uttar Pradesh,,,,customers,,,,,,,,1,way/1097173824
+way/1150511285,way,12.9725414,77.7078105,Karnataka,,Shell,brand,customers,False,4.0,,,,,,1,way/1150511285
+way/1150599656,way,26.5099261,80.2407412,Uttar Pradesh,,,,,,,,,,,,1,way/1150599656
+way/1152420782,way,18.6165794,73.7476226,Maharashtra,,Tata Power,brand,public,,2.0,,,,,,1,way/1152420782
+way/1152421163,way,18.6234031,73.7454767,Maharashtra,,Tata Power,brand,public,,2.0,,,,,,1,way/1152421163
+way/1152424877,way,18.5994671,73.7807696,Maharashtra,,,,public,,1.0,,,,,,1,way/1152424877
+way/1152427340,way,18.5807735,73.8158088,Maharashtra,,,,public,,1.0,,,,,,1,way/1152427340
+way/1198553894,way,8.5086606,76.9460986,Kerala,,Anert,brand,public,,,,,,,,1,way/1198553894
+way/1200990773,way,28.5888756,77.2530636,Delhi,,,,,,4.0,,,,,,1,way/1200990773
+way/1215901273,way,9.9629214,76.319215,Kerala,,KSEB,brand,public,True,4.0,,,,,,1,way/1215901273
+way/1217492370,way,9.632726,76.5244079,Kerala,,,,,,,,,,,,1,way/1217492370
+way/1221529119,way,18.4571766,73.8053923,Maharashtra,Shell EV Charging Station,Shell,operator,,,,,,,,,1,way/1221529119
+way/1222357597,way,18.5794696,73.73858,Maharashtra,,,,private,,7.0,,,,,,1,way/1222357597
+way/1231361851,way,10.0159012,76.5651977,Kerala,,KSEB,brand,public,True,,,,,,,1,way/1231361851
+way/1250660872,way,18.4926136,73.9990571,Maharashtra,,O S Overseas,operator,customers,,,,,,,,1,way/1250660872
+way/1299079174,way,17.4048114,78.3333396,Telangana,,FreshBus Charging Point,brand,private,,,,,,,,1,way/1299079174
+way/1318570394,way,28.5658947,77.2488941,Delhi,,,,,,,,,,,,1,way/1318570394
+way/1334165085,way,12.9517505,77.7024581,Karnataka,,Jio-bp Pulse,brand,,,,,,,,,1,way/1334165085
+way/1353053241,way,13.0878799,77.6601841,Karnataka,Jio BP,Jio-bp Pulse,name,,,,,,,,,1,way/1353053241
+way/1354947073,way,10.1229471,76.3407691,Kerala,,Ather Grid,brand,public,,,,,,,,1,way/1354947073
+way/1362135033,way,9.5428922,76.5141398,Kerala,,KSEB,operator,,,,,,,,,1,way/1362135033
+way/1362820338,way,13.0089749,74.7937015,Karnataka,Urja Charging Station,,,,,5.0,,,,,,1,way/1362820338
+way/1385715146,way,22.3327298,73.2163384,Gujarat,,ChargeZone,brand,public,True,2.0,60.0,,21.0,,,1,way/1385715146
+way/1385850870,way,22.3247522,73.17047,Gujarat,,ChargeZone,brand,,True,,60.0,24/7,,,,1,way/1385850870
+way/1387453961,way,10.6327721,76.0857412,Kerala,,KSEB,operator,,,,,,,,,1,way/1387453961
+way/1388052885,way,10.6571627,76.2605525,Kerala,,KSEB,operator,,,,,,,,,1,way/1388052885
+way/1428252016,way,30.3245543,78.041805,Uttarakhand,,Statiq,brand,public,,,,,,,,1,way/1428252016
+way/1453071780,way,13.1831753,77.6792437,Karnataka,,BESCOM,operator,,,,,,,,,1,way/1453071780
+way/1476227828,way,19.9730341,73.72786,Maharashtra,,Nashik Municipal Corporation,operator,public,,,,,,,,1,way/1476227828
+way/1478610222,way,28.6335149,77.216504,Delhi,Charj Karo,Charge Karo,name,,,,,,,,,1,way/1478610222
+way/1491010012,way,12.9284786,77.7459842,Karnataka,,Bolt Earth,brand,private,True,,,,,,,1,way/1491010012
+way/1491224554,way,12.9301172,77.7442461,Karnataka,,Bolt Earth,brand,private,True,,,,,,,1,way/1491224554
+way/1491224555,way,12.9321299,77.7463558,Karnataka,,Bolt Earth,brand,private,True,,,,,,,1,way/1491224555
+way/1496159597,way,11.4440948,75.9558235,Kerala,,KSEB,operator,customers,,,,,,,,1,way/1496159597
+way/1528697596,way,28.5745564,77.3554084,Uttar Pradesh,,,,,,,,,,,,1,way/1528697596
+way/1531209911,way,12.9221172,80.1654923,Tamil Nadu,,Shell,operator,,True,,,,,,,1,way/1531209911
+way/1536737974,way,8.5104241,76.8972637,Kerala,,Indofast Energy,brand,,,,,,,,,1,way/1536737974
+relation/20357586,relation,12.9293344,77.7448798,Karnataka,,Bolt Earth,brand,private,True,,,,,,,1,relation/20357586

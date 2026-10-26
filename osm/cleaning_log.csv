@@ -1,24 +1,25 @@
 step,action,rows_affected,before,after,note
-0,load OSM GeoJSON,602,,,"602 features, 1 per element (centroid for ways/relations)"
+0,load scraped OSM CSV (one row per element; ways/relations reduced to a centre point),609,,,127 raw columns
 1,"trim/collapse whitespace, NFC-normalise text",0,0 values with stray spaces,0,
-2a,operator/brand/network spelling+case merged to canonical names (alias rules in script),167,175 distinct strings (154 ignoring case),107 distinct names,
+2a,operator/brand/network spelling+case merged to canonical names (alias rules in script),168,176 distinct strings (155 ignoring case),108 distinct names,
 2b,"generic placeholders ('EV charging station', 'Government', ...) in operator/brand set to missing",5,5,0,
-2c,one `network` per row built from brand > operator > network tag > name,336,313 rows with any of operator/brand/network,"336 rows with canonical network; sources={'brand': 220, 'operator': 86, 'name': 29, 'network tag': 1}",
-3a,access: 7 raw values -> 3 levels (public / customers / private); 'unknown' -> missing,124,"{'yes': 98, 'private': 10, 'customers': 7, 'permissive': 3, 'no': 3, 'unknown': 2, 'permit': 1}","{'public': 101, 'private': 13, 'customers': 8}",
-3b,fee: yes/no -> boolean (all raw values were already yes/no),157,"{'yes': 148, 'no': 9}","{np.True_: 148, np.False_: 9}",
+2c,one `network` per row built from brand > operator > network tag > name,338,315 rows with any of operator/brand/network,"338 rows with canonical network; sources={'brand': 221, 'operator': 87, 'name': 29, 'network tag': 1}",
+3a,access: 7 raw values -> 3 levels (public / customers / private); 'unknown' -> missing,124,"{'yes': 98, 'private': 10, 'customers': 7, 'no': 3, 'permissive': 3, 'unknown': 2, 'permit': 1}","{'public': 101, 'private': 13, 'customers': 8}",
+3b,fee: yes/no -> boolean (all raw values were already yes/no),158,"{'yes': 149, 'no': 9}","{np.True_: 149, np.False_: 9}",
 4a,"capacity: strings carrying a kW unit ('16kW','30 kw','type120kw') moved to power; non-numeric text ('type2') -> missing",8,"161 capacity strings, 8 non-numeric",153 numeric capacities,
 4b,"power outputs ('60kW','50 kW','24kw','30') parsed to numeric kW (max across sockets); unit spelling variants unified",33,"23 with unit text (kW/kw/KW, with/without space), 10 bare numbers",33 numeric,
 5,"tariff strings ('₹20/kWh','INR 16.52/kWh','21 INR/kWH','Rs.50KWH') -> numeric ₹ number; per-minute tariffs -> missing; GST flag kept",23,19 distinct strings,"21 numeric, 2 not convertible",
-6a,check_date -> datetime (ISO yyyy-mm-dd check),46,46/46 already ISO,46 parsed; 0 reformatted,
+6a,"check_date -> datetime; dd/mm/yyyy rewritten to ISO; partial dates (year or year-month only) left missing, not guessed",48,{'yyyy-mm-dd': 48},"48 parsed (0 reformatted), 0 partial/other left missing",
 6b,opening_hours: 'Mo-Su 00:00-24:00' rewritten as equivalent '24/7',1,5,4,
-7,state assigned by point-in-polygon (nearest state within 25 km for coastal points); points outside India/25 km flagged,602,no state column,0 points unassignable,
+7,state assigned by point-in-polygon (nearest state within 25 km for coastal points); points outside India/25 km flagged,609,no state column,0 points unassignable,
 8-capacity,outliers detected (Tukey 1.5xIQR + domain range) and diagnosed,40,40 flagged,"{'capacity->missing; value moved to max_kw': 29, 'kept': 6, 'capacity->missing (max_kw already present)': 3, 'capacity->missing': 2}","fence=[-inf,7.2]"
 8-max_kw,outliers detected (Tukey 1.5xIQR + domain range) and diagnosed,1,1 flagged,{'kept': 1},"fence=[-57.4,114.4]"
 8-price_inr,outliers detected (Tukey 1.5xIQR + domain range) and diagnosed,7,7 flagged,"{'set missing': 6, 'kept': 1}","fence=[13.5,25.5]"
 8-check_date,outliers detected (Tukey 1.5xIQR + domain range) and diagnosed,0,0 flagged,{},
 8-coords,coordinates: outside-India / non-assignable points,0,0 flagged,0 corrected,
-9a,exact duplicates (identical lat/lon and every tag; also duplicate OSM ids),1,602,601,
-9b,"near-duplicates inside OSM merged: same entity if <=50 m apart AND network equal (or one network unknown); richest record kept, gaps filled, capacity=max",59,601,542,"clusters of size>1: 43, largest=5"
+9a,exact duplicates (identical lat/lon and every tag; also duplicate OSM ids),1,609,608,
+9b,"near-duplicates inside OSM merged: same entity if <=50 m apart AND network equal (or one network unknown); richest record kept, gaps filled, capacity=max",59,608,549,"clusters of size>1: 43, largest=5"
 9b-check,"of merged clusters, those that joined a known-network record with an unknown-network record (weaker evidence)",13,43,30,'after' = clusters with consistent known network or all-unknown
-10,missing-value profile written (missingness_table.csv) and 4 independence tests run (missingness_tests.csv),542,see table,see tests,
+10,missing-value profile written (missingness_table.csv) and 4 independence tests run (missingness_tests.csv),549,see table,see tests,
+10b,cross-source check skipped (set OCM_CSV to run it),0,,,
 11,no imputation and no row deletion for missing values: missing stays missing (NaN),0,-,-,
