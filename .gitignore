@@ -16,3 +16,6 @@ venv/
 
 # Generated files
 *.log
+# Large GeoJSON datasets kept locally and regenerated as needed
+data/raw/india_states.geojson
+data/clean/india_states_clean.geojson

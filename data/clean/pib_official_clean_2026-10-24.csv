@@ -1,0 +1,37 @@
+s.no.,state,total,fast,slow
+1,Andaman And Nicobar Islands,4,1,3
+2,Andhra Pradesh,791,424,367
+3,Arunachal Pradesh,45,4,41
+4,Assam,345,96,249
+5,Bihar,518,172,346
+6,Chandigarh,13,11,2
+7,Chhattisgarh,347,124,223
+8,Dadra and Nagar Haveli and Daman and Diu,14,11,3
+9,Delhi,1957,399,1558
+10,Goa,156,94,62
+11,Gujarat,1205,578,627
+12,Haryana,919,384,535
+13,Himachal Pradesh,133,52,81
+14,Jammu And Kashmir,180,61,119
+15,Jharkhand,353,129,224
+16,Karnataka,6096,751,5345
+17,Kerala,1389,553,836
+18,Ladakh,1,0,1
+19,Lakshadweep,1,0,1
+20,Madhya Pradesh,1146,353,793
+21,Maharashtra,4166,1205,2961
+22,Manipur,58,9,49
+23,Meghalaya,62,21,41
+24,Mizoram,13,0,13
+25,Nagaland,37,6,31
+26,Odisha,606,165,441
+27,Puducherry,46,28,18
+28,Punjab,698,225,473
+29,Rajasthan,1515,523,992
+30,Sikkim,12,3,9
+31,Tamil Nadu,1780,926,854
+32,Telangana,1062,548,514
+33,Tripura,55,4,51
+34,Uttar Pradesh,2316,540,1776
+35,Uttarakhand,221,84,137
+36,West Bengal,891,321,570
