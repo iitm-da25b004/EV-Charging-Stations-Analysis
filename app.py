@@ -2,18 +2,21 @@ import os
 from pathlib import Path
 import json
 import re
+import sqlite3
+from threading import RLock
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.io as pio
 from plotly.colors import sample_colorscale
-from dash import ALL, MATCH, Dash, Input, Output, State, ctx, dcc, html
+import dash_bootstrap_components as dbc
+from dash import ALL, MATCH, Dash, Input, Output, State, ctx, dcc, html, no_update
 from dash import dash_table
 from dash.exceptions import PreventUpdate
 
 PROJECT = {
-    "title": "EV Charging Atlas",
+    "title": "How complete is the EV Charging Station Data?",
     "subtitle": "OpenChargeMap × OpenStreetMap × Official coverage",
     "region": "India",
     "last_updated": "October 2026",
@@ -45,6 +48,32 @@ ocm_total = pd.read_csv(FILES["ocm_total"], low_memory=False)
 with FILES["geo"].open(encoding="utf-8") as fh:
     geojson = json.load(fh)
 
+# The cleaned CSV exports remain the auditable project files; SQLite is the
+# dashboard's typed runtime store for filtering and parameterized queries.
+STATE_DB = sqlite3.connect(":memory:", check_same_thread=False)
+STATE_DB_LOCK = RLock()
+CLEANED_SELECT_SQL = {
+    "official": "SELECT * FROM official WHERE 1 = ?",
+    "ocm": "SELECT * FROM ocm WHERE 1 = ?",
+    "osm": "SELECT * FROM osm WHERE 1 = ?",
+    "combined": "SELECT * FROM combined WHERE 1 = ?",
+}
+
+def store_and_check_cleaned(table_name, frame):
+    with STATE_DB_LOCK:
+        frame.to_sql(table_name, STATE_DB, if_exists="replace", index=False)
+        restored = pd.read_sql_query(CLEANED_SELECT_SQL[table_name], STATE_DB, params=(1,))
+    for column, dtype in frame.dtypes.items():
+        restored[column] = restored[column].astype(dtype)
+    if not restored.dtypes.equals(frame.dtypes):
+        raise TypeError(f"SQLite dtype round-trip failed for {table_name}")
+    return restored
+
+official = store_and_check_cleaned("official", official)
+ocm = store_and_check_cleaned("ocm", ocm)
+osm = store_and_check_cleaned("osm", osm)
+combined = store_and_check_cleaned("combined", combined)
+
 cleaning_log = cleaning_log.loc[:, [c for c in cleaning_log.columns
                                     if c != "" and not str(c).startswith("Unnamed:")]]
 
@@ -70,6 +99,31 @@ state_counts["Coverage_pct"] = np.where(
 )
 state_counts = state_counts.reset_index()
 STATE_OPTIONS = ["All states / UTs"] + state_counts["state"].tolist()
+
+# Keep the dashboard's cleaned state summary in a typed SQLite table. SQLite is
+# used here because the state selector can filter with bound parameters, and a
+# round-trip check catches accidental dtype changes before figures are built.
+state_counts.to_sql("state_counts", STATE_DB, if_exists="replace", index=False)
+with STATE_DB_LOCK:
+    state_counts = pd.read_sql_query(
+        "SELECT * FROM state_counts WHERE 1 = ?", STATE_DB, params=(1,)
+    )
+    state_counts["state"] = state_counts["state"].astype("string")
+    for column in ["Official", "OCM", "OSM", "Combined", "Coverage_pct"]:
+        state_counts[column] = pd.to_numeric(state_counts[column], errors="raise")
+if not state_counts["state"].notna().all() or state_counts[["Official", "OCM", "OSM", "Combined"]].isna().any().any():
+    raise TypeError("SQLite round-trip changed required state-count values or types")
+
+def query_state_counts(state=None):
+    """Fetch state totals with bound SQL parameters; never interpolate form data."""
+    with STATE_DB_LOCK:
+        if state and state != "All states / UTs":
+            return pd.read_sql_query(
+                "SELECT * FROM state_counts WHERE state = ?", STATE_DB, params=(state,)
+            )
+        return pd.read_sql_query(
+            "SELECT * FROM state_counts WHERE 1 = ?", STATE_DB, params=(1,)
+        )
 
 INDIA_BOX = {"lat": (6, 38), "lon": (68, 98)}
 def valid_coords(frame):
@@ -113,13 +167,27 @@ for feature in geojson["features"]:
 
 print("Rows — OCM:", len(ocm), "OSM:", len(osm), "combined:", len(combined))
 
+# Colour language (used consistently on every chart):
+#   cyan = OCM · neon green = OSM · violet = combined · gold = official/PIB
+#   red = missing / zero / problem · hot pink = "look here" highlight
+#   grey-blue = "before", bright = "after" · sequential data uses one neon heat scale
 COLORS = {
-    "background": "#050811", "surface": "#0B1020", "plot": "#070B16",
-    "ink": "#EAF2FF", "muted": "#9AAAC2", "line": "#27314A",
-    "ocm": "#39C6FF", "osm": "#37F0C0", "combined": "#A78BFA",
-    "official": "#FFB454", "accent": "#46BFEF", "warning": "#FFB454",
-    "bad": "#FF4568",
+    "background": "#050811", "surface": "#0F1218", "plot": "#0B0E13",
+    "ink": "#F2F7FF", "muted": "#A9B8D0", "line": "#27314A",
+    "grid": "rgba(169,184,208,0.13)",
+    "ocm": "#00E5FF", "osm": "#39FF88", "combined": "#B26BFF",
+    "official": "#FFC400", "accent": "#00D4FF", "warning": "#FF9100",
+    "bad": "#FF3D3D", "highlight": "#FF2E93", "gold": "#FFE600",
+    "before": "#5B6B8C",
 }
+NEON_COLORS = ["#1A2C66", "#1F4FD6", "#00B4FF", "#00F0D0", "#7CFF4F", "#FFE600"]
+NEON_SCALE = [[i / (len(NEON_COLORS) - 1), c] for i, c in enumerate(NEON_COLORS)]
+
+def hex_rgba(hex_color, alpha):
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return f"rgba({r},{g},{b},{alpha})"
+
 SOURCE_COLORS = {"OCM": COLORS["ocm"], "OSM": COLORS["osm"],
                  "Combined": COLORS["combined"], "Official": COLORS["official"]}
 
@@ -210,7 +278,7 @@ def charger_level(power):
 ocm["charger_level"] = ocm["power_kw"].map(charger_level)
 osm["charger_level"] = osm["power_kw"].map(charger_level)
 LEVELS = ["Level 1 (≤3.7 kW)", "Level 2 AC (3.7–22 kW)", "DC fast (>22 kW)", "Not recorded"]
-LEVEL_COLORS = [COLORS["ocm"], COLORS["combined"], COLORS["osm"], COLORS["bad"]]
+LEVEL_COLORS = ["#4C7DFF", COLORS["ocm"], COLORS["gold"], COLORS["bad"]]
 
 ocm_state_map = ocm.drop_duplicates("id").set_index("id")["state"]
 raw_ocm_state = pd.to_numeric(ocm_raw["ID"], errors="coerce").map(ocm_state_map)
@@ -239,18 +307,19 @@ print("Power data — OCM stations:", int(ocm["power_kw"].notna().sum()),
 
 def finish_figure(fig, title, height=400):
     fig.update_layout(
-        template="ev_atlas", title=dict(text=title, x=0.02, xanchor="left"),
-        height=height, hoverlabel=dict(bgcolor="#102235", font_color=COLORS["ink"]),
-        paper_bgcolor=COLORS["surface"], plot_bgcolor=COLORS["plot"],
-        margin=dict(l=45, r=24, t=100, b=48),
+        template="ev_atlas", title=dict(text=title, x=0.02, xanchor="left", pad=dict(t=2, b=6)),
+        height=height, autosize=True, hoverlabel=dict(bgcolor="#151A22", bordercolor=COLORS["line"], font_color=COLORS["ink"]),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(255,255,255,0.018)",
+        transition=dict(duration=500, easing="cubic-in-out"),
+        margin=dict(l=58, r=30, t=110, b=74),
     )
-    fig.update_xaxes(gridcolor=COLORS["line"], zerolinecolor=COLORS["line"], title_font_color=COLORS["muted"], title_font=dict(size=12), showline=False, mirror=False, ticks="outside", tickcolor=COLORS["line"])
-    fig.update_yaxes(gridcolor=COLORS["line"], zerolinecolor=COLORS["line"], title_font_color=COLORS["muted"], title_font=dict(size=12), showline=False, mirror=False, ticks="outside", tickcolor=COLORS["line"])
+    fig.update_xaxes(gridcolor=COLORS["grid"], zerolinecolor=COLORS["line"], title_font_color=COLORS["muted"], title_font=dict(size=12), showline=False, mirror=False, ticks="outside", tickcolor=COLORS["line"], automargin=True)
+    fig.update_yaxes(gridcolor=COLORS["grid"], zerolinecolor=COLORS["line"], title_font_color=COLORS["muted"], title_font=dict(size=12), showline=False, mirror=False, ticks="outside", tickcolor=COLORS["line"], automargin=True)
     return fig
 
 
 def add_map_layout(fig, zoom=3.6, center=(22.5, 80.0)):
-    fig.update_layout(**{MAP_LAYOUT_KEY: dict(style="open-street-map", zoom=zoom,
+    fig.update_layout(**{MAP_LAYOUT_KEY: dict(style="carto-darkmatter", zoom=zoom,
                                               center=dict(lat=center[0], lon=center[1]))})
     return fig
 
@@ -271,25 +340,23 @@ def selected_rows(frame, state):
 
 # Dash page components use inline style dictionaries; no CSS file or injected CSS is used.
 CARD_STYLE = {
-    "backgroundColor": COLORS["surface"], "border": f"1px solid {COLORS['line']}",
-    "borderRadius": "18px", "padding": "18px", "minWidth": 0, "flex": "1 1 420px",
-    "boxShadow": "0 0 22px rgba(69, 214, 176, 0.08), 0 14px 34px rgba(0, 0, 0, 0.34)",
+    "background": "linear-gradient(150deg, rgba(24,28,36,0.94) 0%, rgba(13,15,20,0.96) 100%)",
+    "border": "1px solid rgba(255,255,255,0.07)",
+    "borderRadius": "20px", "padding": "20px", "minWidth": 0, "flex": "1 1 420px",
+    "boxShadow": "0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 44px rgba(0, 0, 0, 0.45)",
 }
 WIDE_CARD_STYLE = {**CARD_STYLE, "flex": "1 1 100%"}
 GRID_STYLE = {"display": "flex", "flexWrap": "wrap", "gap": "18px", "alignItems": "stretch"}
 
 def chart_button_style(selected=False):
     return {
-        "backgroundColor": COLORS["accent"] if selected else COLORS["surface"],
-        "color": "#FFFFFF" if selected else COLORS["muted"],
-        "border": f"1px solid {COLORS['accent']}" if selected else f"1px solid {COLORS['line']}",
-        "borderRadius": "9px",
-        "padding": "8px 14px" if selected else "6px 11px",
-        "fontSize": "13px" if selected else "12px",
-        "fontWeight": 700 if selected else 500,
-        "cursor": "pointer",
-        "boxShadow": "0 0 18px rgba(217, 70, 239, 0.42)" if selected else "none",
-        "transition": "all 140ms ease",
+        "background": f"linear-gradient(135deg, {COLORS['accent']}, {COLORS['osm']})" if selected
+                      else "rgba(255,255,255,0.04)",
+        "color": "#04101A" if selected else COLORS["muted"],
+        "border": "1px solid transparent" if selected else "1px solid rgba(255,255,255,0.09)",
+        "borderRadius": "999px", "padding": "7px 16px", "fontSize": "12.5px",
+        "fontWeight": 700 if selected else 500, "cursor": "pointer",
+        "boxShadow": "0 6px 18px rgba(0,229,255,0.30)" if selected else "none",
     }
 
 def card(title, description, graph_id, figure, height=420, wide=False):
@@ -306,7 +373,7 @@ def card(title, description, graph_id, figure, height=420, wide=False):
         )
         for index, option in enumerate(options)
     ], style={"display": "flex", "flexWrap": "wrap", "gap": "8px", "margin": "2px 0 12px"})
-    return html.Div([
+    body = html.Div([
         html.Div([
             html.H3(title, style={"fontSize": "17px", "fontWeight": 600, "margin": "0", "color": COLORS["ink"]}),
             html.P(description, style={"fontSize": "12px", "margin": "6px 0 0", "color": COLORS["muted"]})
@@ -315,14 +382,16 @@ def card(title, description, graph_id, figure, height=420, wide=False):
         controls if options else None,
         dcc.Graph(id={"type": "chart-graph", "graph": graph_id}, figure=figure, responsive=True,
                   config={"displaylogo": False, "scrollZoom": False},
-                  style={"height": f"{height}px", "width": "100%"}),
+                  style={"height": f"{height}px", "width": "100%", "minWidth": 0, "maxWidth": "100%"}),
         html.P(
-            f"This chart shows {title.lower()}, with the comparison and units identified in the title, axes, or legend. "
-            f"It draws on {len(combined):,} cleaned combined station records (OCM: {len(ocm):,}; OSM: {len(osm):,}), "
-            "so interpret source differences in light of their separate coverage.",
+            f"Question: How does {title.lower()} vary across states, sources, or locations? "
+            f"Interpretation: the mapped sources contain {len(combined):,} cleaned combined records "
+            f"(OCM: {len(ocm):,}; OSM: {len(osm):,}), compared with {official_station_total:,} official stations. "
+            "What it hides: source coverage is incomplete, and official state totals do not identify individual station coordinates.",
             style={"fontSize": "12px", "lineHeight": "1.55", "margin": "8px 2px 0", "color": COLORS["muted"]},
         ),
-    ], style=style)
+    ], className="glass-card", style={**style, "width": "100%", "height": "100%"})
+    return dbc.Col(body, xs=12, md=12 if wide else 6, className="dashboard-grid-col")
 
 def section_title(title, note=None):
     return html.Div([
@@ -333,29 +402,34 @@ def section_title(title, note=None):
 def page_heading(title, subtitle):
     return html.Div([
         html.Div([
-            html.H1(title, style={"fontSize": "30px", "lineHeight": 1.15, "margin": 0, "color": COLORS["ink"]}),
+            html.H1(title, className="page-title", style={"fontSize": "30px", "lineHeight": 1.15, "margin": 0, "color": COLORS["ink"]}),
             html.P(subtitle, style={"fontSize": "14px", "margin": "8px 0 0", "maxWidth": "70ch", "color": COLORS["muted"]}),
         ]),
     ], style={"display": "flex", "flexWrap": "wrap", "justifyContent": "space-between",
               "alignItems": "end", "gap": "18px", "marginBottom": "22px"})
 
 def kpi(label, value, note, accent):
-    return html.Div([
+    body = html.Div([
         html.P(label, style={"fontSize": "12px", "margin": 0, "color": COLORS["muted"]}),
-        html.Div(value, style={"fontSize": "29px", "fontWeight": 700, "marginTop": "8px", "color": accent}),
+        html.Div(value, className="kpi-value", style={"fontSize": "30px", "fontWeight": 750, "marginTop": "8px", "color": accent}),
         html.P(note, style={"fontSize": "11px", "margin": "4px 0 0", "color": COLORS["muted"]}),
-    ], className="kpi-card", style={**CARD_STYLE, "flex": "1 1 180px", "padding": "17px 18px",
+    ], className="kpi-card glass-card", style={**CARD_STYLE, "height": "100%", "padding": "17px 18px",
               "--kpi-accent": accent,
               "border": f"1px solid {accent}",
               "boxShadow": f"0 0 20px {accent}20, 0 12px 28px rgba(0,0,0,0.30)"})
+    return dbc.Col(body, xs=12, sm=6, md=4, lg=2, className="dashboard-grid-col")
 
 def page_wrap(title, subtitle, children):
-    return html.Div([page_heading(title, subtitle), html.Div(children, style=GRID_STYLE)])
+    grid_children = [item if isinstance(item, dbc.Col) else dbc.Col(item, xs=12, className="dashboard-grid-col")
+                     for item in children]
+    return html.Div([page_heading(title, subtitle), dbc.Row(grid_children, className="dashboard-grid-row")],
+                    className="page-enter")
 
 def make_source_counts(state="All states / UTs"):
-    d = state_counts.nlargest(12, "Combined").sort_values("Combined")
+    available = query_state_counts()
+    d = available.nlargest(12, "Combined").sort_values("Combined")
     if state and state != "All states / UTs":
-        d = state_counts.loc[state_counts["state"] == state]
+        d = query_state_counts(state)
     fig = go.Figure()
     for label in ["Official", "OCM", "OSM", "Combined"]:
         fig.add_bar(x=d["state"], y=d[label], name=label, marker_color=SOURCE_COLORS[label],
@@ -380,11 +454,13 @@ def make_station_map(source="both", state="All states / UTs"):
     ]
     fig = go.Figure()
     for label, frame, color, name_col in frames:
-        hover = frame[name_col].fillna("").astype(str) + " · " + frame["state"].astype(str)
+        hover = (frame[name_col].fillna("").astype(str) + " · " + frame["state"].astype(str)
+                 + " · " + frame["lat"].map(lambda value: f"{value:.3f}°N")
+                 + ", " + frame["long"].map(lambda value: f"{value:.3f}°E"))
         fig.add_trace(ScatterMap(lat=frame["lat"], lon=frame["long"], mode="markers", showlegend=False,
-                                 visible=True, marker=dict(size=17, color=color, opacity=0.12), hoverinfo="skip"))
+                                 visible=True, marker=dict(size=17, color=color, opacity=0.18), hoverinfo="skip"))
         fig.add_trace(ScatterMap(lat=frame["lat"], lon=frame["long"], mode="markers", name=label,
-                                 visible=True, marker=dict(size=7, color=color, opacity=0.88), text=hover, hoverinfo="text"))
+                                 visible=True, marker=dict(size=7, color=color, opacity=0.95), text=hover, hoverinfo="text"))
     add_map_layout(fig)
     fig.update_layout(legend=dict(orientation="h", y=1.02, x=0.02))
     add_plot_buttons(fig, [
@@ -410,8 +486,8 @@ def make_treemap():
         fig.add_trace(go.Treemap(
             ids=ids, labels=labels, parents=parents, values=values, branchvalues="total",
             marker=dict(colors=colors,
-              colorscale=[[0, "#10182B"], [0.35, "#174A68"], [0.65, "#167E82"], [0.85, "#247DA8"], [1, COLORS["accent"]]],
-              showscale=True, colorbar=dict(title=dict(text=mode, font=dict(color=COLORS["ink"])),
+              colorscale=NEON_SCALE, line=dict(color=COLORS["background"], width=1.5),
+              showscale=True, colorbar=dict(outlinewidth=0, title=dict(text=mode, font=dict(color=COLORS["ink"])),
                                            ticksuffix="%" if mode == "Coverage" else "",
                                            tickfont=dict(color=COLORS["muted"]))),
             customdata=custom, texttemplate="<b>%{label}</b><br>%{value:,}", visible=visible,
@@ -451,7 +527,7 @@ def make_state_map(source="both", metric="stations", focus_state="All states / U
             is_zero = value == 0
             has_zero = has_zero or is_zero
             color = COLORS["bad"] if is_zero else sample_colorscale(
-                ["#10182B", "#123A59", "#14677A", "#16A6A2", "#37F0C0"],
+                NEON_COLORS,
                 [np.log10(value + 1) / np.log10(max_count + 1)],
             )[0]
             xs, ys = polygon_xy(feature)
@@ -469,8 +545,10 @@ def make_state_map(source="both", metric="stations", focus_state="All states / U
             visible=(source_label == default_source), showlegend=has_zero,
         ))
         trace_groups[source_label] = list(range(start, len(fig.data)))
-    fig.update_xaxes(visible=False, range=[66.5, 99.5], constrain="domain")
-    fig.update_yaxes(visible=False, range=[5.5, 38.5], scaleanchor="x", scaleratio=1 / np.cos(np.radians(22)))
+    fig.update_xaxes(visible=True, title="Longitude (°)", range=[66.5, 99.5], constrain="domain",
+                     showgrid=False, zeroline=False)
+    fig.update_yaxes(visible=True, title="Latitude (°)", range=[5.5, 38.5],
+                     scaleanchor="x", scaleratio=1 / np.cos(np.radians(22)), showgrid=False, zeroline=False)
     fig.update_layout(legend=dict(x=0.02, y=0.02, bgcolor="rgba(0,0,0,0)", groupclick="togglegroup"))
     n_traces = len(fig.data)
     buttons = []
@@ -508,7 +586,7 @@ def make_state_ranking(source="both", state="All states / UTs"):
         fig.add_trace(go.Bar(
             x=ranked[column], y=y_values, orientation="h", name=label,
             visible=(label == "Total"),
-            marker=dict(color=[COLORS["accent"] if value == ranked[column].max() else color for value in ranked[column]],
+            marker=dict(color=[COLORS["highlight"] if value == ranked[column].max() else color for value in ranked[column]],
                         line=dict(color="#070B16", width=0.8)),
             customdata=ranked["state"],
             hovertemplate="<b>%{customdata}</b><br>" + label + ": %{x:,}<extra></extra>",
@@ -522,7 +600,7 @@ def make_state_ranking(source="both", state="All states / UTs"):
         fig.add_hline(y=11, line_color=COLORS["line"], line_dash="dot", line_width=1.3)
     fig.update_yaxes(range=y_range, tickmode="array", tickvals=tickvals,
                      ticktext=initial_labels, title="Top 10 states / UTs  ·  gap  ·  Bottom 10")
-    fig.update_xaxes(title="Station count")
+    fig.update_xaxes(title="Station count (stations)")
     buttons = []
     for index, (label, _, _) in enumerate(source_columns):
         visible = [i == index for i in range(len(source_columns))]
@@ -551,7 +629,7 @@ def make_coverage_figure():
                              hovertemplate="<b>%{y}</b><br>Coverage: %{x:.1f}%<br>Source stations: %{customdata[0]:,}"
                                            "<br>Official: %{customdata[1]:,}<extra></extra>"))
         fig.add_trace(go.Scatter(x=zero["coverage"], y=zero["state"], mode="markers", name=f"{label} · zero",
-                                 marker=dict(color=COLORS["warning"], size=10), visible=visible, showlegend=False,
+                                 marker=dict(color=COLORS["bad"], size=12, line=dict(color=COLORS["ink"], width=1)), visible=visible, showlegend=False,
                                  hovertemplate="<b>%{y}</b><br>0% coverage · no stations found<extra></extra>"))
     fig.update_xaxes(ticksuffix="%", title="Share of official station count")
     add_plot_buttons(fig, [visibility_button("Total (OCM + OSM)", [False, False, False, False, True, True]),
@@ -584,7 +662,7 @@ def make_density_map():
                 boundary_lat.extend([point[1] for point in ring] + [None])
     fig.add_trace(go.Scatter(
         x=boundary_lon, y=boundary_lat, mode="lines", name="State boundaries",
-        line=dict(color="#34435F", width=0.8), hoverinfo="skip", showlegend=False,
+        line=dict(color="rgba(190,205,235,0.38)", width=0.8), hoverinfo="skip", showlegend=False,
         visible=True,
     ))
 
@@ -599,11 +677,10 @@ def make_density_map():
             autocontour=False, zmin=0, zmax=common_max,
             contours=dict(start=1, end=common_max,
                           size=max(1, common_max / 12), coloring="fill"),
-            colorscale=[[0, "#10182B"], [0.25, "#FBBF24"], [0.55, "#F97316"],
-                        [0.8, "#DC2626"], [1, "#67E8F9"]],
-            colorbar=dict(title="Stations / grid cell", tickmode="linear",
+            colorscale=NEON_SCALE,
+            colorbar=dict(outlinewidth=0, title="Stations / grid cell", tickmode="linear",
                           tick0=0, dtick=max(1, round(common_max / 5))),
-            line_smoothing=0.75, showscale=(label == "Total"),
+            line_smoothing=0.75, line_width=0, showscale=(label == "Total"),
             hovertemplate="Longitude: %{x:.2f}<br>Latitude: %{y:.2f}<br>"
                           "Stations in local grid: %{z:.0f}<extra></extra>",
             visible=(label == "Total"),
@@ -613,8 +690,8 @@ def make_density_map():
         visibility_button("OCM", [True, False, True, False]),
         visibility_button("OSM", [True, False, False, True]),
     ])
-    fig.update_xaxes(title="Longitude", range=lon_range, dtick=5, gridcolor=COLORS["line"])
-    fig.update_yaxes(title="Latitude", range=lat_range, dtick=5, gridcolor=COLORS["line"],
+    fig.update_xaxes(title="Longitude (°)", range=lon_range, dtick=5, gridcolor=COLORS["line"])
+    fig.update_yaxes(title="Latitude (°)", range=lat_range, dtick=5, gridcolor=COLORS["line"],
                      scaleanchor="x", scaleratio=1 / np.cos(np.radians(22)))
     return finish_figure(fig, "India station density · shared scale across sources", 560)
 
@@ -638,8 +715,12 @@ def make_state_gap(state="All states / UTs"):
     fig.add_vline(x=0, line_color=COLORS["muted"], line_width=1)
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(title="OCM − OSM difference (station records)")
-    add_plot_buttons(fig, [visibility_button("Record gap", [True, False]),
-                           visibility_button("Relative gap %", [False, True])])
+    add_plot_buttons(fig, [
+        {"label": "Record gap", "method": "update",
+         "args": [{"visible": [True, False]}, {"xaxis.title.text": "OCM − OSM difference (station records)"}]},
+        {"label": "Relative gap %", "method": "update",
+         "args": [{"visible": [False, True]}, {"xaxis.title.text": "Difference as share of larger source (%)"}]},
+    ])
     return finish_figure(fig, "Largest OCM–OSM state gaps", 520)
 
 
@@ -679,10 +760,11 @@ def make_distance_histogram():
     for mask, label, color in masks:
         fig.add_trace(go.Histogram(x=logs.loc[mask], name=label, visible=True,
                                    xbins=dict(start=start, end=end, size=size), opacity=0.82,
-                                   marker_color=color, marker_line_color="#BDD2D9", marker_line_width=0.4,
+                                   marker_color=color, marker_line_color=COLORS["background"], marker_line_width=0.5,
                                    hovertemplate="log₁₀ distance: %{x:.2f}<br>Stations: %{y}<extra></extra>"))
-    fig.add_vline(x=np.log10(MATCH_M), line_dash="dash", line_color=COLORS["bad"],
-                  annotation_text="100 m match radius", annotation_position="top right")
+    fig.add_vline(x=np.log10(MATCH_M), line_dash="dash", line_color=COLORS["gold"], line_width=2,
+                  annotation_text="100 m match radius", annotation_position="top right",
+                  annotation_font_color=COLORS["gold"])
     fig.update_layout(barmode="overlay", legend=dict(orientation="h", y=1.12, x=0), bargap=0.04)
     fig.update_xaxes(tickvals=np.log10([1, 10, 100, 1000, 10000, 100000]),
                      ticktext=["1 m", "10 m", "100 m", "1 km", "10 km", "100 km"],
@@ -700,13 +782,14 @@ def make_distance_ecdf():
     ref_pct = np.array([(osm_points["nearest_ocm_m"] <= d).mean() * 100 for d in ref])
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=distances, y=percent, mode="lines", name="Cumulative share",
-                             line=dict(color=COLORS["osm"], width=3),
+                             line=dict(color=COLORS["osm"], width=3.5),
+                             fill="tozeroy", fillcolor=hex_rgba(COLORS["osm"], 0.10),
                              hovertemplate="≤ %{x:,.0f} m: %{y:.1f}%<extra></extra>"))
     fig.add_trace(go.Scatter(x=ref, y=ref_pct, mode="markers+text", name="Reference distances",
-                             marker=dict(size=11, color=[COLORS["ocm"], COLORS["accent"], COLORS["warning"], COLORS["bad"]],
-                                         line=dict(color=COLORS["ink"], width=1)),
+                             marker=dict(size=13, color=[COLORS["osm"], COLORS["gold"], COLORS["warning"], COLORS["bad"]],
+                                         line=dict(color=COLORS["ink"], width=1.2)),
                              text=[f"{p:.0f}% ≤ {d:,} m" for d, p in zip(ref, ref_pct)],
-                             textposition="bottom right", hoverinfo="skip"))
+                             textposition="bottom right", textfont=dict(color=COLORS["ink"], size=12), hoverinfo="skip"))
     fig.update_xaxes(type="log", title="Distance to nearest OCM station · metres")
     fig.update_yaxes(ticksuffix="%", range=[0, 102], title="Cumulative share of OSM stations")
     add_plot_buttons(fig, [visibility_button("Curve + markers", [True, True]),
@@ -726,6 +809,7 @@ def make_southern_comparison():
                          hovertemplate="<b>%{y}</b><br>OSM: %{x:,}<extra></extra>"))
     fig.update_layout(barmode="group", legend=dict(orientation="h", y=1.12, x=0))
     fig.update_yaxes(autorange="reversed")
+    fig.update_xaxes(title="Station count (stations)")
     add_plot_buttons(fig, [visibility_button("OCM + OSM", [True, True]),
                            visibility_button("OCM", [True, False]),
                            visibility_button("OSM", [False, True])])
@@ -738,7 +822,7 @@ def make_missing_chart():
         missing = frame.isna().mean().mul(100).sort_values(ascending=False).head(12)
         d = pd.DataFrame({"field": [f"{source} · {col}" for col in missing.index], "value": missing.values})
         d = d.sort_values("value", ascending=True)
-        bar_colors = [COLORS["accent"] if value == d["value"].max() else color for value in d["value"]]
+        bar_colors = [COLORS["highlight"] if value == d["value"].max() else color for value in d["value"]]
         fig.add_trace(go.Bar(y=d["field"], x=d["value"], orientation="h", name=source, marker_color=bar_colors,
                              visible=True, hovertemplate="%{y}<br>Missing: %{x:.1f}%<extra></extra>"))
     fig.update_xaxes(ticksuffix="%", range=[0, 105], title="Missing fields (%)")
@@ -761,11 +845,11 @@ def make_missing_heatmap():
     fig = go.Figure()
     fig.add_trace(go.Heatmap(z=left.to_numpy(dtype=int), x=[f"OCM · {c}" for c in left.columns],
                              y=list(range(len(left))), xgap=1, showscale=False, name="OCM",
-                             colorscale=[[0, "#111A2B"], [1, COLORS["bad"]]],
+                             colorscale=[[0, "#0F1830"], [1, COLORS["bad"]]],
                              hovertemplate="%{x}<br>Missing: %{z}<extra></extra>"))
     fig.add_trace(go.Heatmap(z=right.to_numpy(dtype=int), x=[f"OSM · {c}" for c in right.columns],
                              y=list(range(len(right))), xgap=1, showscale=False, name="OSM",
-                             colorscale=[[0, "#111A2B"], [1, COLORS["bad"]]],
+                             colorscale=[[0, "#0F1830"], [1, COLORS["bad"]]],
                              hovertemplate="%{x}<br>Missing: %{z}<extra></extra>"))
     fig.update_xaxes(tickangle=-55, title="Source field")
     fig.update_yaxes(showticklabels=False, autorange="reversed")
@@ -811,7 +895,7 @@ def make_before_after():
     frame = frame.sort_values("total", ascending=True)
     fig = go.Figure()
     fig.add_bar(y=frame["state"], x=frame["Before"], orientation="h", name="Before",
-                marker_color="#52617A", visible=True,
+                marker_color=COLORS["before"], visible=True,
                 hovertemplate="<b>%{y}</b><br>Before: %{x:,}<extra></extra>")
     fig.add_bar(y=frame["state"], x=frame["After"], orientation="h", name="After",
                 marker_color=COLORS["osm"], visible=True,
@@ -833,13 +917,13 @@ def make_record_totals():
     removed_pct = [count / raw_count * 100 if raw_count else 0
                    for count, raw_count in zip(removed, before)]
     fig = go.Figure()
-    fig.add_bar(x=labels, y=before, name="Before", marker_color=COLORS["official"], visible=True,
+    fig.add_bar(x=labels, y=before, name="Before", marker_color=COLORS["before"], visible=True,
                 text=[f"{n:,}" for n in before], textposition="inside",
-                textfont=dict(color="#050811", size=11),
+                textfont=dict(color=COLORS["ink"], size=11),
                 customdata=[[count, pct] for count, pct in zip(removed, removed_pct)],
                 hovertemplate="%{x} before: %{y:,}<br>Net fewer after cleaning: %{customdata[0]:,}"
                               " (%{customdata[1]:.1f}%)<extra></extra>")
-    fig.add_bar(x=labels, y=after, name="After", marker_color=COLORS["combined"], visible=True,
+    fig.add_bar(x=labels, y=after, name="After", marker_color=COLORS["osm"], visible=True,
                 text=[f"{n:,}" for n in after], textposition="inside",
                 textfont=dict(color="#050811", size=11),
                 customdata=[[count, pct] for count, pct in zip(removed, removed_pct)],
@@ -849,7 +933,7 @@ def make_record_totals():
         top = max(old_count, new_count)
         text = f"−{count:,} ({pct:.1f}%)"
         fig.add_annotation(x=label, y=top * 1.12, text=text, showarrow=False,
-                           font=dict(color=COLORS["accent"] if count == max(removed) else COLORS["muted"], size=12 if count == max(removed) else 10), yshift=7)
+                           font=dict(color=COLORS["highlight"] if count == max(removed) else COLORS["muted"], size=12 if count == max(removed) else 10), yshift=7)
     fig.update_layout(barmode="group", legend=dict(orientation="h", y=1.12, x=0))
     fig.update_yaxes(range=[0, max(before) * 1.32], title="Station records")
     add_plot_buttons(fig, [visibility_button("Before + after", [True, True]),
@@ -888,7 +972,8 @@ def make_power_box():
     for label, frame, color in [("OCM", ocm, COLORS["ocm"]), ("OSM", osm, COLORS["osm"])]:
         vals = frame["power_kw"].dropna()
         fig.add_trace(go.Box(y=vals, name=f"{label} · n={len(vals):,}", boxpoints="outliers",
-                             marker=dict(color=color, outliercolor=COLORS["bad"]), line_color=color, fillcolor=color, opacity=0.45))
+                             marker=dict(color=color, outliercolor=COLORS["bad"], size=4), line=dict(color=color, width=2),
+                             fillcolor=hex_rgba(color, 0.35)))
     fig.update_xaxes(title="Data source")
     fig.update_yaxes(type="log", title="Rated power (kW, log scale)")
     add_plot_buttons(fig, [visibility_button("OCM + OSM", [True, True]),
@@ -912,14 +997,23 @@ state_ranking_initial = make_state_ranking()
 state_gap_initial = make_state_gap()
 
 OVERVIEW = page_wrap("Overview", "A clear view of station coverage, source balance, and where points are located.", [
+    dbc.Col(html.Div([
+        html.Label("Focus the state comparison", htmlFor="state-filter",
+                   style={"fontSize": "12px", "fontWeight": 600, "color": COLORS["muted"]}),
+        dcc.Dropdown(id="state-filter", options=[{"label": item, "value": item} for item in STATE_OPTIONS],
+                     value="All states / UTs", clearable=False,
+                     style={"maxWidth": "420px", "marginTop": "6px", "color": "#152033"}),
+        html.Div("Showing the 12 highest combined state totals.", id="state-filter-summary",
+                 style={"fontSize": "12px", "color": COLORS["muted"], "marginTop": "7px"}),
+    ], className="glass-card", style={**CARD_STYLE, "padding": "14px 18px"}), xs=12, className="dashboard-grid-col"),
     kpi("OCM stations", f"{len(ocm):,}", "Cleaned station records", COLORS["ocm"]),
     kpi("OSM stations", f"{len(osm):,}", "Cleaned station records", COLORS["osm"]),
     kpi("Combined stations", f"{len(combined):,}", "Merged and de-duplicated", COLORS["combined"]),
     kpi("Official stations", f"{official_station_total:,}", "PIB state totals", COLORS["official"]),
-    kpi("Within 100 m", f"{matched_osm:,}", f"OSM stations near OCM · ≈ {matched_ocm:,} OCM sites", COLORS["accent"]),
+    kpi("Within 100 m", f"{matched_osm:,}", f"OSM stations near OCM · ≈ {matched_ocm:,} OCM sites", COLORS["highlight"]),
     card("Source counts by state", "Top 12 states by combined count; use the chart buttons to compare sources.",
          "overview-source-counts", source_counts_initial, 430, wide=True),
-    card("Station locations", "Use the local buttons to show OCM, OSM, or both.",
+    card("Station locations", "Map position encodes longitude (°) and latitude (°); hover for station name, state, and coordinates. Use the local buttons to show OCM, OSM, or both.",
          "overview-station-map", station_map_initial, 560, wide=True),
     card("State distribution", "Tile size is combined stations; color shows share of official stations found.",
          "overview-treemap", make_treemap(), 500, wide=True),
@@ -935,7 +1029,7 @@ GEOGRAPHY = page_wrap("Geographical Analysis", "Compare state-level coverage wit
          "geo-state-ranking", state_ranking_initial, 520),
     card("Coverage by source", "Buttons select OCM, OSM, or Total; PIB official totals are the denominator for every percentage.",
          "geo-coverage", make_coverage_figure(), 560),
-    card("Station density", "Switch between OCM, OSM, and combined point-density hotspots, or choose Official · estimated grid to view PIB state totals allocated evenly across grid cells within each state (an estimate, not station coordinates).", "geo-density", make_density_map(), 560),
+    card("Station density", "Switch between OCM, OSM, and combined point-density hotspots. PIB publishes state totals without station coordinates, so official counts are shown in the adjacent state map rather than represented as point locations.", "geo-density", make_density_map(), 560, wide=True),
 ])
 
 COMPARISON = page_wrap("OCM vs OSM Comparison", "Spatial matching uses each OSM station's nearest OCM station and a 100 m radius.", [
@@ -944,7 +1038,7 @@ COMPARISON = page_wrap("OCM vs OSM Comparison", "Spatial matching uses each OSM 
     card("Distance to the nearest OCM station", "Colors split points inside and outside the 100 m match radius.",
          "compare-distance", make_distance_histogram(), 430),
     card("Distance reference curve", "Share of OSM stations within several distance thresholds.",
-         "compare-ecdf", make_distance_ecdf(), 430),
+         "compare-ecdf", make_distance_ecdf(), 430, wide=True),
     card("OCM − OSM state gap", "Positive bars mean more OCM records; negative bars mean more OSM records.",
          "compare-state-gap", state_gap_initial, 520, wide=True),
     card("All India by state", "OCM and OSM station counts for every state and UT, sorted by combined volume.",
@@ -969,7 +1063,7 @@ QUALITY = page_wrap("Data Quality Analysis", "Review missing fields, cleaning ac
     card("Raw missingness pattern", "Sampled rows; red marks a missing field. Hover for source and field.",
          "quality-heatmap", make_missing_heatmap(), 500, wide=True),
     card("Cleaning log", "Largest logged actions by number of affected records.",
-         "quality-cleaning-log", make_cleaning_log(), 480),
+         "quality-cleaning-log", make_cleaning_log(), 480, wide=True),
     card("Before and after by state", "Sorted by combined record count; raw rows with no resolved state appear as Unmapped.",
          "quality-state-counts", make_before_after(), 650, wide=True),
     card("Overall record totals",
@@ -1007,13 +1101,13 @@ INFRASTRUCTURE = page_wrap("Charging Infrastructure", "Power categories are deri
 
 TAB_ACCENT = COLORS["ocm"]
 TAB_STYLE = {
-    "backgroundColor": COLORS["background"],
+    "backgroundColor": "transparent",
     "color": COLORS["muted"],
     "border": "none",
-    "borderBottom": "2px solid transparent",
-    "padding": "12px 18px",
-    "marginRight": "6px",
-    "borderRadius": "10px 10px 0 0",
+    "borderBottom": "none",
+    "padding": "10px 20px",
+    "marginRight": "0",
+    "borderRadius": "12px",
     "fontSize": "14px",
     "fontWeight": 600,
     "width": "auto",
@@ -1023,12 +1117,13 @@ TAB_STYLE = {
 TAB_SELECTED_STYLE = {
     **TAB_STYLE,
     "color": COLORS["ink"],
-    "borderBottom": f"2px solid {TAB_ACCENT}",
-    "boxShadow": "0 7px 16px -12px rgba(57, 198, 255, 0.9)",
+    "borderBottom": "2px solid transparent",
+    "boxShadow": "none",
 }
 
 APP_TABS = dcc.Tabs(
     id="dashboard-tabs", value="overview",
+    className="dashboard-tabs",
     colors={"border": COLORS["line"], "primary": TAB_ACCENT, "background": COLORS["background"]},
     children=[
         dcc.Tab(label="Overview", value="overview", children=OVERVIEW,
@@ -1053,8 +1148,8 @@ APP_TABS = dcc.Tabs(
 
 print("Dashboard pages ready: Overview, Geography, Comparison, Data Quality, Infrastructure.")
 
-app = Dash(__name__, title=PROJECT["title"])
-app.index_string = """
+app = Dash(__name__, title=PROJECT["title"], external_stylesheets=[dbc.themes.CYBORG])
+app.index_string = r"""
 <!DOCTYPE html>
 <html>
   <head>
@@ -1063,44 +1158,174 @@ app.index_string = """
     {%favicon%}
     {%css%}
     <style>
-      html, body {
-        margin: 0;
-        min-height: 100%;
-        background: #050811;
-      }
-      body { overflow-x: hidden; }
-      .nav-tab, .nav-tab--selected, .neon-button, .kpi-card {
-        position: relative !important;
-        transition: transform 240ms cubic-bezier(.2,.8,.2,1), filter 240ms ease,
-                    box-shadow 240ms ease !important;
-        transform-origin: center center !important;
-      }
-      .nav-tab:hover, .nav-tab--selected:hover, .neon-button:hover {
-        z-index: 5 !important;
-        transform: scale(1.07) !important;
-        filter: brightness(1.18) !important;
-        box-shadow: 0 0 22px rgba(57, 198, 255, 0.42) !important;
-      }
-      .nav-tab--selected {
-        transform: scale(1.025) !important;
-        animation: activeTabGlow 1.5s ease-in-out infinite alternate !important;
-      }
-      .kpi-card:hover {
-        z-index: 5 !important;
-        transform: translateY(-6px) !important;
-        filter: brightness(1.12) !important;
-        box-shadow: 0 0 5px var(--kpi-accent), 0 14px 28px rgba(0,0,0,0.42) !important;
-      }
-      @keyframes activeTabGlow {
-        from { filter: brightness(1); }
-        to { filter: brightness(1.2); }
-      }
+      :root { --bg:#050811; --ink:#EAF2FF; --muted:#A9B8D0; --line:#27314A; --ocm:#00E5FF; --osm:#39FF88;
+              --combined:#B26BFF; --accent:#00D4FF; --ease:cubic-bezier(.22,.9,.28,1); }
+      html, body { margin:0; min-height:100%; background:var(--bg); scroll-behavior:smooth; }
+      body { overflow-x:hidden; }
+      ::-webkit-scrollbar { width:10px; height:10px; }
+      ::-webkit-scrollbar-thumb { background:#232a3b; border-radius:10px; border:2px solid var(--bg); }
+      ::-webkit-scrollbar-thumb:hover { background:#34425e; }
+
+      /* ambient animated background */
+      body::before, body::after { content:""; position:fixed; z-index:0; pointer-events:none; border-radius:50%; will-change:transform; }
+      body::before { width:60vmax; height:60vmax; top:-25vmax; left:-15vmax;
+        background:radial-gradient(circle, rgba(0,229,255,.20), transparent 65%); animation:drift1 22s ease-in-out infinite alternate; }
+      body::after { width:55vmax; height:55vmax; bottom:-25vmax; right:-15vmax;
+        background:radial-gradient(circle, rgba(178,107,255,.18), transparent 65%); animation:drift2 26s ease-in-out infinite alternate; }
+      @keyframes drift1 { to { transform:translate(12vmax,10vmax) scale(1.15); } }
+      @keyframes drift2 { to { transform:translate(-10vmax,-8vmax) scale(1.2); } }
+      .app-shell { position:relative; z-index:1; }
+      .scroll-progress { position:fixed; top:0; left:0; height:3px; width:100%; z-index:200; transform-origin:left;
+        transform:scaleX(0); background:linear-gradient(90deg,#00D4FF,#39FF88,#B26BFF); }
+
+      /* header */
+      .app-header { position:sticky; top:0; z-index:50; backdrop-filter:blur(16px) saturate(140%);
+        -webkit-backdrop-filter:blur(16px) saturate(140%); border-bottom:1px solid rgba(255,255,255,.06) !important;
+        box-shadow:0 10px 40px rgba(0,0,0,.45) !important; animation:slideDown .7s var(--ease) both; }
+      @keyframes slideDown { from { opacity:0; transform:translateY(-24px); } }
+      @keyframes fadeIn { from { opacity:0; } }
+      .dashboard-main-title, .page-title {
+        background:linear-gradient(90deg,#EAF2FF 0%,#00D4FF 30%,#39FF88 55%,#B26BFF 80%,#EAF2FF 100%);
+        background-size:200% auto; -webkit-background-clip:text; background-clip:text;
+        -webkit-text-fill-color:transparent; color:transparent !important; animation:sheen 9s linear infinite; }
+      @keyframes sheen { to { background-position:200% center; } }
+      .status-pill { display:flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; font-size:12px;
+        color:var(--muted); background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); animation:fadeIn 1s .3s both; }
+      .live-dot { width:8px; height:8px; border-radius:50%; background:var(--osm); animation:pulse 2s infinite; }
+      @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(57,255,136,.6); } 70%,100% { box-shadow:0 0 0 9px rgba(57,255,136,0); } }
+
+      /* layout + reveal on scroll / tab change */
+      .dashboard-grid-row { row-gap:18px; margin-left:-9px; margin-right:-9px; }
+      .dashboard-grid-col { padding-left:9px; padding-right:9px; min-width:0; display:flex; }
+      .dashboard-grid-col:has(.Select-control), .dashboard-grid-col:has(.dash-dropdown) { position:relative; z-index:20; }
+      .page-enter { animation:pageIn .6s var(--ease) both; }
+      @keyframes pageIn { from { opacity:0; transform:translateY(18px); } }
+      .js-reveal .dashboard-grid-col { opacity:0; transform:translateY(34px) scale(.975);
+        transition:opacity .7s var(--ease), transform .7s var(--ease); transition-delay:var(--d,0ms); }
+      .js-reveal .dashboard-grid-col.is-visible { opacity:1; transform:none; }
+
+      /* tabs */
+      .dashboard-tabs { gap:4px; padding:6px !important; width:fit-content; max-width:100%; border-radius:16px;
+        border:1px solid rgba(255,255,255,.07) !important; background:rgba(15,18,24,.65);
+        backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+      .nav-tab { position:relative !important; overflow:hidden; border:0 !important; border-radius:12px !important;
+        background:transparent !important; color:var(--muted) !important; padding:10px 20px !important; margin:0 !important;
+        transition:color .25s ease, background .4s var(--ease), transform .35s var(--ease), box-shadow .35s ease !important; }
+      .nav-tab:hover { color:var(--ink) !important; background:rgba(255,255,255,.07) !important; transform:translateY(-2px) !important; }
+      .nav-tab--selected, .nav-tab--selected:hover { color:#04101A !important;
+        background:linear-gradient(135deg,#00D4FF,#39FF88) !important; transform:none !important;
+        box-shadow:0 8px 24px rgba(0,229,255,.35) !important; }
+
+      /* cards */
+      .glass-card { position:relative; transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .35s ease !important; }
+      .glass-card::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0;
+        transition:opacity .4s ease; z-index:0;
+        background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%), rgba(0,212,255,.13), transparent 45%); }
+      .glass-card:hover::before { opacity:1; }
+      .glass-card > * { position:relative; z-index:1; }
+      .glass-card:hover { transform:translateY(-4px); border-color:rgba(0,212,255,.35) !important;
+        box-shadow:0 0 0 1px rgba(0,212,255,.14), 0 26px 60px rgba(0,0,0,.55) !important; }
+      .kpi-card::after { content:""; position:absolute; left:0; top:0; height:3px; width:100%; border-radius:20px 20px 0 0;
+        background:linear-gradient(90deg,var(--kpi-accent),transparent); transform:scaleX(0); transform-origin:left;
+        transition:transform .6s var(--ease); }
+      .kpi-card:hover::after { transform:scaleX(1); }
+      .kpi-card:hover { transform:translateY(-8px) !important; border-color:var(--kpi-accent) !important;
+        box-shadow:0 0 0 1px var(--kpi-accent), 0 20px 46px rgba(0,0,0,.55) !important; }
+
+      /* chart buttons */
+      .neon-button { position:relative !important; overflow:hidden; font-family:inherit;
+        transition:transform .3s var(--ease), box-shadow .3s ease, background-color .3s ease, border-color .3s ease, filter .3s ease !important; }
+      .neon-button::after { content:""; position:absolute; top:0; left:-120%; width:70%; height:100%; pointer-events:none;
+        background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent); transform:skewX(-20deg);
+        transition:left .65s var(--ease); }
+      .neon-button:hover { transform:translateY(-2px) scale(1.05) !important; filter:brightness(1.15);
+        background-color:rgba(0,212,255,.16) !important; border-color:rgba(0,212,255,.65) !important;
+        box-shadow:0 8px 22px rgba(0,229,255,.25) !important; }
+      .neon-button:hover::after { left:140%; }
+      .neon-button:active { transform:scale(.94) !important; }
+
+      /* dropdown */
+      .Select-control, .Select--single > .Select-control, .dash-dropdown .Select-control {
+        background:#0F1218 !important; border:1px solid #27314A !important; color:#EAF2FF !important;
+        border-radius:12px !important; transition:border-color .25s ease, box-shadow .25s ease; }
+      .Select-value-label, .Select-placeholder, .Select-input > input,
+      .dash-dropdown .Select-value-label, .dash-dropdown .Select-placeholder { color:#EAF2FF !important; }
+      .Select-menu-outer, .VirtualizedSelectOption, .dash-dropdown .Select-menu-outer {
+        background:#0F1218 !important; color:#EAF2FF !important; border:1px solid #27314A !important; }
+      .VirtualizedSelectFocusedOption, .Select-option.is-focused { background:#172236 !important; color:#FFFFFF !important; }
+      .is-focused:not(.is-open) > .Select-control, .Select-control:hover { border-color:#00E5FF !important;
+        box-shadow:0 0 0 3px rgba(0,229,255,.12); }
+      .Select-arrow { border-top-color:#A9B8D0 !important; }
+
       @media (prefers-reduced-motion: reduce) {
-        .nav-tab, .nav-tab--selected, .neon-button, .kpi-card { transition: none !important; animation: none !important; transform: none !important; }
+        *, *::before, *::after { animation:none !important; transition:none !important; }
+        .js-reveal .dashboard-grid-col { opacity:1; transform:none; }
       }
+      @media (max-width: 640px) { .dashboard-main-title { font-size:23px !important; } .status-pill { display:none; } }
     </style>
+    <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var io = null, pending = false;
+      if (!reduce && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-reveal');
+        io = new IntersectionObserver(function (entries) {
+          var n = 0;
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var el = en.target; io.unobserve(el);
+            el.style.setProperty('--d', (n++ * 80) + 'ms');
+            el.classList.add('is-visible');
+            var k = el.querySelector('.kpi-value');
+            if (k) setTimeout(function () { countUp(k); }, 250);
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+      }
+      function countUp(el) {
+        var node = el.firstChild;
+        if (!node || node.nodeType !== 3 || !/^[\d,]+$/.test(node.nodeValue)) return;
+        var target = parseInt(node.nodeValue.replace(/,/g, ''), 10), t0 = null, dur = 1300;
+        function step(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+          node.nodeValue = Math.round(target * e).toLocaleString('en-US');
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      function scan() {
+        document.querySelectorAll('.dashboard-grid-col:not([data-rv])').forEach(function (el) {
+          el.setAttribute('data-rv', '1');
+          if (io) io.observe(el); else el.classList.add('is-visible');
+        });
+      }
+      new MutationObserver(function () {
+        if (pending) return; pending = true;
+        requestAnimationFrame(function () { pending = false; scan(); });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+
+      var raf = 0, lx = 0, ly = 0, tgt = null;
+      document.addEventListener('pointermove', function (e) {
+        var c = e.target.closest && e.target.closest('.glass-card');
+        if (!c) return;
+        lx = e.clientX; ly = e.clientY; tgt = c;
+        if (!raf) raf = requestAnimationFrame(function () {
+          raf = 0; var r = tgt.getBoundingClientRect();
+          tgt.style.setProperty('--mx', (lx - r.left) + 'px');
+          tgt.style.setProperty('--my', (ly - r.top) + 'px');
+        });
+      }, { passive: true });
+
+      window.addEventListener('scroll', function () {
+        var bar = document.querySelector('.scroll-progress'); if (!bar) return;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+      }, { passive: true });
+    })();
+    </script>
   </head>
   <body>
+    <div class="scroll-progress"></div>
     {%app_entry%}
     <footer>
       {%config%}
@@ -1111,36 +1336,66 @@ app.index_string = """
 </html>
 """
 app.layout = html.Div([
+    dcc.Store(id="dashboard-shared-data", data=state_counts.to_dict("records")),
     html.Div([
         html.Div([
             html.Div([
-                html.H1(PROJECT["title"], style={"fontSize": "21px", "margin": 0, "color": COLORS["ink"]}),
+                html.H1(PROJECT["title"], className="dashboard-main-title",
+                        style={"fontSize": "30px", "lineHeight": 1.15, "fontWeight": 750,
+                               "letterSpacing": "-0.5px", "margin": 0, "color": COLORS["ink"]}),
                 html.P(PROJECT["subtitle"], style={"fontSize": "12px", "margin": "4px 0 0", "color": COLORS["muted"]}),
             ]),
         ], style={"display": "flex", "gap": "12px", "alignItems": "center"}),
-    ], style={"display": "flex", "flexWrap": "wrap", "justifyContent": "space-between", "alignItems": "center",
+        html.Div([html.Span(className="live-dot"), f"{PROJECT['region']} · Updated {PROJECT['last_updated']}"],
+                 className="status-pill"),
+    ], className="app-header",
+       style={"display": "flex", "flexWrap": "wrap", "justifyContent": "space-between", "alignItems": "center",
               "gap": "16px", "padding": "15px 22px", "margin": "-20px -20px 22px",
-              "backgroundColor": COLORS["background"], "borderBottom": f"1px solid {COLORS['line']}",
-              "boxShadow": "0 0 18px rgba(57,198,255,0.08), 0 8px 30px rgba(0,0,0,0.38)"}),
+              "backgroundColor": "rgba(5,8,17,0.72)"}),
     APP_TABS,
     html.Div("Sources: OpenChargeMap, OpenStreetMap, and PIB official state totals · charger levels use station power in kW.",
              style={"fontSize": "11px", "marginTop": "24px", "padding": "15px 4px",
                     "color": COLORS["muted"], "borderTop": f"1px solid {COLORS['line']}"}),
-], style={"minHeight": "100vh", "padding": "20px", "backgroundColor": COLORS["background"], "border": "0",
+], className="app-shell", style={"minHeight": "100vh", "padding": "20px", "backgroundColor": "transparent", "border": "0",
           "color": COLORS["ink"], "fontFamily": "Arial, system-ui, sans-serif"})
 
 print("Dashboard ready. Each chart has its own local buttons.")
 
 
 @app.callback(
+    Output("state-filter-summary", "children"),
+    Input("state-filter", "value"),
+    State("dashboard-shared-data", "data"),
+)
+def update_state_filter_summary(selected_state, shared_state_data):
+    filtered = query_state_counts(selected_state)
+    if selected_state and selected_state != "All states / UTs":
+        match = next((row for row in (shared_state_data or []) if row.get("state") == selected_state), None)
+        summary = (f"{selected_state}: {int(filtered.iloc[0]['Combined']):,} combined records from "
+                   f"{int(match['Official']):,} official stations." if match and not filtered.empty
+                   else "No state totals are available.")
+    else:
+        summary = "Showing the 12 highest combined state totals. Select one state to inspect its source counts."
+    return summary
+
+
+@app.callback(
     Output({"type": "chart-graph", "graph": MATCH}, "figure"),
     Output({"type": "chart-button", "graph": MATCH, "index": ALL}, "style"),
     Input({"type": "chart-button", "graph": MATCH, "index": ALL}, "n_clicks"),
+    Input("state-filter", "value"),
     State({"type": "chart-graph", "graph": MATCH}, "figure"),
+    State({"type": "chart-graph", "graph": MATCH}, "id"),
     prevent_initial_call=True,
 )
-def update_chart_controls(n_clicks, figure):
+def update_chart_controls(n_clicks, selected_state, figure, graph_id):
     triggered = ctx.triggered_id
+    if triggered == "state-filter":
+        if graph_id.get("graph") != "overview-source-counts":
+            return no_update, no_update
+        updated = make_source_counts(selected_state).to_dict()
+        button_count = len((updated.get("layout", {}).get("meta") or {}).get("chart_buttons", []))
+        return updated, [chart_button_style(index == 0) for index in range(button_count)]
     if not isinstance(triggered, dict):
         raise PreventUpdate
 
