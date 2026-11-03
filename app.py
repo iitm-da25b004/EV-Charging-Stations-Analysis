@@ -930,24 +930,48 @@ def make_cleaning_log():
         fig.add_annotation(text="Cleaning log columns are unavailable", x=0.5, y=0.5,
                            xref="paper", yref="paper", showarrow=False)
         return finish_figure(fig, "Cleaning operations", 390)
-    log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce").fillna(0)
-    log["label"] = log["source"].astype(str) + " · " + log["cleaning_step"].astype(str)
-    removed = log[log["action"].astype(str).str.contains("removed", case=False)].nlargest(12, "rows_affected")
-    modified = log[~log["action"].astype(str).str.contains("removed", case=False)].nlargest(12, "rows_affected")
-    all_rows = log.nlargest(14, "rows_affected")
+    log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce")
+    log = log.dropna(subset=["rows_affected"])
+    log["source_key"] = log["source"].astype(str).str.strip().str.casefold()
+    log["cleaning_step"] = log["cleaning_step"].astype(str).str.strip()
+    log["action"] = log["action"].astype(str).str.strip()
+
+    panels = []
+    for source_name, color in [("OCM", COLORS["ocm"]), ("OSM", COLORS["osm"])]:
+        grouped = (log[log["source_key"] == source_name.casefold()]
+                  .groupby(["cleaning_step", "action"], as_index=False)["rows_affected"].sum())
+        panels.append((source_name, color, grouped))
+    steps = sorted(set().union(*(set(frame["cleaning_step"]) for _, _, frame in panels)))
+    actions = sorted(set().union(*(set(frame["action"]) for _, _, frame in panels)))
+    if not steps or not actions:
+        fig = go.Figure()
+        fig.add_annotation(text="No OCM or OSM cleaning-log records to display", x=0.5, y=0.5,
+                           xref="paper", yref="paper", showarrow=False)
+        return finish_figure(fig, "Cleaning operations", 390)
+
     fig = go.Figure()
-    for label, frame, color, visible in [("All actions", all_rows, COLORS["combined"], True),
-                                         ("Rows removed", removed, COLORS["bad"], False),
-                                         ("Values modified", modified, COLORS["warning"], False)]:
-        fig.add_trace(go.Bar(y=frame["label"], x=frame["rows_affected"], orientation="h", name=label,
-                             marker_color=color, visible=visible, customdata=frame[["action"]],
-                             hovertemplate="%{y}<br>%{x:,} rows<br>%{customdata[0]}<extra></extra>"))
-    fig.update_yaxes(autorange="reversed", title="Cleaning action")
-    fig.update_xaxes(title="Rows affected (records)")
-    add_plot_buttons(fig, [visibility_button("All actions", [True, False, False]),
-                           visibility_button("Rows removed", [False, True, False]),
-                           visibility_button("Values modified", [False, False, True])])
-    return finish_figure(fig, "Cleaning operations · records affected", 470)
+    for source_name, color, grouped in panels:
+        grid = (grouped.pivot(index="cleaning_step", columns="action", values="rows_affected")
+                .reindex(index=steps, columns=actions).fillna(0))
+        fig.add_trace(go.Heatmap(
+            z=grid.to_numpy(), x=actions, y=steps, name=source_name,
+            colorscale=[[0, COLORS["plot"]], [1, color]], showscale=False,
+            hovertemplate=f"{source_name}<br>%{{y}}<br>%{{x}}<br>%{{z:,}} rows affected<extra></extra>"))
+    fig.update_layout(
+        margin=dict(l=12, r=12, t=12, b=12),
+        xaxis=dict(title="Cleaning action", domain=[0, 0.47], tickangle=-35),
+        xaxis2=dict(title="Cleaning action", domain=[0.53, 1], tickangle=-35),
+        yaxis=dict(title="Cleaning step", autorange="reversed"),
+        yaxis2=dict(title="", autorange="reversed", matches="y"),
+        annotations=[
+            dict(text="OCM", x=0.235, y=1.12, xref="paper", yref="paper", showarrow=False,
+                 font=dict(color=COLORS["ocm"], size=14)),
+            dict(text="OSM", x=0.765, y=1.12, xref="paper", yref="paper", showarrow=False,
+                 font=dict(color=COLORS["osm"], size=14)),
+        ])
+    fig.data[0].update(xaxis="x", yaxis="y")
+    fig.data[1].update(xaxis="x2", yaxis="y2")
+    return finish_figure(fig, "Cleaning operations · affected records by source", 470)
 
 
 def make_before_after():
@@ -955,40 +979,58 @@ def make_before_after():
     after = state_after.reindex(state_counts["state"], fill_value=0)
     frame = pd.DataFrame({"state": state_counts["state"], "Before": before.values, "After": after.values})
     frame["total"] = frame["Before"] + frame["After"]
+    frame["change_pct"] = np.where(
+        frame["Before"] > 0,
+        (frame["After"] - frame["Before"]) / frame["Before"] * 100,
+        np.where(frame["After"] > 0, 100.0, 0.0),
+    )
     frame = frame.sort_values("total", ascending=True).reset_index(drop=True)
     states = frame["state"].tolist()
-    # One connector per state, with the percentage change centered above it.
-    line_x, line_y, label_x, label_y, change_labels = [], [], [], [], []
-    for row in frame.itertuples(index=False):
-        line_x.extend([row.Before, row.After, None])
-        line_y.extend([row.state, row.state, None])
-        pct = ((row.After - row.Before) / row.Before * 100) if row.Before else (100.0 if row.After else 0.0)
-        label = f"{pct:+.1f}%" if row.Before else ("New" if row.After else "0.0%")
-        label_x.append((row.Before + row.After) / 2)
-        label_y.append(row.state)
-        change_labels.append(label)
+    # Plot change relative to the before count so small cleaning differences
+    # remain visible; slight vertical separation keeps the two endpoints distinct.
+    before_x, after_x = [], []
+    before_y, after_y = [], []
+    line_x, line_y = [], []
+    labels = []
+    for i, row in enumerate(frame.itertuples(index=False)):
+        y_before, y_after = i - 0.12, i + 0.12
+        pct = float(row.change_pct)
+        before_x.append(0.0)
+        before_y.append(y_before)
+        after_x.append(pct)
+        after_y.append(y_after)
+        line_x.extend([0.0, pct, None])
+        line_y.extend([y_before, y_after, None])
+        labels.append("New" if row.Before == 0 and row.After > 0 else f"{pct:+.1f}%")
+
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=line_x, y=line_y, mode="lines",
-                             line=dict(color=COLORS["line"], width=3), name="Change",
-                             hoverinfo="skip", visible=True))
-    fig.add_trace(go.Scatter(x=label_x, y=label_y, mode="text", text=change_labels,
+    fig.add_trace(go.Scatter(x=line_x, y=line_y, mode="lines", name="Change",
+                             line=dict(color=COLORS["line"], width=3), hoverinfo="skip"))
+    fig.add_trace(go.Scatter(x=before_x, y=before_y, mode="markers", name="Before (0% baseline)",
+                             marker=dict(color=COLORS["before"], size=12,
+                                         line=dict(color=COLORS["ink"], width=1)),
+                             customdata=frame[["state", "Before", "After"]].to_numpy(),
+                             hovertemplate="<b>%{customdata[0]}</b><br>Before: %{customdata[1]:,}"
+                                           "<br>After: %{customdata[2]:,}<extra></extra>"))
+    fig.add_trace(go.Scatter(x=after_x, y=after_y, mode="markers+text", text=labels,
                              textposition="top center", textfont=dict(color=COLORS["ink"], size=11),
-                             name="% change", hoverinfo="skip", visible=True))
-    fig.add_trace(go.Scatter(x=frame["Before"], y=states, mode="markers", name="Before",
-                             marker=dict(color=COLORS["before"], size=11, line=dict(color=COLORS["ink"], width=1)),
-                             customdata=frame[["After"]], visible=True,
-                             hovertemplate="<b>%{y}</b><br>Before: %{x:,}<extra></extra>"))
-    fig.add_trace(go.Scatter(x=frame["After"], y=states, mode="markers", name="After",
-                             marker=dict(color=COLORS["osm"], size=11, line=dict(color=COLORS["ink"], width=1)),
-                             customdata=frame[["Before"]], visible=True,
-                             hovertemplate="<b>%{y}</b><br>After: %{x:,}<extra></extra>"))
-    fig.update_layout(legend=dict(orientation="h", y=1.12, x=0))
-    fig.update_yaxes(autorange="reversed", title="State / UT", categoryorder="array", categoryarray=states)
-    fig.update_xaxes(title="Station records", rangemode="tozero")
-    add_plot_buttons(fig, [visibility_button("Before + after", [True, True, True, True]),
-                           visibility_button("Before", [False, False, True, False]),
-                           visibility_button("After", [False, False, False, True])])
-    return finish_figure(fig, "State totals before and after cleaning · % change shown", 640)
+                             name="After (% change)",
+                             marker=dict(color=COLORS["osm"], size=12,
+                                         line=dict(color=COLORS["ink"], width=1)),
+                             customdata=frame[["state", "Before", "After"]].to_numpy(),
+                             hovertemplate="<b>%{customdata[0]}</b><br>Before: %{customdata[1]:,}"
+                                           "<br>After: %{customdata[2]:,}<br>Change: %{x:+.2f}%<extra></extra>"))
+    fig.update_layout(legend=dict(orientation="h", y=1.12, x=0),
+                      margin=dict(l=12, r=24, t=36, b=12))
+    fig.update_yaxes(autorange="reversed", title="State / UT", tickmode="array",
+                     tickvals=list(range(len(states))), ticktext=states, range=[len(states)-0.55, -0.55])
+    low = min(0.0, float(frame["change_pct"].min()))
+    high = max(0.0, float(frame["change_pct"].max()))
+    pad = max((high - low) * 0.18, 0.12)
+    fig.update_xaxes(title="Change after cleaning (%) · before is 0%", ticksuffix="%",
+                     range=[low - pad, high + pad], zeroline=True,
+                     zerolinecolor=COLORS["muted"], zerolinewidth=1.5)
+    return finish_figure(fig, "State totals before and after cleaning · relative change", 640)
 
 
 def make_record_totals():
@@ -1139,7 +1181,7 @@ QUALITY = page_wrap("Data Quality Analysis", "Review missing fields, cleaning ac
          "quality-heatmap", make_missing_heatmap(), 500, wide=True),
     card("Cleaning log", "Largest logged actions by number of affected records.",
          "quality-cleaning-log", make_cleaning_log(), 480, wide=True),
-    card("Before and after by state", "Dumbbell comparison sorted by combined count; labels show percentage change. Unresolved raw rows appear as Unmapped.",
+    card("Before and after by state", "Dumbbell shows each state’s change relative to its before count; hover for raw counts. Unresolved raw rows appear as Unmapped.",
          "quality-state-counts", make_before_after(), 650, wide=True),
     card("Overall record totals",
          "Values above each bar pair show the raw-to-cleaned reduction and percent change.",
