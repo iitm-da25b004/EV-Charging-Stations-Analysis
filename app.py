@@ -930,58 +930,24 @@ def make_cleaning_log():
         fig.add_annotation(text="Cleaning log columns are unavailable", x=0.5, y=0.5,
                            xref="paper", yref="paper", showarrow=False)
         return finish_figure(fig, "Cleaning operations", 390)
-
-    log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce")
-    log = log.dropna(subset=["rows_affected"])
-    log = log.loc[log["rows_affected"] >= 0].copy()
-    log["source_key"] = log["source"].astype(str).str.strip().str.casefold()
-    log["cleaning_step"] = log["cleaning_step"].astype(str).str.strip()
-    log["action"] = log["action"].astype(str).str.strip()
-
-    panels = []
-    for source_name, keys, color in [
-        ("OCM", ("ocm",), COLORS["ocm"]),
-        ("OSM", ("osm",), COLORS["osm"]),
-    ]:
-        subset = log[log["source_key"].isin(keys)]
-        grouped = (subset.groupby(["cleaning_step", "action"], as_index=False)["rows_affected"]
-                   .sum())
-        panels.append((source_name, color, grouped))
-
-    steps = sorted(set().union(*(set(frame["cleaning_step"]) for _, _, frame in panels)))
-    actions = sorted(set().union(*(set(frame["action"]) for _, _, frame in panels)))
-    if not steps or not actions:
-        fig = go.Figure()
-        fig.add_annotation(text="No OCM or OSM cleaning-log records to display", x=0.5, y=0.5,
-                           xref="paper", yref="paper", showarrow=False)
-        return finish_figure(fig, "Cleaning operations", 390)
-
+    log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce").fillna(0)
+    log["label"] = log["source"].astype(str) + " · " + log["cleaning_step"].astype(str)
+    removed = log[log["action"].astype(str).str.contains("removed", case=False)].nlargest(12, "rows_affected")
+    modified = log[~log["action"].astype(str).str.contains("removed", case=False)].nlargest(12, "rows_affected")
+    all_rows = log.nlargest(14, "rows_affected")
     fig = go.Figure()
-    for source_name, color, grouped in panels:
-        grid = (grouped.pivot(index="cleaning_step", columns="action", values="rows_affected")
-                .reindex(index=steps, columns=actions).fillna(0))
-        fig.add_trace(go.Heatmap(
-            z=grid.to_numpy(), x=actions, y=steps, name=source_name,
-            colorscale=[[0, COLORS["plot"]], [1, color]], showscale=False,
-            customdata=np.stack([grid.to_numpy()] * 2, axis=-1),
-            hovertemplate=f"{source_name}<br>%{{y}}<br>%{{x}}<br>%{{z:,}} rows affected<extra></extra>"
-        ))
-    fig.update_layout(
-        margin=dict(l=12, r=12, t=12, b=12),
-        xaxis=dict(title="Cleaning action", domain=[0, 0.47], tickangle=-35),
-        xaxis2=dict(title="Cleaning action", domain=[0.53, 1], tickangle=-35),
-        yaxis=dict(title="Cleaning step", autorange="reversed"),
-        yaxis2=dict(title="", autorange="reversed", matches="y"),
-        annotations=[
-            dict(text="OCM", x=0.235, y=1.12, xref="paper", yref="paper", showarrow=False,
-                 font=dict(color=COLORS["ocm"], size=14)),
-            dict(text="OSM", x=0.765, y=1.12, xref="paper", yref="paper", showarrow=False,
-                 font=dict(color=COLORS["osm"], size=14)),
-        ])
-    # Keep the OCM and OSM heatmaps in separate side-by-side panels.
-    fig.data[0].update(xaxis="x", yaxis="y")
-    fig.data[1].update(xaxis="x2", yaxis="y2")
-    return finish_figure(fig, "Cleaning operations · affected records by source", 470)
+    for label, frame, color, visible in [("All actions", all_rows, COLORS["combined"], True),
+                                         ("Rows removed", removed, COLORS["bad"], False),
+                                         ("Values modified", modified, COLORS["warning"], False)]:
+        fig.add_trace(go.Bar(y=frame["label"], x=frame["rows_affected"], orientation="h", name=label,
+                             marker_color=color, visible=visible, customdata=frame[["action"]],
+                             hovertemplate="%{y}<br>%{x:,} rows<br>%{customdata[0]}<extra></extra>"))
+    fig.update_yaxes(autorange="reversed", title="Cleaning action")
+    fig.update_xaxes(title="Rows affected (records)")
+    add_plot_buttons(fig, [visibility_button("All actions", [True, False, False]),
+                           visibility_button("Rows removed", [False, True, False]),
+                           visibility_button("Values modified", [False, False, True])])
+    return finish_figure(fig, "Cleaning operations · records affected", 470)
 
 
 def make_before_after():
@@ -1171,7 +1137,7 @@ QUALITY = page_wrap("Data Quality Analysis", "Review missing fields, cleaning ac
          "quality-missing", make_missing_chart(), 590, wide=True),
     card("Raw missingness pattern", "Sampled rows; red marks a missing field. Hover for source and field.",
          "quality-heatmap", make_missing_heatmap(), 500, wide=True),
-    card("Cleaning log", "Heatmaps compare cleaning actions by source; OCM and OSM use separate colors.",
+    card("Cleaning log", "Largest logged actions by number of affected records.",
          "quality-cleaning-log", make_cleaning_log(), 480, wide=True),
     card("Before and after by state", "Dumbbell comparison sorted by combined count; labels show percentage change. Unresolved raw rows appear as Unmapped.",
          "quality-state-counts", make_before_after(), 650, wide=True),
