@@ -1,12 +1,3 @@
-Unnamed: 0,source,cleaning_step,action,rows_affected
-0.0,OSM,duplicate records,Rows removed,2
-1.0,OSM,"state typos, case, spaces",State label repaired,2
-2.0,OCM,"state typos, case, spaces",State label repaired,268
-3.0,OCM,duplicate records,Rows removed,92
-4.0,OCM,"impossible power values(kw, 0 or > 450)",Values Blanked,53
-,OCM,Imputating Power,"Grouped by States, level id and current id and imputed their median",26
-,OSM,Imputed Quantity,Grouped by state and type id and then imputed their mode,12
-,OCM,Imputed Level ID,"Grouped by state, type id and current id and imputed",105
-,OCM,Imputed Current type ID,"Grouped by state, type id, level id and imputed their mode",326
-,OCM,"impossible power values(kw, 0 or > 450)",Values Blanked,53
-,OCM,Impossible Quantity Values(>15),Values Blanked,12
+source,cleaning_step,action,rows_affected
+OSM,duplicate records,Rows removed,1
+OSM,"state typos, case, spaces",State label repaired,0

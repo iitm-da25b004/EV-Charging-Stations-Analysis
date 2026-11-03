@@ -1,0 +1,4 @@
+﻿column,dtype,unit,source,allowed_range,notes
+state,str,none (category),Merged OSM + OCM stations. OSM: `state` from osm_data_raw merge; OCM: AddressInfo.StateOrProvince; both cleaned to standard names (inferred from file name; no source column),"{Kerala, Karnataka, Tamil Nadu, Andhra Pradesh, Telangana, Puducherry}","No nulls. Counts: Kerala 656, Karnataka 429, Tamil Nadu 269, Andhra Pradesh 36, Telangana 16, Puducherry 1. Puducherry appears here but not in the OCM-only export."
+lat,float64,decimal degrees (WGS84),OSM node/way centroid latitude or OCM AddressInfo.Latitude,6.0 to 37.5 for India; observed 8.115 to 18.823,"No nulls, no out-of-range values."
+long,float64,decimal degrees (WGS84),"OSM longitude (`lon`, renamed) or OCM AddressInfo.Longitude",68.0 to 97.5 for India; observed 11.302 to 83.525,"1 invalid row: Tamil Nadu, lat 9.357, long 11.302 (the Erode record, OCM id 301542). All other rows are 74.1 to 83.5. Fix or drop."

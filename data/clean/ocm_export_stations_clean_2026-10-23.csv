@@ -51,7 +51,6 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 313911,Kerala,8.686808046081069,76.82402232674082,2,Attingal,Aeron EVCS - GO EC,NH 66,695101.0,2025-06-15 15:18:00+00:00
 313406,Kerala,8.687607887565733,76.82992395389022,1,Attingal,Astro Burgers,Astro Kitchen,695101.0,2025-06-11 14:01:00+00:00
 313532,Kerala,8.690987763706332,76.8483977852415,6,Attingal,Avananchery KSEB EVCS - ChargeMOD,Attingal Nedumangad Road,695103.0,2025-06-11 14:01:00+00:00
-474468,Kerala,8.713974178521198,76.77971906925859,3,Kavalayur,AR Square EVCS | Kavalayoor,Varkkala Mananakku Road,695144.0,2026-01-22 13:55:00+00:00
 313913,Kerala,8.728845866034803,76.89844751364274,2,Karette,Karthika Residency Hotel EVCS - GO EC,Main Central Road,695608.0,2025-06-15 15:26:00+00:00
 297622,Tamil Nadu,8.72921,77.72092,1,Tirunelveli,Regency Tirunelveli By GRT Hotels,"10 A, 1 B, Trivandrum Road",627003.0,2025-04-07 13:39:00+00:00
 313910,Kerala,8.733067658594678,76.81064655334814,1,Attingal,Zenith EVCS - GO EC,NH 66,695605.0,2025-06-15 15:16:00+00:00
@@ -83,7 +82,7 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 474471,Kerala,8.962957682899102,76.83555763990444,2,Valakom,Gilgal EVCS | Fill Nxt | Valakom,MC Road,691532.0,2026-01-22 14:03:00+00:00
 313541,Kerala,8.966824195605966,77.05562962995492,1,Thenmala,Thenmala EVOK - ChargeMOD,Kollam Ottakkal Road,691308.0,2025-06-11 14:01:00+00:00
 313907,Kerala,8.982143340998263,76.80932966421278,2,Kottarakkara,Green Planet EVCS - GO EC,Main Central Road,691531.0,2025-06-15 15:02:00+00:00
-474474,Kerala,8.983229974793687,76.53477039800418,2,Chavara,Panamthodil Bakers | Chavara,NH 66,698582.0,2026-01-22 14:09:00+00:00
+474473,Kerala,8.983229974793687,76.53477039800418,2,Chavara,Panamthodil Bakers | Chavara,NH 66,698582.0,2026-01-22 14:09:00+00:00
 474472,Kerala,9.026472181320996,76.851901085588,1,Kunnicode,Pontoor EVCS | Fill Nxt | Kunnicode,Kollam - Shenkotta road,691322.0,2026-01-22 14:06:00+00:00
 313545,Kerala,9.030351870410756,76.78219777246784,1,Kottarakkara,Ente Veedu Interior (EVOK) - ChargeMOD,Main Central Road,691560.0,2025-06-11 14:43:00+00:00
 313903,Kerala,9.045128433314076,76.77360003943176,4,Inchakkad,Vrindavan EVCS - GO EC,Main Central Road,691560.0,2025-06-15 14:44:00+00:00
@@ -120,7 +119,6 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 313553,Kerala,9.229128424494249,76.84839128111668,1,Konni,Anaswara Jewellers EVCS - ChargeMOD,Estern Main Highway,689961.0,2025-06-11 15:27:00+00:00
 313554,Kerala,9.23250558016045,76.53790278235039,1,Mavelikkara,Askar EV - ChargeMOD,Mavelikkara Road,690101.0,2025-06-11 15:30:00+00:00
 313895,Kerala,9.246935401622352,76.75730779092834,2,Omallor,Anjaly EVCS - GO EC,Pathanamthitta Kaipattoor Road,689647.0,2025-06-15 14:08:00+00:00
-313555,Kerala,9.251673852976054,76.48723263635628,2,Harippad,Muzhangodayil EVCS - ChargeMOD,SH 80,690511.0,2025-06-11 15:35:00+00:00
 480412,Kerala,9.253682399563758,76.58650166246048,2,Mavelikkara,SR Commercial Centre EVCS,Mavelikkara-Kozhencherry Highway,690509.0,2026-03-16 11:16:00+00:00
 313894,Kerala,9.26377680925411,76.7854352998848,1,Pathanamthitta,Evergreen Continental EVCS - GO EC,College Road,689645.0,2025-06-15 14:04:00+00:00
 480435,Kerala,9.265237172773736,76.77803509536034,3,Pathanamthitta,Sihla Energy EVCS,Pathanamthitta Ring Road,689671.0,2026-03-16 13:07:00+00:00
@@ -522,7 +520,6 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 311610,Tamil Nadu,10.91863,76.98461,2,Coimbatore,Sundaram Motors Coimbatore,"1/166, Pollachi Main Road",641021.0,2026-02-25 13:36:00+00:00
 313718,Kerala,10.922820413293309,76.03291841407719,2,Karippol,Relax Point Restaurant,NH 66,676552.0,2025-06-13 12:44:00+00:00
 313804,Kerala,10.933556620012697,76.52721710150968,3,Mannarkkad,Oasis EV Super Charging Station,Kozhikode Palakkad Highway,678597.0,2025-06-14 16:15:00+00:00
-311643,Puducherry,10.93799,79.8224,1,Karaikal,AVS Imperiaa,"No: 9, 12 & 23-27, Thirunallar Road",609602.0,2025-04-07 14:07:00+00:00
 474575,Kerala,10.95035814349646,76.16323671441523,1,Parinthalmanna,Sam EVCV | Perinthalmanna,Valanchery Nilambur Road,679338.0,2026-01-23 11:49:00+00:00
 311527,Tamil Nadu,10.95696,77.85174,1,Thennilai,Adyar Ananda Bhavan,"SF.No.144, NH - 67",639206.0,2025-04-04 14:23:00+00:00
 311525,Tamil Nadu,10.95773,78.06033,1,Karur,Subbanna Hotel,"Madurai Bypass Road, Service Road",639001.0,2025-12-12 01:46:00+00:00
@@ -642,7 +639,6 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 308934,Tamil Nadu,11.36142,76.79607,1,Wellington,Wellington Gymkhana Club,"Old Neelambar 2, Wellington, Coonoor",643231.0,2025-03-04 03:24:00+00:00
 474585,Kerala,11.364746011174972,75.73944992877182,2,Vengalam,Kairali EVCS | Vengalam,Kannur Road,673318.0,2026-01-23 12:13:00+00:00
 311632,Tamil Nadu,11.37172,77.64731,1,Erode,Texvalley,"NH 544, Salem - Cochin Highway",638102.0,2025-04-07 13:26:00+00:00
-474587,Kerala,11.38212989549119,75.73661185868718,1,Thirivangoor,Flash Charge EVCS | Thirivangoor,NH 66 - Kozhikode Bypass`,673304.0,2026-01-23 12:19:00+00:00
 313506,Kerala,11.382827235535927,75.73593649657082,2,Kozhikode,Thiruvangoor EV Fast Charging Station - ChargeMOD,Kannur Road,673304.0,2025-06-13 13:28:00+00:00
 313725,Kerala,11.386628059572274,76.35472249074127,1,Vazhikadavu,Mountainpass Residency - ChargeMOD,Kozhikode Gudalur Road,679333.0,2025-06-13 13:13:00+00:00
 308930,Tamil Nadu,11.39057,76.69866,1,Ooty,Sterling Ooty - Fern Hill,"No. 73, Kundah House Road",643004.0,2025-03-04 03:24:00+00:00
@@ -842,7 +838,6 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 311455,Karnataka,12.78393,77.75433,1,Attibele,Sowmya Fuel Station,"Sy no 3, Hosur Road",562107.0,2025-03-31 15:43:00+00:00
 308905,Karnataka,12.78840738219364,77.73682462376587,1,Attibele,"Shell Recharge, Chandapura","44 Anekal, Balagaranahalli Road",562107.0,2025-03-31 15:21:00+00:00
 308919,Karnataka,12.79284,77.72766,1,Bengaluru,Jio BP Chandapura,"Survey No 73, Anekal, Neraluru",562107.0,2025-03-04 03:24:00+00:00
-297901,Tamil Nadu,12.79947247256655,80.22763805069019,1,Tiruporur,Hindustan EV Charge ,Near Bay Store,603103.0,2024-05-10 08:24:00+00:00
 308924,Karnataka,12.80007,77.41324,1,Bidadi,Eagleton The Golf Resort,"off Bangalore – Mysore Highway, Shyanamangala Cross, Mysore Road",562109.0,2025-03-04 03:24:00+00:00
 485770,Karnataka,12.824969442096815,75.17543659776558,1,Sathikallu,Hotel Shri Durga,"N H75, Kadosi Valya",574325.0,2026-04-16 15:31:00+00:00
 308918,Karnataka,12.82734,77.65552,1,Bengaluru,Blusmart Charging Station Electronic City Phase 1,"Maragondanahalli, Bommasandra",560100.0,2025-03-04 03:24:00+00:00
@@ -911,7 +906,6 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 478881,Tamil Nadu,12.9274339889228,79.93416222500605,4,Sriperumbudur,Pondur - Oragadam,SH 57,602105.0,2026-02-25 13:55:00+00:00
 308810,Karnataka,12.92786,77.63306,1,Bengaluru,Kabra Excelsior,"6/A, 80 Feet Rd, Koramangala 1A Block, Koramangala 3 Block,",560034.0,2025-02-18 09:17:00+00:00
 309310,Karnataka,12.928234378881882,77.68218794687056,1,Bengaluru,Courtyard by Marriott,Marathahalli - Sarjapur Outer Ring Road,560103.0,2025-03-07 16:59:00+00:00
-308644,Karnataka,12.92895876513468,75.76483175276223,1,Sakleshpura,Hotel Samrat Grand,NH-75 Bengaluru Mangaluru Road,573134.0,2025-02-09 04:44:00+00:00
 309277,Karnataka,12.92905,77.514789,1,Bengaluru,BESCOM Rajarajeshwari Nagar,"638, Kenchenahalli Main Road",560098.0,2025-03-07 16:59:00+00:00
 301544,Tamil Nadu,12.929099273160231,79.1336516,1,Vellore,Hotel Benzz Park,"4, Thottapalayam Pillayar Koil St",632004.0,2024-07-26 06:15:00+00:00
 309314,Karnataka,12.92924,77.70305,1,Bengaluru,Bellandur Charging Hub,"Fitso Panathur PK Sports, Swimming, No.6",560103.0,2025-03-07 16:59:00+00:00
@@ -933,7 +927,6 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 308731,Karnataka,12.94696,77.53247,5,Bengaluru,Shell Recharge Mysore Road,"C-77, 3rd Cross Rd, Ranganathan Colony, Mysore Road",560026.0,2025-02-18 12:09:00+00:00
 308997,Karnataka,12.94928,74.81044,1,Panambur,Deepak Sales and Services - BPCL Petrol Pump,West Coast NH 66 Opp Industrial Area Baikampady ,575010.0,2025-03-04 03:24:00+00:00
 309274,Karnataka,12.950278857508296,77.54055692747397,1,Bengaluru,BESCOM Byatarayanapura,"opp Byatarayanapura Traffic Police Station, Banashankari 1st Stage",560026.0,2025-03-07 16:59:00+00:00
-309222,Karnataka,12.95149,74.87191,1,Mangaluru,Mangaluru International Airport,"Parking - Bajpe Main Road, Kenjar HC",574142.0,2025-03-07 16:44:00+00:00
 309317,Karnataka,12.95179,77.70207,1,Bengaluru,"Jio-BP Pulse Hub, Marathalli","17, behind Biriyani Zone, Vivekananda Layout",560037.0,2025-03-07 16:59:00+00:00
 173082,Karnataka,12.952438850806772,77.63973152758626,2,Bangalore,Tata Fast Charger,Opposite Dell,,2021-03-03 10:10:00+00:00
 309297,Karnataka,12.952724425242494,77.64085233195198,1,Bengaluru,Divyashree Greens,"Visitor Parking, Pine Valley, Embassy Golf-links Business Park, Off Intermediate Ring Road ",560071.0,2025-03-07 16:59:00+00:00
@@ -1098,7 +1091,6 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 308939,Karnataka,13.42865,75.25619,2,Sringeri,Hotel Sharada Comforts,Chikmagaluru - Sringeri Road,577139.0,2025-03-04 03:24:00+00:00
 309226,Karnataka,13.45598,74.98411,1,Hebri,Krupa Motors & Fuels,"NH - 169A, Agumbe - Udupi Highway, Hebri",576112.0,2025-03-07 16:54:00+00:00
 309227,Karnataka,13.47826,74.7132,1,Sasthan,Ashitha Enterprises BPCL,"NH - 66, near Sasthan Toll Plaza, Gundmi Village",576226.0,2025-03-07 16:59:00+00:00
-459990,Karnataka,13.6062729,77.7872747,2,Yellagallahalli,Jio-BP Pulse,"Near The Big Bay India, Highway Pitstop",562104.0,2025-07-25 12:09:00+00:00
 481499,Karnataka,13.61215890500984,76.95345953343492,1,Karijevnahalli,Sri Kamadenu Veg Restaurant,Kallambella,572125.0,2026-04-08 16:32:00+00:00
 308716,Karnataka,13.632720837253624,74.70046050035235,1,Kundapura,Shrreyas Inn Hemmadi,,576201.0,2025-02-17 16:58:00+00:00
 309228,Karnataka,13.65205,74.70635,1,Tallur,Rajani Fuel Centre,"NH - 66, Kollur Mookambika - Kundapura Road",576230.0,2025-03-07 16:59:00+00:00
@@ -1137,22 +1129,16 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 311977,Andhra Pradesh,15.02621863896637,77.62107333728825,2,Miduthuru,Hotel Bluemoon,"Sy No. 116, NH-7, 1B, Mandal, near kasepally, Miduthuru, Peddvaduguru, Andhra Pradesh 515405",515405.0,2025-07-22 11:59:00+00:00
 309356,Karnataka,15.14016,76.97093,1,Ballari,Mahindra Bellary Motors,"NH 63, Bellary - Uravakonda - Anantapur Road",583101.0,2025-03-07 16:59:00+00:00
 309357,Karnataka,15.14327,77.0632,1,Hagari,Jio-BP Mobility Station PD Halli,"Sy No.44(P), NH - 67",583111.0,2025-03-07 16:59:00+00:00
-308723,Goa,15.154127161534504,73.95117826325884,1,Cavelossim,The St. Regis Resort,,403731.0,2025-02-17 16:58:00+00:00
 309355,Karnataka,15.1624,76.86862,1,Ballari,Bellad Enterprises Pvt Ltd,Hosapete Road,583102.0,2025-03-07 16:59:00+00:00
 297630,Karnataka,15.16839,75.14055,1,Tirumalakoppa,Ganesh Hotel,"Tirumalakoppa village N h 4 Tadas, cross, Hubli - Dharwad Hwy, ",581207.0,2025-02-17 16:56:00+00:00
 481501,Karnataka,15.184936484038705,75.13612460192677,1,Agadi,Hotel Punjab Junction,"near Shri Shiva Shakti Dham, Palikoppa",581207.0,2026-04-08 16:48:00+00:00
 308913,Karnataka,15.240056,75.14345,1,Hubballi,Shell Recharge Pale,Bengaluru - Mumbai Highway Chabbi Taluka,581207.0,2025-03-04 03:29:00+00:00
-308724,Goa,15.24629,73.92976,1,Benaulim,Fortune Resort Benaulim,"1795/H, Calwaddo, Benaulim, Goa 403716, India",403716.0,2025-02-17 16:58:00+00:00
 308946,Karnataka,15.27878,75.14759,1,Hubli,Sai Ganesh Restaurant,"NH 48 Service Road, Adargunchi ",580028.0,2025-03-04 03:24:00+00:00
 308996,Karnataka,15.28683,76.38577,1,Hosapete,Royal Orchid Central Kireeti,Station Road,583201.0,2025-03-04 03:24:00+00:00
-308725,Goa,15.3203,73.90176,1,Utorda,Royal Orchid Beach Resort & Spa,"Utorda Beach Rd, Utorda, Goa 403713",403713.0,2025-02-17 16:58:00+00:00
 308950,Karnataka,15.35533,75.08915,1,Hubballi,Salimath Engineers,"Salimath Building, No 18 & 19, Padma Housing Society, Airport Road",580030.0,2025-03-04 03:24:00+00:00
 308949,Karnataka,15.3593,75.12727,1,Hubballi,Shreya Stellar Mall,"Bus Stop, JGCC, PB Rd, Jayanagar",580021.0,2025-03-04 03:24:00+00:00
-308728,Goa,15.36121,73.95358,1,Verna,Audi Service Center,"Phase 4, Plot No N3/A/2B, near Rosenberger Electronic Pvt Ltd, Verna Industrial Estate, Verna, Goa 403722",403722.0,2025-02-17 16:58:00+00:00
 481502,Karnataka,15.369551854899184,75.11909436764411,1,Hubballi,Manickbag Automobiles,Dharwad Road,580031.0,2026-04-08 16:52:00+00:00
-308726,Goa,15.38793,73.86319,1,Vasco Da Gama,Magsons Supermarket,25-28 Greva Residency,403726.0,2025-03-04 03:29:00+00:00
 481503,Karnataka,15.394478733061298,75.00854070119784,1,Hubballi,Big Mishra Pedha Hubli-Dharwad Highway,"Jogellapur, NH-48 bypass",580114.0,2026-04-08 16:56:00+00:00
-308727,Goa,15.39724,73.81304,1,Vasco Da Gama,1930 Vasco Mall,"Swatantra Path, opp. The HQ, Vaddem, Vasco Da Gama, Goa 403802",403802.0,2025-02-17 16:57:00+00:00
 308951,Karnataka,15.40827,75.06133,1,Hubballi,MG Motor Bellad,"Opp NGEF, PB Rd, Rayapur",580025.0,2025-03-04 03:24:00+00:00
 309232,Karnataka,15.43437,74.46271,1,Ramnagar,CAFE PARADISE FAMILY RESTAURANT,"NH - 748, Akrali",581453.0,2025-03-07 16:59:00+00:00
 484922,Karnataka,15.43949698165044,74.88361551536256,2,Mugad,Highway Tadka,Goa Road,580007.0,2026-04-09 12:04:00+00:00
@@ -1177,48 +1163,23 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 309353,Andhra Pradesh,15.94075,77.42351,1,Mantralayam,Hotel Abode,Mantralayam,518345.0,2025-03-07 16:59:00+00:00
 308995,Karnataka,15.9663,75.01014,1,Yaragatti,HR Motel,"SH 20 Belagavi, Bagalkote - Belagavi Rd",591129.0,2025-03-08 17:13:00+00:00
 309422,Karnataka,15.99107,76.10002,1,Ilkal,Jio BP Mobility Station,"Truck Stop, No 69/3 Hungund, NH - 50",587125.0,2025-03-10 07:54:00+00:00
-308042,Maharashtra,16.00262179191823,74.04349269609781,2,Amboli,Hotel Madhuban EV Charging Station ,Amboli,416510.0,2025-01-22 10:44:00+00:00
-308057,Maharashtra,16.00265709948775,74.04357546588653,2,Amboli,Hotel Madhuban EV Charging Station ,Amboli ,416510.0,2025-01-23 07:44:00+00:00
 309423,Karnataka,16.053005252157334,76.06577132405101,1,Hungund,MR Residency,"M R Residency, Near APMC Bypass ",587118.0,2025-03-10 07:37:00+00:00
-308993,Maharashtra,16.14641,74.21505,1,Sulgaon,Hotel Paradise,Amboli Gadhinglaj Road,416505.0,2025-03-04 03:24:00+00:00
 309369,Karnataka,16.18182,75.63617,1,Bagalkote,BPCL Bagalkote,Murnala Village,587102.0,2025-03-08 17:17:00+00:00
 308994,Karnataka,16.19321,74.518,1,Chikkalagudda,Jio-BP Petrol Pump,"Survey No 305 & 314 Hukkeri, NH 48, near Belgaum Truck Stop",591314.0,2025-03-04 03:24:00+00:00
 309483,Karnataka,16.20816450549769,77.35246660991561,1,Raichur,Pearl EV Fast charger,"12/10-97-91, Ward 31",584101.0,2025-03-12 07:36:00+00:00
 485927,Andhra Pradesh,16.230967820072166,80.50969931337863,1,,Guntur - Chirala Road,Guntur - Chirala Road,522003.0,2026-04-20 11:07:00+00:00
 481506,Karnataka,16.395447585615557,74.37336389990233,1,Nipani,Hotel Udupi Grand,NH 48 Service Road,591237.0,2026-04-08 17:09:00+00:00
 474191,Karnataka,16.536666790073667,74.31995764262308,2,NH48,Viraj Junction EFill EVCS,NH48,591229.0,2026-01-18 06:37:00+00:00
-481507,Maharashtra,16.62190538834921,74.29599618904076,1,Kaneriwadi,Hotel Purn Kolhapuri,NH 48 highway Jajal Petrol Pump,416234.0,2026-04-08 17:13:00+00:00
 309425,Karnataka,16.664506543041398,75.80500547067186,1,Managuli,Tourist Hotel,"Zero Point Managuli, NH - 50",586122.0,2025-03-10 07:41:00+00:00
-481508,Maharashtra,16.682801730759486,74.27190754847119,1,Sarnobatwadi,Hotel Jurkis Thali Junction Kolhapur,"158/1, NH 48 Highway Service Road",416004.0,2026-04-08 17:16:00+00:00
-481512,Maharashtra,16.698876513466676,74.23114174500584,1,Kolhapur,Reliance Mall,"Site No 61, Subhash Road, Old Dalal Market",416002.0,2026-04-08 17:30:00+00:00
-481510,Maharashtra,16.70238664960913,74.25029800499102,1,Kolhapur,MAI Hyundai Kolhapur,"517, E, Ground Floor, GPT Complex, Old Pune-Bangalore Highway",416001.0,2026-04-08 17:24:00+00:00
-481509,Maharashtra,16.702524278100203,74.26649372291912,1,Kolhapur,CWC Kolhapur - I,Plot M - 12 ,416005.0,2026-04-08 17:21:00+00:00
-481511,Maharashtra,16.70295634772825,74.23709668798799,1,Kolhapur,Kolhapur Railway Station,"757, 3rd Ln, E Ward",416001.0,2026-04-08 17:27:00+00:00
-307911,Maharashtra,16.70336850326356,74.25045696673965,3,Kolhapur ,Vijaya Power Charging Station 60 Kw + 30 Kw,Dyp City Mall ,416003.0,2025-01-23 07:44:00+00:00
-484923,Maharashtra,16.731324639339437,74.28183031502982,1,Shiroli,"Unique Hyundai, Shiroli","122/1, Pune-Bangalore Highway",416122.0,2026-04-09 12:17:00+00:00
-484925,Maharashtra,16.745064120638784,74.32510322388913,1,Kolhapur,Hotel Vanashree Garden,Kolhapur - Sangli Highway,416005.0,2026-04-09 12:22:00+00:00
 309444,Karnataka,16.749470877729507,77.13011819812817,1,Yadgir,SLV Hotel & Family Restaurant,Chittapur Road,585201.0,2025-03-10 16:24:00+00:00
-484924,Maharashtra,16.753657471639805,74.27894909933461,1,Kolhapur,Konduskar Kia,"Plot No 6, Pune - Bengaluru Highway, near GNAT Industries",416122.0,2026-04-09 12:20:00+00:00
-307912,Maharashtra,16.78233409758907,74.27818103643983,3,Toap ,Vijata Power Charging Station 60 kW ,Shiye Phata ,416114.0,2025-01-20 16:05:00+00:00
 309426,Karnataka,16.81325,75.7416,1,Vijayapura,S-Hyper Mart,"NH - 50, Vijayapur - Sindagi Road",586103.0,2025-03-10 07:46:00+00:00
 478520,Telangana,16.814493844888574,78.14832853615515,2,,Driftnatuon Food Court NH44,NH44,509242.0,2026-02-21 07:38:00+00:00
 478519,Telangana,16.81475506843826,78.14840023044755,2,,Driftnation Food Court NH44,NH44,509242.0,2026-02-21 07:39:00+00:00
-484926,Maharashtra,16.82115204141675,74.28579030888565,1,Kolhapur,Jio-BP Mobility Station,"Survey No 335/336, NH 48, Vadgaon Peth  ",416112.0,2026-04-09 12:26:00+00:00
-484927,Maharashtra,16.821849058337982,74.28634524546301,1,Peth Vadgoan,Nakshatra Hotel,Opposite Jio Petrol Pump,416112.0,2026-04-09 12:29:00+00:00
-311479,Maharashtra,16.848363429872336,74.6051597388851,1,Sangli,Sangli,Sangli,416416.0,2025-04-05 13:59:00+00:00
 309427,Karnataka,16.849167933158057,75.73497557870112,1,Vijayapura,Bijjargi Motors,"NH - 50, Bye Pass, ",586104.0,2025-03-10 07:50:00+00:00
-484928,Maharashtra,16.86187060364415,74.29702275641802,1,Kini,Hotel 7/12 Food Mall,opp. to Chetan Motors,416112.0,2026-04-09 12:33:00+00:00
 309442,Karnataka,16.93447,76.26145,1,Sindgi Rural,New Sangeeta Gardens Family Restaurant,"NH - 50, Vijayapura - Gulbarga Roa",586128.0,2025-03-10 16:01:00+00:00
-484929,Maharashtra,16.96074917540507,74.27238858371413,1,Sangli,Jio-BP Mobility Station,"NH 48, 600, Bangalore - Pune Highway",415403.0,2026-04-09 12:35:00+00:00
 309387,Telangana,17.0,78.56117774292846,1,Hyderabad,"Anand Nagar, Hyderabad",near Kamineni Hospitals,500074.0,2025-03-29 03:39:00+00:00
-484930,Maharashtra,17.106772665855054,74.20528463090555,1,Kedargaon,One Bite Restaurant & Captains Paradise Lodge,"518, Gate no. 73/2",415406.0,2026-04-09 12:40:00+00:00
 309435,Karnataka,17.15414,75.79103,1,Sonakanahalli,Ashoka Village Resort,"NH - 52, Halagunaki Cross ",586104.0,2025-03-10 14:56:00+00:00
-484931,Maharashtra,17.20688925788464,74.15671570906908,1,Kale,HR Resort,Chandoli Road,415104.0,2026-04-09 12:42:00+00:00
-475401,Maharashtra,17.22435243142344,74.18016473328942,2,Narayanwadi,Sai Restaurant & Cafe,NH48,,2026-02-02 00:50:00+00:00
-484933,Maharashtra,17.225688254216273,74.18004450135562,1,Nandlapur,Sai Restaurant and Cafe,"NH 48, Kale - Pachwad Road",415539.0,2026-04-09 12:48:00+00:00
-484935,Maharashtra,17.27376683937693,74.18033478074976,1,Malkapur,Hotel Sangam,"NH 48, Pune-Bangalore Road",415110.0,2026-04-09 12:51:00+00:00
 309441,Karnataka,17.27460609347787,76.8740736873587,1,Kalaburgi,Sri Nisty Pvt,Nandoor K,585102.0,2025-03-10 15:58:00+00:00
-484936,Maharashtra,17.29809580708513,74.1672421570404,1,Gote,Hotel Mahendra,"NH 48, At. Gote Post. Mundhe",415124.0,2026-04-09 12:54:00+00:00
 309440,Karnataka,17.32724988186756,76.8677995465194,1,Kalaburagi,Aashirwaad Mangal Karyalay,"66, 2nd Cross, G D A Layout 1st Block",585105.0,2025-03-10 15:55:00+00:00
 479445,Telangana,17.340475789422385,78.54539549782817,1,Lb Nagar ,Blaze Fast Charger For 2 Ev Wheeler ,,,2026-03-03 14:43:00+00:00
 149527,Telangana,17.36334,78.4337,1,Hyderabad,Fortum Mahindra ,"Unnamed Road, Maruthi Nagar, Attapur.",500264.0,2023-03-26 11:51:00+00:00
@@ -1226,555 +1187,9 @@ id,state,lat,long,no.of.points,town,title,loc,postcode,date
 149533,Telangana,17.4249236,78.4219657,1,Hyderabad,Amplify Mobility,"8-2, 335/2, Rd Number 5, SBI Executive Enclave, Green Valley, Banjara Hills.",500034.0,2023-04-04 10:44:00+00:00
 149534,Telangana,17.44366,78.46395,1,Hyderabad,Fortum Mahindra,"Chikoti Gardens, Old Patigadda, Chikoti Gardens, Begumpet, Hyderabad, Telangana 500016, India",500016.0,2023-03-26 11:52:00+00:00
 149524,Telangana,17.50128,78.37811,1,Hyderabad,Fortum Mahindra ,"Hyder Nagar, RamNaresh Nagar",500090.0,2023-03-26 14:35:00+00:00
-484937,Maharashtra,17.606014312013446,74.03155558680098,1,Satara,Hotel Rajmarg,Bharatgaonwadi Satara-Kolhapur,415519.0,2026-04-09 12:57:00+00:00
-475680,Maharashtra,17.63735818944548,74.01217807085504,1,Satara,Amrai Resort,Amrai Resort,,2026-04-09 13:03:00+00:00
-484938,Maharashtra,17.637720837508112,74.01241295965058,3,Shendre,Amrai Resort,"NH 48, Shendre - Songaon Road",415519.0,2026-04-09 13:01:00+00:00
 309437,Karnataka,17.7392,77.3347,1,Mannaekhelli,Hotel 24,"NH - 65, near Mangalgi tollgate",585227.0,2025-03-10 15:02:00+00:00
 309438,Karnataka,17.7726,77.11402,1,Humnabad,Hotel BHP-6,"Opp Noor Dhaba, PYC Road, NH - 65",585330.0,2025-03-10 15:07:00+00:00
 309436,Karnataka,17.79618,77.42225,1,Chatnalli,Vintage Retreat Resort,SH 15 Bidar Mannakheli Highway ,585226.0,2025-03-10 14:59:00+00:00
-484939,Maharashtra,17.81036487491417,73.97103555789285,1,Anewadi,Anewadi Toll Plaza,"PSTR Anewadi Toll Plaza, N H 48",415020.0,2026-04-09 13:08:00+00:00
 309439,Karnataka,17.8286,76.90048,1,Sastapur,Punjabi Dhami Hotel,"NH - 65, Mumbai Highway",585327.0,2025-03-10 15:10:00+00:00
-484940,Maharashtra,17.86785873935572,73.95717787255023,1,Asale,Hotel Tatyancha Wada,N H 48,415513.0,2026-04-09 13:11:00+00:00
-484941,Maharashtra,17.89954189035585,73.97251179354416,1,Badewadi,Hotel Ruchi Park,Madras Bombay Trunk Road,415515.0,2026-04-09 13:13:00+00:00
-484942,Maharashtra,17.916981447964183,73.97485404432253,1,Anavadi,Hotel Sai Palace,"N H 48, near JB Petroleum",415515.0,2026-04-09 13:16:00+00:00
-479156,Odisha,17.952420999999998,83.416311,1,,Hindustan Petroleum Corporation Limited,"Ground Floor NH 5, Rajapulova, Maharajupeta, Visakhapatnam",,2026-03-01 09:26:00+00:00
-479158,Odisha,17.9524227,83.4163581,1,,Hindustan Petroleum Corporation Limited Charging Station,"XC28+XG9, Rajapulova",,2026-03-01 09:26:00+00:00
-479155,Odisha,17.957767699999998,83.1773604,1,,Tata Power Charging Station,"Survey No - 74/6&7, Gangubudi Village, Lakkavarapukota, Kothavalasa to L. Kota Hwy SH 39, VIZIANAGARAM",,2026-03-01 09:26:00+00:00
-484943,Maharashtra,17.97780430476992,73.98814830460636,1,Surur,Hotel Sai Park Inn,"Sr. No. 803, A/P Surur",415517.0,2026-04-09 13:20:00+00:00
-484944,Maharashtra,17.987737858886614,73.98952587881438,2,Wele,OscarWadi Misal,NH 48,415517.0,2026-04-09 13:23:00+00:00
-484945,Maharashtra,17.990830600792236,73.99070513633966,1,Wele,Hotel Ashirwad Inn,Pune - Satara Road ,415517.0,2026-04-09 13:25:00+00:00
-484946,Maharashtra,18.002654665762318,73.99485811928642,1,Wele,Hotel Aram Regency,"N H 48, Khambatki Ghat",415517.0,2026-04-09 13:26:00+00:00
-479163,Odisha,18.0203857,83.4020948,1,,Bolt.Earth Charging Station,"jonnada, Jonnada",,2026-03-01 09:26:00+00:00
-479164,Odisha,18.0418515,83.50972209999999,1,,JoulePoint Charging Station,"2GR5+QR9, Bhogapuram",,2026-03-01 09:26:00+00:00
-479162,Odisha,18.0565007,83.3971128,1,,Ather Grid Charging Station,"Survey number 81, 2, Chelavuru, visakhapatnam",,2026-03-01 09:26:00+00:00
-479070,Odisha,18.0570972,83.39718810000001,1,,Electric Vehicle Charging Station,"394W+RVP, JK Tiles, Chelavuru, Vizianagaram",,2026-03-01 09:26:00+00:00
-479157,Odisha,18.0801438,83.38535089999999,1,,Ather Grid Charging Station,"39JP+24W SRI VENKATESWARA CAR CARE, NH 26, VT Agraharam, Visakhapatnam, Sarika",,2026-03-01 09:26:00+00:00
-479159,Odisha,18.080786,83.38528,1,,Ather Grid Charging Station,"39JP+846, VT Agraharam, Vizianagaram",,2026-03-01 09:26:00+00:00
-479160,Odisha,18.0928016,83.3884047,1,,ParkNConnect Charging Station,"39VQ+27Q, Gandhi Nagar, Vizianagaram",,2026-03-01 09:26:00+00:00
-479154,Odisha,18.116682,83.13772,1,,Ather Grid Charging Station,"448Q+49Q, Srungavarapu kota, visakhapatnam",,2026-03-01 09:26:00+00:00
-484947,Maharashtra,18.117907588358737,73.9872937763649,1,Khandala,The Farmer's Kitchen,"Gate No 321, Near PARI COMPANY ",412801.0,2026-04-09 13:29:00+00:00
-484948,Maharashtra,18.127500236686505,73.9838751615155,1,,Sant Sawatamali,"Pandharpur phata, ",412801.0,2026-04-09 13:32:00+00:00
-479076,Odisha,18.139519,83.617595,1,,Tata Power Charging Station,"Sy No 41, Pydibhimavaram, on NH 16, Ranastalam, SRIKAKULAM",,2026-03-01 09:26:00+00:00
-479166,Odisha,18.1499177,83.6353106,1,,Jio-bp pulse Charging Station,"Chennai - Kolkata Hwy, Varisam",,2026-03-01 09:26:00+00:00
-308058,Maharashtra,18.157327156410943,73.960178446226,4,Shirwal,Vijaya Power Charging Station 60 + 60 kW,Shirwal ,412801.0,2025-01-23 07:44:00+00:00
-479165,Odisha,18.173032,83.676949,1,,Tata Power Charging Station,"Sy No 138/7, V), Ranastalam, Kosta",,2026-03-01 09:26:00+00:00
-308043,Maharashtra,18.27204627500295,73.85327216027895,4,Shirwal,Vikaya Power Solutions ,Shirwal,412801.0,2025-01-23 07:44:00+00:00
-479172,Odisha,18.2791756,83.5261386,1,,Ather Grid Charging Station,"7GHG+MFC SJJ Xerox & Stationary, HP Bunk, Garividi",,2026-03-01 09:26:00+00:00
-485108,Maharashtra,18.28154497701165,73.87636353467106,1,Kelwade Bhor,Grand Food Plaza,"N H 48, 562/2",412213.0,2026-04-10 14:21:00+00:00
-485109,Maharashtra,18.28557562798189,73.87505232753846,1,Kelawade,Jio-BP Mobility,"Chainage No 813, NH 48",412205.0,2026-04-10 14:23:00+00:00
-479173,Odisha,18.289378,83.914594,1,,Jio-bp,"Sy No 31, 8 & 31/9, Arasavilli, Srikakulam, Arasavilli Rural",,2026-03-01 09:26:00+00:00
-479169,Odisha,18.2958652,82.9144748,1,,Charzer Charging Station,"7WW7+6GC, Pandrangi, Panirangini",,2026-03-01 09:26:00+00:00
-479180,Odisha,18.295933,83.893148,1,,Ather Grid Charging Station,"7VWV+F5P Muncipal Ground, Ring Rd, Head Post Office Area, New Colony, Srikakulam",,2026-03-01 09:26:00+00:00
-479174,Odisha,18.3004408,83.8711628,1,,Voltran Charging Station,"Survey No: 75/27A, NH-16, Service Road, Eastern Marine Drive In Hotel, Kushalapuram, Kusharapuram",,2026-03-01 09:26:00+00:00
-479175,Odisha,18.309545999999997,83.91882,1,,Ather Energy Charging Station,"8W59+RG8, Patrunivalasa, Srikakulam",,2026-03-01 09:26:00+00:00
-485110,Maharashtra,18.310542527502665,73.86760940905836,1,Pune,Shell Petrol Pump,"Mumbai - Satara Highway, Vil",412205.0,2026-04-10 14:26:00+00:00
-479168,Odisha,18.3137141,82.8937424,1,,Electric Vehicle Charging Station,"Vizag Main Road, Araku Valley, Ravvalaguda",,2026-03-01 09:26:00+00:00
-479170,Odisha,18.3225938,82.8776518,1,,Ather Grid Charging Station,"Coffee Museum, Araku Valley - Pachipenta Vlg, R.T.C Complex, Visakhapatnam, Kantabamsuguda",,2026-03-01 09:26:00+00:00
-479177,Odisha,18.3226736,83.893722,1,,DK MOTORS,"Near AyyappaSwamy Temple Adivarampeta, Palakonda Rd, Balaga Rural",,2026-03-01 09:26:00+00:00
-479178,Odisha,18.3243588,83.9391102,1,,Tata Power Charging Station,"Ground Floor, Pedapadu Rd, Srikakulam, Pedapadu",,2026-03-01 09:26:00+00:00
-479089,Odisha,18.3262791,83.941268,1,,Jio-bp pulse Charging Station,"NH-16, Pedapadu",,2026-03-01 09:26:00+00:00
-479080,Odisha,18.337203799999997,82.87792549999999,1,,AtherGrid Charging Station,"8VPH+V5M, Araku Valley, visakhapatnam",,2026-03-01 09:26:00+00:00
-485111,Maharashtra,18.423345827831167,73.75486582515008,1,Pune,Datsons Electronics Pvt. Ltd,"Gat.No.30, Sinhagad Road, Gorhe Budruk, Tal- Haveli Next To Savali Resort, Off Sinhagad Road, Village Gorhe",411025.0,2026-04-10 14:32:00+00:00
-479176,Odisha,18.4243285,84.04802459999999,1,,Urzza Charging Station,"Meghana Conventions, NH-16, Service Road, Jammu Narasannapeta, Junction, Srikakulam, Narasannapeta",,2026-03-01 09:26:00+00:00
-485112,Maharashtra,18.45952286506575,73.78559864482418,2,Pune,Nanded City,"Destination Center, Nanded City Sinhgad Road",411068.0,2026-04-10 14:39:00+00:00
-485113,Maharashtra,18.482695102792377,73.80274365086417,1,Pune,Panchjanya Automobiles,"N H 48 Service Road, Warje",411058.0,2026-04-10 14:43:00+00:00
-479092,Odisha,18.503509299999997,83.2469705,1,,Tata Power Charging Station,"Survey No, 635/1238, Jeypore-Vizianagaram Rd, Kottakki, Ramabhadrapuram, Kottakki",,2026-03-01 09:26:00+00:00
-461277,Maharashtra,18.503925778446245,73.80373433483828,1,Pune,Shashtri Nagar ,Vanaz,411038.0,2025-09-22 18:40:00+00:00
-479095,Odisha,18.534753,83.651339,1,,Tata Power Charging Station,"Sy No 515/2, V), Vangara, Arasada, Srikakulam",,2026-03-01 09:26:00+00:00
-481498,Maharashtra,18.551668484658936,73.76101557363096,1,Pune,Shell Recharge Sus Road,Sus Lane Sus,411021.0,2026-04-08 15:13:00+00:00
-481497,Maharashtra,18.5534199309817,73.77066239419024,1,Pune,B4S Baner,"Phase 01, Mohan Nagar, Survey No 36/1, GF, Tierra Viva Society",411045.0,2026-04-08 15:12:00+00:00
-481496,Maharashtra,18.557345771328887,73.77053982274862,1,Pune,"Crystal Kia, Baner","Axis Centra, Baner Road",411069.0,2026-04-08 15:10:00+00:00
-481495,Maharashtra,18.56124353052958,73.7812056950576,1,Pune,Aditya School,"Aditya School, 20, Pancard Club Road",411069.0,2026-04-08 15:09:00+00:00
-481494,Maharashtra,18.56414082731241,73.77645742740673,1,Pune,Amar Business Zone,"Swati Park, Veerbhadra Nagar",411045.0,2026-04-08 15:07:00+00:00
-481493,Maharashtra,18.57893575826883,73.76250206523362,1,Pune,Balewadi Charge Park,Balewadi,411045.0,2026-04-08 15:05:00+00:00
-481492,Maharashtra,18.59629964353062,73.75599935970514,1,Pune,Gaurav Icon Tower,"Shankar Kalat Nagar, Wakad",411057.0,2026-04-08 15:02:00+00:00
-479094,Odisha,18.5970465,83.7640945,1,,okinawa electric scooter,"HQW7+RJ9, Main Road, Tamminaidu collage, Vadama",,2026-03-01 09:26:00+00:00
-481491,Maharashtra,18.599012307937844,73.75415702984328,1,Pune,MG Motor B.U. Bhandari Showroom,"Survey No 142, Hissa No 1/2/5 Mumbai Banglore Highway",411057.0,2026-04-08 15:00:00+00:00
-481489,Maharashtra,18.599090985407713,73.75190356008125,1,Pune,Hotel Sayaji Wakad,"135/136, Mumbai-Banglore Bypass Highway, Shankar Kalat Nagar",411057.0,2026-04-08 14:57:00+00:00
-481488,Maharashtra,18.59991835206595,73.7537161148497,1,Pune,Garve Hyundai,"S.No - 136/ 1, A/ 6, Pune - Mumbai Highway",411057.0,2026-04-08 14:54:00+00:00
-479186,Odisha,18.606024,84.22991499999999,1,,Ather Grid Charging Station,"1st Floor, Bhavani Nagar, Tekkali Main Rd, Mother Theresa School, Borigipeta, Tekkali",,2026-03-01 09:26:00+00:00
-479093,Odisha,18.6104394,83.39922849999999,1,,Electric Vehicle Charging Station,"J96X+5P2, Punubutchampeta, Komatipalli",,2026-03-01 09:26:00+00:00
-480935,Maharashtra,18.61358685499954,73.74883334321919,1,Pune,Shell Tathawade,"T Mulshi, Bengaluru - Mumbai Highway, Vill,",411033.0,2026-04-07 17:18:00+00:00
-480934,Maharashtra,18.61652961025573,73.74773834178781,1,Pune,"Burger King, Tathawade","Survey No 81/7, Unit No 1, 81/8",411033.0,2026-04-07 17:15:00+00:00
-480933,Maharashtra,18.623488205362765,73.74548104644525,1,Pune,Tata Motors Tathawade,"S No 129/23/1, near Mehendale Transformer, Ashok Nagar, ",411033.0,2026-04-07 17:12:00+00:00
-480932,Maharashtra,18.62389626695496,73.74563734187849,2,Pune,Sai Darbar Hotel,"Ashok Nagar, Tathawade Bearing Gate No-129/2B/1 At Village Tathawde, Taluka-Mulshi, Katraj-Dehu Road Bypass, Ashok Nagar",411033.0,2026-04-07 17:10:00+00:00
-480931,Maharashtra,18.62469386315059,73.71614384492979,1,Pune,"Life Republic, Hingewadi","Survey No.74, Marunji, Hinjawadi - Kasarsai Road",411057.0,2026-04-07 17:05:00+00:00
 312412,Telangana,18.63217083834048,78.20817022692324,1,Dichpally,Sri Sai Kanchetty Family Restaurant,Sudapally,,2025-05-12 11:29:00+00:00
-480930,Maharashtra,18.65176177650684,73.73354791594272,2,Pimpri-Chinchwad,E Fill Electric Charging Station,"NH4, Ravet",412101.0,2026-04-07 16:59:00+00:00
-479181,Odisha,18.7012078,82.879837,1,,Jio-bp,"Plot No 292/1001/2977/P &292/1002/2978/P, Deheraguda, Semiliguda, Mania",,2026-03-01 09:26:00+00:00
-479727,Maharashtra,18.717181904569728,74.18292088190788,1,Pune,Nikol EV Charging station ,"Pune Ahilyanagar Highway, Near Sai Shraddha Cng station, ",411014.0,2026-03-06 08:32:00+00:00
-479099,Odisha,18.7689167,83.4215387,1,,Electric Vehicle Charging Station,"QC9C+HHQ, Unnamed Road, Parvatipuram",,2026-03-01 09:26:00+00:00
-479190,Odisha,18.8020625,83.9918125,1,,DIMILI VILLAGE,"RX2Q+PW8, Dimili",,2026-03-01 09:26:00+00:00
 475550,Telangana,18.82290770769148,78.32172267909633,2,Armoor,JIO-BP Pulse,NH-44,503200.0,2026-02-10 05:11:00+00:00
-479191,Odisha,18.845465,84.50309999999999,1,,Ather Grid Charging Station,"4-55, old, NH16, Haripuram",,2026-03-01 09:26:00+00:00
-479187,Odisha,18.84732,82.56517099999999,2,,BPCL Charging Station,"MALKANGIRI,ODISHA,PIN-764045, Malkangiri",,2026-03-01 09:26:00+00:00
-479098,Odisha,18.8582131,82.5899051,1,,Tata Power Charging Station,"Bhaskar Rao Oil Mill, Jeypore-Vizianagaram Rd, Industrial Estate, Jeypore",,2026-03-01 09:26:00+00:00
-309235,Maharashtra,19.051818918414952,74.7234314557661,2,Ahmednagar,Indira Nagar,Neare Suraj Hotel,414001.0,2025-03-08 04:24:00+00:00
-92772,Maharashtra,19.0957956,72.92601089999994,3,Mumbai,Tata Power Receiving Station,"3, Vikhroli Village Road",400077.0,2017-09-10 11:59:00+00:00
-307102,Maharashtra,19.1166,72.82927,1,Mumbai,Andheri West,Four Bunglows,400057.0,2025-03-10 14:49:00+00:00
-298738,Maharashtra,19.139950824152606,72.85197359742608,1,,Balasaheb Thackeray Flyover,Balasaheb Thackeray Flyover,400029.0,2024-05-20 09:21:00+00:00
-190068,Maharashtra,19.140006053456133,72.85344382844949,1,Maharashtra,Mira Road ,"A/1104, unique heights, Poonam Garden, above new india co-op bank, near S K Stone, Mira Bhayender Rd, near S K Stone",401107.0,2024-06-07 09:50:00+00:00
-479105,Odisha,19.180776,84.725327,1,,Electric Vehicle Charging Station,"5PJF+9WX, NH 16, Girisola",,2026-03-01 09:26:00+00:00
-479103,Odisha,19.183324,84.727616,1,,BPCL Charging Station,"5PMH+82H, Girisola, GIRISOLA, Kochinda",,2026-03-01 09:26:00+00:00
-479102,Odisha,19.194212,84.61756,1,,Ather Grid Charging Station,"Shop No.10, 5th Line, Temple, Ashok Nagar, Chikiti, Khajuria",,2026-03-01 09:26:00+00:00
-201254,Maharashtra,19.24365159150088,73.13475572207244,1,Kalyan,Cinemax,Tycoons Residency,421301.0,2022-08-28 17:09:00+00:00
-479104,Odisha,19.26892,84.77745,1,,Ather Grid Charging Station,"Bus Stand, City, Haldiapadar Over Bridge, Brahmapur, Modanamohanpur",,2026-03-01 09:26:00+00:00
-479201,Odisha,19.2956471,84.81956579999999,1,,Ather Grid Charging Station,"PLOT NO-1801/3391, 1563/12047, NH-16, CHANDAN AGRO RICE TECH, Lanjipalli, Brahmapur",,2026-03-01 09:26:00+00:00
-479197,Odisha,19.2991714,84.83176309999999,1,,Tata Power Charging Station,"AH45, Ankuli, Brahmapur",,2026-03-01 09:26:00+00:00
-479119,Odisha,19.301504,84.83013,1,,Ather Grid Charging Station,"PLOT NO 335, KHATA NO 863/8027, SWASTIK FACTORY, PRIVATE LIMITED, NH 16 BYE PASS,ANKULI,MAHAVEER, NAGAR, BERHAMPUR, Ganjam, Odisha, 760010 behrampur",,2026-03-01 09:26:00+00:00
-479108,Odisha,19.303381,84.79504399999999,1,,Ather Grid Charging Station,"8Q3W+923, Ram Nagar, Brahmapur",,2026-03-01 09:26:00+00:00
-479109,Odisha,19.3057277,84.7817268,1,,Ather Charging Station,"Main road, Infront of Saraswati Sishu vidya Mandir, Neelakantha Nagar, Housing Board Colony, Brahmapur",,2026-03-01 09:26:00+00:00
-479118,Odisha,19.306037999999997,84.78173,1,,Ather Grid Charging Station,"8Q4J+CM9, Nilakantha Nagar Main Rd, Saraswati Sishu Mandir, Housing Board Colony, Brahmapur",,2026-03-01 09:26:00+00:00
-479122,Odisha,19.3071386,84.8292277,1,,Electric Vehicle Charging Station,"Gourahari Nagar, Brahmapur",,2026-03-01 09:26:00+00:00
-479115,Odisha,19.30744,84.81665,1,,Ather Grid Charging Station,"8R48+XMC, Baidyanath Nagar, Ayodhya Nagar, Brahmapur",,2026-03-01 09:26:00+00:00
-479210,Odisha,19.308462,84.77319,1,,Ather Grid Charging Station,"shyamala devi EV pvt ltd, andhapasra road, raja rani apartment, Old Berhampur, Housing Board Colony, Brahmapur",,2026-03-01 09:26:00+00:00
-479216,Odisha,19.31151,84.83354,1,,Ather Grid Charging Station,"Ground Floor, Infront of Yamaha Showroom, Dhoba Sahi, Khodasing, Brahmapur",,2026-03-01 09:26:00+00:00
-479207,Odisha,19.315211,84.85814400000001,2,,Tata Power Charging Station,"Dion Automotives pvt ltd, NH 16, bypass Road, Ganjam dhaba, Ambapua, Dura Bahadurpetta",,2026-03-01 09:26:00+00:00
-479206,Odisha,19.31608,84.85278,1,,Ather Grid Charging Station,"ALOK NAGAR, Ambapua, Gandhi Nagar Main, Brahmapur, Dura Bahadurpetta",,2026-03-01 09:26:00+00:00
-479123,Odisha,19.3171717,84.7772474,1,,Electric Vehicle Charging Station,"8Q8G+VV9, Triveni Nagar, Brahmapur",,2026-03-01 09:26:00+00:00
-479114,Odisha,19.3176997,84.79058359999999,1,,Electric Vehicle Charging Station,"8Q9R+36G, Phulbani - Bhanjanagar - Asika - Berhampur Rd, Baidiya Nath Pur, Brahmapur",,2026-03-01 09:26:00+00:00
-479211,Odisha,19.3194175,84.7844863,1,,Electric Vehicle Charging Station,"8Q9M+QQ9, Phulbani - Bhanjanagar - Asika - Berhampur Rd, Somanath Nagar, Brahmapur",,2026-03-01 09:26:00+00:00
-479112,Odisha,19.319885,84.78112999999999,1,,Ather Grid Charging Station,"Askar Road, Triveni Nagar, Brahmapur",,2026-03-01 09:26:00+00:00
-479113,Odisha,19.32163,84.86715,1,,Ather Grid Charging Station,"Jagannathpur Square Bypass N.H 5, Berhampur, Ganjam, Odisha-760011, Brahmapur",,2026-03-01 09:26:00+00:00
-479124,Odisha,19.324255,84.87503,1,,Ather Grid Charging Station,"Mandiapli,junction, raghunathpur, Brahmapur, odhisha",,2026-03-01 09:26:00+00:00
-479200,Odisha,19.334627,84.768619,1,,BPCL Charging Station,"8QM9+VC5, GIRISOLA,GIRISOLA Kochinda",,2026-03-01 09:26:00+00:00
-479125,Odisha,19.34123,84.76845,1,,Ather Grid Charging Station,"Soundrya Nagar near rajrani apartment behrampur odhisha 76001, Brahmapur",,2026-03-01 09:26:00+00:00
-479196,Odisha,19.447535,84.591458,1,,Maa Tara Tarini Tour And Travels,"CHXR+2H8, Pattapur",,2026-03-01 09:26:00+00:00
-312373,Maharashtra,19.520114483627125,74.20273682326365,1,Sangamner,Hotel Mayur Express,"Outside Sangamner, NH 60",411014.0,2025-05-11 09:54:00+00:00
-479220,Odisha,19.6331555,85.1353263,1,,Adani Charging Station,"J4MP+748 Chilika Inn Lodge & Kallyan Mandap, NH-16, Gurapalli, Keshpur",,2026-03-01 09:26:00+00:00
-479217,Odisha,19.652453,82.225619,1,,Tata Power Charging Station,"M62G+X6Q, Mainroad, Umerkote, Dangriguda",,2026-03-01 09:26:00+00:00
-469487,Maharashtra,19.67794066125505,72.90804616555647,2,Manor,Hyundai EV Chg Stn Manor,Food Hub,,2025-11-24 16:19:00+00:00
-479221,Odisha,19.6782474,85.1714786,1,,Tata Power Charging Station,"Narayani Chhaka Narayani Chhaka, Narayani Rd, Barkul",,2026-03-01 09:26:00+00:00
-479132,Odisha,19.67855,85.171409,1,,Jio-bp pulse Charging Station,"Narayani Restaurant Narayani Chak, Langaleswar Chak",,2026-03-01 09:26:00+00:00
-479135,Odisha,19.718938,85.5235713,1,,Electric Vehicle Charging Station,"PG9F+HCG, Panasapada, Anandapur",,2026-03-01 09:26:00+00:00
-479133,Odisha,19.71935,85.52448679999999,1,,Ather Grid Charging Station,"PG9F+PRV, Panasapada, Bhagabanpur",,2026-03-01 09:26:00+00:00
-479128,Odisha,19.731375,83.479141,1,,Jio-bp,"Khata No 23/162, Plot No 135/436, Goudaguda, Sibapadar",,2026-03-01 09:26:00+00:00
-479129,Odisha,19.749316,85.20759799999999,2,,BPCL Charging Station,"P6X5+P2H, DIST, KHURDA, Balugaon",,2026-03-01 09:26:00+00:00
-314018,Maharashtra,19.75759398843948,74.47634733215602,1,Shirdi ,Shirdi,Shirdi,423107.0,2025-06-23 04:29:00+00:00
-479226,Odisha,19.790746199999997,85.8030868,1,,Relux Charging Station,"Grand Resort, Baliapanda Housing Board Colony, Puri",,2026-03-01 09:26:00+00:00
-479138,Odisha,19.7952607,85.8132809,1,,Ather Grid Charging Station,"sea beach, Baliapanda Rd, light house, Puri",,2026-03-01 09:26:00+00:00
-479134,Odisha,19.799158,85.664566,1,,Ather Grid Charging Station,"QMX7+MR8, Brahmagiri Rd, sector 27, rohini, Puri, Kathuaredi",,2026-03-01 09:26:00+00:00
-479227,Odisha,19.8024197,85.8239399,1,,KACHERI SECTION TPCODL,"Bhanumati Rd, Dolamandap Sahi, Puri",,2026-03-01 09:26:00+00:00
-479139,Odisha,19.8134808,85.8362997,1,,G.K Rickshaw,"103, Gajapati Nagar Ln, Gajapati Nagar, Puri",,2026-03-01 09:26:00+00:00
-479239,Odisha,19.8373153,85.8366266,2,,Tata Power Charging Station,"RRPP+WMC, Grand Rd, Balagandi, Puri",,2026-03-01 09:26:00+00:00
-479237,Odisha,19.864923,85.66566999999999,1,,Ather Grid Charging Station,"khajuria PO, Khajuria Tehsil, Banapur, puri",,2026-03-01 09:26:00+00:00
-479238,Odisha,19.887409,85.803106,1,,Hindustan Petroleum Corporation Limited,"Ground Floor, NH 316, Bypass, Badshahi Rd, Chandanpur, Puri",,2026-03-01 09:26:00+00:00
-479242,Odisha,19.913864,85.98975,1,,Ather Grid Charging Station,"WX7Q+GWR, Bijipur, Gorual, Alisi",,2026-03-01 09:26:00+00:00
-479143,Odisha,19.924364,84.57135,1,,Ather Grid Charging Station,"Baunsalundi, Odisha 761125 bhanjanagar",,2026-03-01 09:26:00+00:00
-479231,Odisha,19.924915,83.174075,1,,Tata Power Charging Station,"Plot No 159/1700, Sakti Nagar Para, Bhawanipatna, Parmanandapur",,2026-03-01 09:26:00+00:00
-479236,Odisha,19.9604389,85.4336031,1,,Tata Power Charging Station,"Royal Cottage, Plot no-62/1165, Brahmapur Hwy, Srikrushnapur, Bhubaneswar, Champagada",,2026-03-01 09:26:00+00:00
-479244,Odisha,19.981225700000003,85.8251193,1,,Jio-bp pulse Charging Station,"Pattnakiya square, satasankha, Sakhigopal, Satasankha",,2026-03-01 09:26:00+00:00
-479144,Odisha,19.9901672,85.4736527,1,,Hindustan Petroleum Corporation Limited,"Ground Floor, Badapokharia",,2026-03-01 09:26:00+00:00
-479145,Odisha,19.995597,85.479968,1,,BPCL Charging Station,"XFWH+6XP, Badapokharia, Kuchinda",,2026-03-01 09:26:00+00:00
-479243,Odisha,20.001994,85.8205414,1,,Ather Charging Station,"2R2C+Q6V, Jasuapur, Satasankha",,2026-03-01 09:26:00+00:00
-479241,Odisha,20.0089777,85.8138496,1,,Electric Vehicle Charging Station,"NH 316, Teisipur, Satasankha",,2026-03-01 09:26:00+00:00
-479240,Odisha,20.0090935,85.81383199999999,1,,BPCL Charging Station,"2R57+JGP, Nanpur, Kuchinda",,2026-03-01 09:26:00+00:00
-479246,Odisha,20.0299963,86.13191499999999,1,,"MIRZA RIYAZ HOUSE , CONNON XEROX SERVICE CENTRE,","24HJ+XQV, Nua Hata, Bisulipada",,2026-03-01 09:24:00+00:00
-479245,Odisha,20.036226000000003,85.825447,1,,Jio-bp pulse Charging Station,"PIPILI, Nirmala",,2026-03-01 09:24:00+00:00
-479142,Odisha,20.038907,84.63856899999999,1,,Jio-bp,"Khatiyan No 557/418, Plot No 4149, Main Road, Karadabani Temple, Bhanjanagar, Lembhai, Berumabadi",,2026-03-01 09:26:00+00:00
-479230,Odisha,20.0887924,82.36210489999999,11,,Electric Vehicle Charging Station,"39Q6+GR9, SH 2, Indagaon",,2026-03-01 09:26:00+00:00
-479249,Odisha,20.141301,83.968362,1,,Jio-bp,"K Nuagaon, Kh No 370/356, PN 2144/2643 & 2144/2728, Mahasingi, Balliguda",,2026-03-01 09:24:00+00:00
-479250,Odisha,20.1545358,85.0637881,1,,Hindustan Petroleum Corporation Limited,"Ground Floor Similisahi, Khamarsahi, Nayagarh",,2026-03-01 09:24:00+00:00
-479251,Odisha,20.178873,85.61153,1,,Ather Grid Charging Station,"khata no-30, plot no 242, Lic Office, sanapalla, Khordha, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479283,Odisha,20.193901,85.85999199999999,1,,BPCL Charging Station,"5VV5+HX9, Bhubaneswar, Uttarasasan",,2026-03-01 09:24:00+00:00
-479252,Odisha,20.1939131,85.65214879999999,1,,Electric Vehicle Charging Station,"5MV2+HV6, Pitapalli, Khordha",,2026-03-01 09:24:00+00:00
-479248,Odisha,20.2027864,82.936256,1,,Electric Vehicle Charging Station,"6W3P+4G6, Bhursagura",,2026-03-01 09:24:00+00:00
-479262,Odisha,20.205643,85.644066,2,,Statiq Charging Station,"after entry from, main gate, Parking Bay 4, Kum, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479253,Odisha,20.223618,85.726762,1,,Electric Vehicle Charging Station,"6PFG+CPR, Khordha, Uttarmundamuhan",,2026-03-01 09:24:00+00:00
-479265,Odisha,20.2269974,85.841081,3,,Tata Power Charging Station,"3766, Samantarapur, Old Town, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479263,Odisha,20.2277148,85.73563039999999,1,,DiodeEV Charging Station,"6PHP+472 Rukmni Plaza, Badaraghunathpur, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479255,Odisha,20.2306078,85.7376707,2,,Tata Power Charging Station,"Plot No -11, NH5, Dasbatia, Tamando, Bhubaneswar, Badaraghunathpur",,2026-03-01 09:24:00+00:00
-479260,Odisha,20.238165,85.75664300000001,2,,Tata Power Charging Station,"IDCO, Plot No 16, 17, 32&33, Kalinga Vihar, Industrial Area, Bhagawanpur, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479254,Odisha,20.2407436,85.7590281,1,,Tata Power Charging Station,"Basement 2, DN Regalia Rd, Kalinga Vihar, Patrapada, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479261,Odisha,20.2411801,85.75915549999999,3,,Tata Power Charging Station,"No1/A, Bhagbanpur Industrial Estate, IDCO Plot, DN Square, Patrapada",,2026-03-01 09:24:00+00:00
-479258,Odisha,20.242778,85.75611699999999,1,,Thunder Plus Charging Station,"Arya Pride Building, NH5 - Ghatikia Rd, Kalinga Vihar LIG, Kalinganagar, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479273,Odisha,20.245772,85.78304299999999,2,,Statiq Charging Station,"Left Side of Lobby, Guest Parking Area, Bhubaneswar, Dumduma, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479268,Odisha,20.2476107,85.8409846,1,,Ather Charging Station,"Plot-2865, Lewis Rd, State Bank Of India, Gautam Nagar, Old Town, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479269,Odisha,20.2529878,85.81877899999999,2,,Adani Charging Station,"7R39+5GR, Airport Rd, Aerodrome Area, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479257,Odisha,20.2530223,85.6869698,7,,Kazam Charging Station,"7M3P+6Q5, Chatabar",,2026-03-01 09:24:00+00:00
-479256,Odisha,20.254699199999997,85.6867814,1,,Kazam Charging Station,Chatabar,,2026-03-01 09:24:00+00:00
-479266,Odisha,20.25473,85.787241,2,,BPCL Charging Station,"7Q3P+VVX, Amrit Nagar, Dumduma, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479259,Odisha,20.2555141,85.6866637,1,,Kazam Charging Station,"7M4P+6M3, Khurdha - Chandaka Rd, Jamujhari, Khordha",,2026-03-01 09:24:00+00:00
-479279,Odisha,20.256187,85.78683749999999,2,,Ather Grid Charging Station,"Nayan Tower, Plot No-18/1180/3220, Khandagiri, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479264,Odisha,20.2573761,85.84097299999999,1,,Ola Electric Mobility Charging Station,"7R4R+X9, BJB Nagar, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479272,Odisha,20.259014,85.8397059,2,,Tata Power Charging Station,"Aroma Store, Fortune Park Sishmo, 86/A-1, Gautam Nagar, Gautam Nagar, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479284,Odisha,20.2606974,86.20164369999999,2,,Ather Grid Charging Station,"Tarapada, Jagatsinghpur - Paradip Rd, Jagatsinghpur, Taradapada",,2026-03-01 09:24:00+00:00
-479278,Odisha,20.2614172,85.84389929999999,1,,Ather Grid Charging Station,"Engineer's Colony, Cuttack Rd, Buddha Nagar, Laxmisagar, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479274,Odisha,20.2640837,85.8457679,1,,Ather Charging Station,"Plot No- 433, Old Station, Bazar, Cuttack Rd, Budheswari Colony, Laxmisagar, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479275,Odisha,20.2669537,85.8694239,1,,Ather Grid Charging Station,"1156/3397, Jharapada, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479271,Odisha,20.2710386,85.7838293,1,,Ather Grid Charging Station,"Plot no-3753, Annapurna Finance Pvt Ltd, 3, Khandagiri - Chandaka Rd, Ghatikia, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479267,Odisha,20.283109,85.80601109999999,1,,Ather Grid Charging Station,"Jyote Motors, A/62, NH 16, CRPF Square, Nayapalli, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479282,Odisha,20.289135,85.8152489,1,,Electric Vehicle Charging Station,"2058, NH 16, Beherasahi, Nilakantha Nagar, Nayapalli, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479286,Odisha,20.2895101,86.6453834,1,,Hindustan Petroleum Corporation Limited,"Ground Floor Bhitaragada, Terminal Road, Paradeep",,2026-03-01 09:24:00+00:00
-479276,Odisha,20.2914763,85.8560122,2,,Statiq Charging Station,"7VR4+HCR, Esplanade One Ln, Rasulgarh Industrial Estate, Industrial Area Estate, Rasulgarh, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479270,Odisha,20.2986351,85.8227086,1,,Ather Grid Charging Station,"Pal Heights, Jayadev Vihar-Ekamra Kanana Rd, Jayadev Vihar, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479277,Odisha,20.2995501,85.8309735,1,,Tata Power Charging Station,"CSM Technologies, Acharya Vihar, OCAC(Odisha Computer Application Centre) Building, Plot No N-1/7-D, Doordarshan Colony, Acharya Vihar, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479247,Odisha,20.3013862,82.7516433,2,,BPCL Charging Station,"8Q22+HM2, Mota, nuapada, Khariar, Gadramunda",,2026-03-01 09:24:00+00:00
-479285,Odisha,20.307243,86.320751,1,,Tata Power Charging Station,"NH12, Sarala Road, Tentulipada",,2026-03-01 09:24:00+00:00
-479281,Odisha,20.315432,85.82054,1,,Ather Grid Charging Station,"M73, Samanta Vihar, Chandrasekharpur, Bhubaneswar",,2026-03-01 09:24:00+00:00
-479280,Odisha,20.3570179,85.88882029999999,5,,Adani Charging Station,"Shivam Complex/ Enterprises, Plot No 427 & 428, Big Cup Cafe Building, Phulnakhara Flyover, Cuttack - Bhubaneswar Rd, Bhubaneswar, Odisha 754001 Bhubaneswar Hq",,2026-03-01 09:24:00+00:00
-479306,Odisha,20.3702497,85.8909745,1,,Tata Power Charging Station,"Khata No, Plot No-1160/2087, 498/478, DSRO, Cuttack",,2026-03-01 09:24:00+00:00
-479288,Odisha,20.3770148,85.8893793,1,,Jio-bp pulse EV Charging Station,"Plot No 953, Grand Bazar, Nuahata, Bamphakuda, Cuttack",,2026-03-01 09:24:00+00:00
-475673,Gujarat,20.38011025856339,72.9144548806346,2,Vapi,Tata.Ev Vapi,Shanti Complex ,,2026-02-08 09:24:00+00:00
-479291,Odisha,20.4051611,85.8798077,2,,Tata Power Charging Station,"Tata Motors Cars Showroom - Gugnani Autocars, Pratap Nagari, Plot No 785, NH16, Pratap Nagari, Urali",,2026-03-01 09:24:00+00:00
-479301,Odisha,20.4116317,85.8794133,1,,Electric Vehicle Charging Station,"NH 16, Bhanpur, Urali",,2026-03-01 09:24:00+00:00
-479308,Odisha,20.4209459,86.0903038,1,,kesannager electric office,"C3CR+94F, Kesannagar",,2026-03-01 09:24:00+00:00
-479296,Odisha,20.44235,85.90481,1,,Ather Grid Charging Station,"CWR3+WWV, Khanna Nagar, Industrial Estate Khapuria, Cuttack",,2026-03-01 09:24:00+00:00
-479294,Odisha,20.446043,85.9069427,1,,Ather Charging Station,"Urmila Complex, Police Station, At PO:, Madhupatna, Madhu Patna Colony, Cuttack",,2026-03-01 09:24:00+00:00
-479299,Odisha,20.4497938,85.8982001,1,,Ather Grid Charging Station,"Urmila Complex, Police Station, madhupatna, Police Colony, Madhu Patna Colony, Cuttack",,2026-03-01 09:24:00+00:00
-479302,Odisha,20.453737,85.88848999999999,1,,Ather Grid Charging Station,"2, yellow storied building, sai sarswati sishu mandir, High Court Colony, nayabzar, Poparada, Cuttack",,2026-03-01 09:24:00+00:00
-479295,Odisha,20.4551603,85.88665549999999,1,,Bal Gopal Motors,"Link Rd, Badambadi New LIC Colony, Orissa State Electricity Board Colony, Cuttack",,2026-03-01 09:24:00+00:00
-479297,Odisha,20.460117,85.88938,1,,Ather Grid Charging Station,"Arunodaya Market, Kamalpur, Palamandap, Cuttack",,2026-03-01 09:24:00+00:00
-479289,Odisha,20.4621758,85.8837439,1,,Ather Grid Charging Station,"Drool, 461, Mahatab Rd, Dolmundai, Cuttack",,2026-03-01 09:24:00+00:00
-479293,Odisha,20.4660615,85.9053606,1,,Ather Grid Charging Station,"FW84+C4H, Service Rd, Gandarpur, Cuttack",,2026-03-01 09:24:00+00:00
-479298,Odisha,20.469631,85.85469,1,,Ather Grid Charging Station,"57/a Stoney road dagarpada bandha baseli road, chandani chowk, shri bharati school, Cuttack",,2026-03-01 09:24:00+00:00
-479292,Odisha,20.474403,85.84479979999999,1,,Ather Grid Charging Station,"Sai Motors, Plot No-C/441, CDA Sector VI, Cuttack",,2026-03-01 09:24:00+00:00
-479304,Odisha,20.4791192,85.8398223,1,,Ather Grid Charging Station,"CDA Hotel Sai Continental, Sector 6 Main Rd, CDA Sector VI, Cuttack",,2026-03-01 09:24:00+00:00
-479300,Odisha,20.481787,85.81721300000001,1,,Tata Power Charging Station,"FRJ8+PV8, CDA Sec - 11, Cuttack",,2026-03-01 09:24:00+00:00
-479307,Odisha,20.4823589,86.0581588,1,,Adani Charging Station,"Chanakya Hotel, Plot No-605/606, SH 9A, Gangapur, Cuttack",,2026-03-01 09:24:00+00:00
-479305,Odisha,20.491885999999997,85.93527,1,,Ather Grid Charging Station,"Urmila Complex, Police Station, madhupatna, Jagatpur Industrial Estate, Utkalmani Sishu Sikhya, Madhu Patna Colony, Cuttack, Jagatpur",,2026-03-01 09:24:00+00:00
-479303,Odisha,20.529316,85.949237,1,,Tata Power Charging Station,"NH16, Manguli Chowk, CUTTACK",,2026-03-01 09:24:00+00:00
-479309,Odisha,20.5307153,86.3579333,1,,Ather Grid Charging Station,"G9J5+75M, BAGHILO, Alabanka, Kendrapara",,2026-03-01 09:24:00+00:00
-479290,Odisha,20.5506603,85.774418,1,,Jio-bp pulse Charging Station,"Plot No 343/1361 Gurudijhatia, Athagarah, NH 55, Chaudwar, Cuttack",,2026-03-01 09:24:00+00:00
-479287,Odisha,20.5512697,85.98549589999999,1,,Hindustan Petroleum Corporation Limited,"Ground Floor, NH 16, Cuttack Chandikhol Road, Kairapari",,2026-03-01 09:24:00+00:00
-311983,Maharashtra,20.574439036798253,78.88230401794569,2,Hinganghat,Vithal Kamats,"NH-44, Near G-Point Fuel Station",442301.0,2025-04-30 11:09:00+00:00
-460962,Maharashtra,20.634269503751185,78.92731552499234,1,,D N R Fuel Point,NH-44,,2026-01-14 06:27:00+00:00
-479324,Odisha,20.656229,86.112809,1,,BPCL Charging Station,"M447+F4V, MANGULI BADCHANA,MANGULI, Bharchhan, Kuchinda",,2026-03-01 09:24:00+00:00
-479326,Odisha,20.6581671,86.11731379999999,1,,Electric Vehicle Charging Station,"M458+7W8, Badshahi Rd, Bharchhan",,2026-03-01 09:24:00+00:00
-479323,Odisha,20.669519899999997,85.5922933,1,,Ather Grid Charging Station,"MH9R+RWM, Dhenkanal",,2026-03-01 09:24:00+00:00
-479325,Odisha,20.694237899999997,86.1328793,1,,Ampere EV by Greaves - Green Wheels,"Plot No 1012, DU Public School, Sunguda, Chandikhol",,2026-03-01 09:24:00+00:00
-479328,Odisha,20.703937099999997,86.1341964,1,,Ather Grid Charging Station,"Ground Floor, Badshahi Rd, Chandikhol Chhak, Chandikhol, Khosalpur",,2026-03-01 09:24:00+00:00
-474364,Gujarat,20.740672958672647,73.0356012014945,1,Chikhli,Hotel Empire ChargeZone,NH48,396521.0,2026-01-20 02:41:00+00:00
-479311,Odisha,20.7425344,81.5791428,1,,Tata Power Charging Station,"National Garage, Raipur Road, Bypass, Sambalpur, Dhamtari",,2026-03-01 09:24:00+00:00
-479327,Odisha,20.752399,86.150857,1,,Jio-bp pulse Charging Station,"ORT002, Khata No.389/87, Plot No- 332/369/349, Sankaridiha",,2026-03-01 09:24:00+00:00
-479322,Odisha,20.8014756,85.5434702,1,,Jio-bp,"Plot No 456, Khatiyan No 252/100 Kamakhyanagar, Tumusinga, Khatuahata, Dhenkanal",,2026-03-01 09:24:00+00:00
-479314,Odisha,20.80489,84.03399,1,,Jio-bp,"Khata No 214/230 &amp, 214/226/214/242, Khaliapali, Raxa, Maheswarpinda",,2026-03-01 09:24:00+00:00
-479310,Odisha,20.817085,81.68281019999999,1,,BPCL Charging Station,"RM8M+R4M, Kurud",,2026-03-01 09:24:00+00:00
-479315,Odisha,20.8234079,85.06204989999999,1,,Hindustan Petroleum Corporation Limited,"RTO Office, Plot No 65, Angul, Panchamahala, Angul",,2026-03-01 09:24:00+00:00
-479316,Odisha,20.8235109,85.0620926,1,,Hindustan Petroleum Corporation Limited Charging Station,"55, National Highway, Karadagadia, Angul, Nuamauja",,2026-03-01 09:24:00+00:00
-479320,Odisha,20.8317352,85.2416586,1,,Thunder Plus Charging Station,"R6JR+MMV Trupti Automobiles, NH 55, Banarpal, Nuahata, Angul",,2026-03-01 09:24:00+00:00
-479321,Odisha,20.8317557,85.24166029999999,1,,Tata Power Charging Station,"NH 55, TELCO CHOWK, Nuahata, Joragadia",,2026-03-01 09:24:00+00:00
-479319,Odisha,20.8327932,85.23828859999999,1,,Tata Power Ez Charging Station,"R6MQ+487, Nuahata",,2026-03-01 09:24:00+00:00
-479318,Odisha,20.832794,85.085236,1,,Ather Grid Charging Station,"Khata no. 302, 27, Bypass Rd, Bazarapada, baleshwar, Angul",,2026-03-01 09:24:00+00:00
-312374,Maharashtra,20.836967977911712,74.75561014858295,1,Dhule,Hotel Topline,Solapur Dhule National Hwy,411014.0,2025-05-11 09:54:00+00:00
-479329,Odisha,20.838154,86.30842299999999,1,,Hindustan Petroleum Corporation Limited,"Ground Floor, Banapur Rd, NC College, Jajpur, Banapur",,2026-03-01 09:24:00+00:00
-479317,Odisha,20.8450685,85.1162026,2,,Tata Power Charging Station,"R4W8+2FG, Turanga, Angul",,2026-03-01 09:24:00+00:00
-479312,Odisha,20.8471861,83.89413499999999,1,,Electric Vehicle Charging Station,"RVWV+VJH, Sonepur",,2026-03-01 09:24:00+00:00
-479313,Odisha,20.8577541,83.94418209999999,1,,Electric Vehicle Charging Station,"VW5V+4M3, Balangir - Sonepur - Redhakhol Rd, Lehedi",,2026-03-01 09:24:00+00:00
-479342,Odisha,20.918958699999997,86.2169684,1,,Tata Power Charging Station,"W698+HQP, Keonjhar - Ghatgaon - Panikoili Rd, Mohammed Jamalpur",,2026-03-01 09:24:00+00:00
-479343,Odisha,20.9362048,86.1646624,1,,Ather Grid Charging Station,"Khata No-126, Plot No-606/1204, Mauza, Sanapatuli",,2026-03-01 09:24:00+00:00
-479340,Odisha,20.9502562,85.989753,1,,Tata Power Charging Station,"Tata Steel Area, Kalinga Nagar, Duburi, JAJAPUR",,2026-03-01 09:24:00+00:00
-479346,Odisha,20.9758779,86.4012231,1,,Jio-bp pulse Charging Station,"Balasore - Bhadrak - Cuttack Rd, Sasan",,2026-03-01 09:24:00+00:00
-479341,Odisha,20.9867242,85.98919599999999,1,,Electric Vehicle Charging Station,"JP MOBILES AND SERVICES, Duburi Chhak, Kalinganagar, Duburi",,2026-03-01 09:24:00+00:00
-479330,Odisha,21.0161093,81.7029005,600,,Electric Vehicle Charging Station,"2P83+C5R Khushi moter vanding, Mohdi-2",,2026-03-01 09:24:00+00:00
-479331,Odisha,21.035982,81.54613220000002,1,,Electric Vehicle Charging Station,"2GPW+9FR, Patan",,2026-03-01 09:24:00+00:00
-471993,Gujarat,21.038975778372475,72.9752654100723,1,Navsari, Chargezone Hotel Rangoli,Nh 48,,2026-01-20 02:41:00+00:00
-479333,Odisha,21.0435101,81.7320747,1,,BPCL Charging Station,"2PVJ+CR4, Abhanpur, Kota",,2026-03-01 09:24:00+00:00
-479332,Odisha,21.0478294,81.53317779999999,1,,Om sai corporation e rickshaw,"jhon deere trector showroomke bagal me, Shivaji complex, rode, durg",,2026-03-01 09:24:00+00:00
-479339,Odisha,21.0685308,82.3617326,1,,BPCL Charging Station,"3996+CM9, Dargaon, Kota",,2026-03-01 09:24:00+00:00
-479345,Odisha,21.069810000000004,86.496256,1,,Tata Power Charging Station,"3F9W+WGC, Motel Chaka, Mathasahi, Gabasahi, Bhadrak",,2026-03-01 09:24:00+00:00
-479347,Odisha,21.070288100000003,86.4970845,1,,Jio-bp pulse Charging Station,"Mathasahi, Gabasahi, Bhadrak",,2026-03-01 09:24:00+00:00
-479348,Odisha,21.071771,86.49831999999999,1,,Ather Grid Charging Station,"3FFW+3V6, Mathasahi, Gabasahi, Charampa, Bhadrak",,2026-03-01 09:24:00+00:00
-479335,Odisha,21.0784588,81.7518659,1,,BPCL Charging Station,"3QH2+9PQ, Abhanpur",,2026-03-01 09:24:00+00:00
-92771,Maharashtra,21.088567856547,79.0543895880828,4,Nagpur,Ola Charging Point,Wardha Road,440001.0,2017-09-10 11:46:00+00:00
-479349,Odisha,21.0984032,86.52668419999999,1,,Bolt.Earth,"3GXG+9M, Charampa",,2026-03-01 09:24:00+00:00
-479344,Odisha,21.104305,86.532646,1,,Ather Grid Charging Station,"4G3M+P3C, Badshahi Rd, Erei, Bhadrak",,2026-03-01 09:24:00+00:00
-479334,Odisha,21.1340895,81.7723539,1,,Ather Grid Charging Station,"Aaranyam Restaurant & Cafe, Vedanta Balco Medical Center, Sector 24, Nawagaon Parsatti, Naya",,2026-03-01 09:24:00+00:00
-479337,Odisha,21.1612821,81.796672,1,,Tata Power Charging Station,"Mahnadi Bhawan, Mantralaya, Public Parking, Sector 19, Atal Nagar-Nava Raipur",,2026-03-01 09:24:00+00:00
-479336,Odisha,21.161336799999997,81.7964476,1,,EESL Charging Station,"Mantralaya, Sector 19, Atal Nagar-Nava Raipur",,2026-03-01 09:24:00+00:00
-479338,Odisha,21.1636206,81.78835800000002,1,,EESL Charging Station,"5Q7Q+C8X, Unnamed Road, Sector 19, Kayabandha, Atal Nagar-Nava Raipur",,2026-03-01 09:24:00+00:00
-302744,Gujarat,21.190833374358448,72.82874435126223,1,Surat,Kot Safil road,Gopi Talav,395002.0,2024-09-02 01:54:00+00:00
-479379,Odisha,21.200249,86.12389,1,,Ather Grid Charging Station,"M/S JYOTE MOTORS PVT.LTD, 76, SALAPADA, ANANDAPUR, Keonjhar-758020 anandapur",,2026-03-01 09:24:00+00:00
-479372,Odisha,21.202065599999997,81.9192961,1,,Electric Vehicle Charging Station,"6W29+CX5, NH 53, Lakhoti",,2026-03-01 09:24:00+00:00
-479371,Odisha,21.205784500000004,81.872112,1,,BPCL Charging Station,"6V4C+8R9, Raipur",,2026-03-01 09:24:00+00:00
-479369,Odisha,21.2182526,81.6301313,1,,Electric Vehicle Charging Station,"6J9J+832, Ravanbhatha, Patel Para, Baloda Bazar, Raipur",,2026-03-01 09:24:00+00:00
-479380,Odisha,21.2216615,86.1190697,1,,Electric Vehicle Charging Station,"64C9+PJH, Anandapur, Anandapur Part",,2026-03-01 09:24:00+00:00
-479353,Odisha,21.225600999999997,81.6560523,2,,Ather Charging Station,"Shop No . G 1-5, Ashoka millenium, Plaza, Ring Road No. 1, Priyadarshini Nagar Colony, New Rajendra Nagar, Raipur, Tikrapara",,2026-03-01 09:24:00+00:00
-479358,Odisha,21.2346227,81.6644444,1,,Laxmi E Bike Solution,"Gali Number 7, Udyog Bhawan, Telibandha, Raipur",,2026-03-01 09:24:00+00:00
-479355,Odisha,21.2350671,81.6309002,2,,Electric Vehicle Charging Station,"Budhapara, Raipur",,2026-03-01 09:24:00+00:00
-479367,Odisha,21.2377887,81.6896835,1,,Tata Power Charging Station,"6MQQ+4V7, K. K. Nagar, Raipur, Purena",,2026-03-01 09:24:00+00:00
-479350,Odisha,21.2395532,81.67767140000001,1,,Ola Charging Station,"6MQH+R3F, Jivan Vihar, Raipur",,2026-03-01 09:24:00+00:00
-479351,Odisha,21.2402071,81.6843083,1,,Ather Grid Charging Station,"Hyatt Raipur, National Highway 6, Jivan Vihar, Labhandih",,2026-03-01 09:24:00+00:00
-479357,Odisha,21.2404001,81.6029695,1,,Ather Grid Charging Station,"Gr Flr, Ralas Enclave Commercial Complex, Gayatri Hospital, Rohinipuram, Amanaka, Dangania, Raipur",,2026-03-01 09:24:00+00:00
-479361,Odisha,21.2404095,81.6577801,1,,Tata Power Charging Station,"Nukkad Tea Cafe, 75, Jalvihar Colony Rd, Civil Lines, Raipur",,2026-03-01 09:24:00+00:00
-479363,Odisha,21.2416455,81.4959004,1,,Ather Grid Charging Station,"Indraprastha Hotel, NH53, Kumhari, Sai Mandir Indraprastha Hotel, Raipur",,2026-03-01 09:24:00+00:00
-479356,Odisha,21.24332,81.579622,1,,BPCL Charging Station,"6HVH+8RH, Raipur",,2026-03-01 09:24:00+00:00
-479354,Odisha,21.244000399999997,81.6347188,1,,Ather Charging Station,"Block No. 94, Ather Space, EC Location: Atherspace , Shop No.2, Ground Floor, Plot No. 11/5, Jaistambh Chowk, Hotel Mayura, Raipur",,2026-03-01 09:24:00+00:00
-479360,Odisha,21.2444126,81.607608,1,,Ather Grid Charging Station,"Lalten caf茅, Great Eastern Rd, Anupam Garden, Doongaji Colony, Raipur",,2026-03-01 09:24:00+00:00
-479366,Odisha,21.2495941,81.523425,1,,BPCL Charging Station,"6GXF+R9M, Ward Number 15, Kumhari",,2026-03-01 09:24:00+00:00
-479352,Odisha,21.255368300000004,81.62945309999999,2,,Tata Power Charging Station,"Station Road, Moudhapara, Raipur, Gudhiyari",,2026-03-01 09:24:00+00:00
-479383,Odisha,21.2845369,86.67497949999999,1,,Electric Vehicle Charging Station,"7MMF+RX9, Soro",,2026-03-01 09:24:00+00:00
-479374,Odisha,21.296246,82.921301,3,,Adani Charging Station,Boharpar,,2026-03-01 09:24:00+00:00
-479370,Odisha,21.302802699999997,81.7368091,1,,Jio-bp,"Harnaya Timber Mart, Ashoka Heights, Mowa, Raipur, Semariya-2",,2026-03-01 09:24:00+00:00
-479376,Odisha,21.3127038,83.3128902,1,,BPCL Charging Station,"8877+35J, KARALMAL, Karalmal, Kochinda",,2026-03-01 09:24:00+00:00
-479377,Odisha,21.314257,83.45897819999999,1,,BPCL Charging Station,"8F75+PH5, Bargarh",,2026-03-01 09:24:00+00:00
-479375,Odisha,21.314738,83.30917099999999,1,,BPCL Charging Station,"8875+VMV, ARJUNDA, Kochinda",,2026-03-01 09:24:00+00:00
-479359,Odisha,21.315833,81.639605,1,,BPCL Charging Station,"8J8Q+8RQ, Transport Nagar, Birgoan, Raipur",,2026-03-01 09:24:00+00:00
-479384,Odisha,21.317264,86.725105,1,,Jio-bp pulse Charging Station,"Modern Hotel and Restaurant, Modern Hotel And Restaurant, Dahisada, Jaganathpur",,2026-03-01 09:24:00+00:00
-479368,Odisha,21.3173134,81.63971839999999,1,,NIKOL EV Charging Station,"Hotel entry point, 157,158,159,160,161,162,163,164,165,166,167,168,170, Bilaspur Rd, Transport Nagar, Birgoan, Raipur, Dharsinwa",,2026-03-01 09:24:00+00:00
-479373,Odisha,21.32392,81.7012,1,,Ather Grid Charging Station,"8PF2+HF8, Vedanta Balco Medical Center, Sector 24, Nawagaon Parsatti, Atal Nagar-Nava Raipur, raipur",,2026-03-01 09:24:00+00:00
-479362,Odisha,21.335393999999997,81.62172699999999,1,,BPCL Charging Station,"8JPC+5M5, Bilaspur Rd, Raipur, Kanhera",,2026-03-01 09:24:00+00:00
-479365,Odisha,21.341343,81.429919,1,,Jio-bp,"Khasra No 137/2, Ahirwara Road, Ahirwara, Hignadih, Kumhari, Bhilai",,2026-03-01 09:24:00+00:00
-479381,Odisha,21.358081,86.78445099999999,1,,BPCL Charging Station,Begunia,,2026-03-01 09:24:00+00:00
-479364,Odisha,21.364806,81.66376439999999,1,,BPCL Charging Station,"9M77+WGC VILL SA, SILTARA VILL SANKARA, PHASE II, Siltara, Kota",,2026-03-01 09:24:00+00:00
-479378,Odisha,21.3652959,83.7440391,1,,BPCL Charging Station,"9P8V+4J7, ATTABIRA, Kochinda, Suktapali",,2026-03-01 09:24:00+00:00
-479382,Odisha,21.3825286,86.79633,1,,BPCL Charging Station,Nuapada,,2026-03-01 09:24:00+00:00
-479396,Odisha,21.467634,83.97726399999999,2,,Ather Grid Charging Station,"FX9G+3W2, Veer Surendra Sai Marg, Sakhipara, Sambalpur",,2026-03-01 09:24:00+00:00
-479404,Odisha,21.479922,86.904904,1,,Tata Power Charging Station,"FWH3+XX6, Alupur, Saraswatipur, Balasore",,2026-03-01 09:24:00+00:00
-479407,Odisha,21.481623,86.9069,3,,Ather Grid Charging Station,ori plast ltd PO Aulpur O T road near laxmi narayan temple balasore 756001 balasinor,,2026-03-01 09:24:00+00:00
-479397,Odisha,21.491887,83.9860082,1,,Ather Grid Charging Station,"FXRP+QC2, planer puranbasi, Ainthapali, Sambalpur, Kainsir",,2026-03-01 09:24:00+00:00
-479392,Odisha,21.494135,83.98228999999999,1,,BPCL Charging Station,"FXVJ+MW3 Tatanagar Service Station, Ainthapali, Sambalpur, Kainsir",,2026-03-01 09:24:00+00:00
-479394,Odisha,21.49525,83.97572,1,,Ather Charging Station,"Ground floor, Jalan Towers, Ainthapali, Sambalpur, Singhapali",,2026-03-01 09:24:00+00:00
-479402,Odisha,21.4978274,86.8896469,1,,Tata Power Charging Station,"FVXQ+4VJ, Artung, Balia, Chhanpur, Balasore",,2026-03-01 09:24:00+00:00
-479406,Odisha,21.49872,86.93108,2,,Ather Charging Station,"khata 259, Shree ji Shop N Save, Ground Floor, Save two wheeler, plot 194/979/1919, 1931/1921, Vivekananda Marg, margbagbrundaban, unit 15, Balasore",,2026-03-01 09:24:00+00:00
-479393,Odisha,21.501024899999997,83.89131309999999,4,,Tata Power Charging Station,"GV2R+86P, Burla",,2026-03-01 09:24:00+00:00
-479403,Odisha,21.5064591,86.911091,1,,Ather Charging Station,"Plot No 433, Basanti Mandir, Kalidaspur, Sahadevkhuntha, Balasore, Baleshwar",,2026-03-01 09:24:00+00:00
-479395,Odisha,21.5106163,84.00592019999999,1,,Tata Power Charging Station,"SH 10, Pardhiapalli, Sambalpur - Jharsuguda Rd, Sambalpur, Pardhiapali",,2026-03-01 09:24:00+00:00
-479389,Odisha,21.51608,81.69389,2,,Ather Grid Charging Station,"GM8V+CHJ, Raipur - Bilaspur Expy, Saddu, Raipur",,2026-03-01 09:24:00+00:00
-479385,Odisha,21.5166085,81.69392789999999,1,,BPCL Charging Station,"GM8V+JHV, Saddu, Kota",,2026-03-01 09:24:00+00:00
-479401,Odisha,21.548809,85.494006,1,,Tata Power Charging Station,"GFXV+GJC, Bayakumutia, PS:",,2026-03-01 09:24:00+00:00
-479399,Odisha,21.5490869,85.49427089999999,1,,Electric Vehicle Charging Station,"At/po-bayakumutia,ps-sadar,dist",,2026-03-01 09:24:00+00:00
-479390,Odisha,21.55027,81.94745999999999,1,,Jio-bp,"Khasra No 675, 2 Simga, Saklor",,2026-03-01 09:24:00+00:00
-479405,Odisha,21.5746535,87.09849589999999,1,,Electric Vehicle Charging Station,"H3FX+V99, road, Sartha",,2026-03-01 09:24:00+00:00
-479409,Odisha,21.5926108,87.0205579,1,,Jio-bp pulse Charging Station,"H2RC+Q34, Nayapara, Gobinda",,2026-03-01 09:24:00+00:00
-479410,Odisha,21.592751,87.02058799999999,1,,Jio-bp pulse Charging Station,"Badshahi Rd, Gobinda, Nayapara",,2026-03-01 09:24:00+00:00
-479408,Odisha,21.5930166,87.02072849999999,1,,Electric Vehicle Charging Station,"H2RC+Q34, Nayapara, Gobinda",,2026-03-01 09:24:00+00:00
-479400,Odisha,21.6324613,85.5907884,1,,Ather Grid Charging Station,"JHJR+X8M, AT, Dhangarapada, Keonjhar",,2026-03-01 09:24:00+00:00
-479391,Odisha,21.6326653,82.15920369999999,1,,Jio-bp,"Khasra No 736 & 738/1 Baloda Bazar, Dashrama, Baloda Bazar",,2026-03-01 09:24:00+00:00
-479386,Odisha,21.63401,81.62389,1,,Tata Power Charging Station,"JJMF+JH2, NH 30, Ira Highway Petroleum, IOCL, Jewara",,2026-03-01 09:24:00+00:00
-479398,Odisha,21.65143,85.59394999999999,1,,Ather Charging Station,"MH2V+HHG, Goudunibeda, Keonjhar",,2026-03-01 09:24:00+00:00
-460205,West Bengal,21.65144351225736,87.65139955261463,1,Kolkata,Konnagar,24 M Mukherjee Bagan Lane Konnagar,712235.0,2025-08-05 06:54:00+00:00
-479387,Odisha,21.697687,81.54614,1,,Ather Grid Charging Station,"plot no 1606/02, Bilaspur Rd, collectrate, B.t.i.colony, Raipur",,2026-03-01 09:24:00+00:00
-479388,Odisha,21.7025644,81.5427175,1,,PRATIK E RICKSHAW,"PG3V+23G front of collectorate, Bilaspur Rd",,2026-03-01 09:24:00+00:00
-479411,Odisha,21.734158,81.535732,1,,BPCL Charging Station,"PGMP+M79, Kota",,2026-03-01 09:24:00+00:00
-479425,Odisha,21.762953,87.010724,1,,Tata Power Charging Station,"Khata no - 35/5, Plot no - 57/199, Khadisul, Patharchatia",,2026-03-01 09:24:00+00:00
-479421,Odisha,21.8057616,85.9951672,1,,Electric Vehicle Charging Station,"RX4W+83, Pakamunda",,2026-03-01 09:24:00+00:00
-479414,Odisha,21.8069144,82.75252929999999,2,,CharjKaro Charging Station,"Shahpur Jat, Siri fort, New Delhi",,2026-03-01 09:24:00+00:00
-479415,Odisha,21.8485001,82.7791088,1,,Ankush Vehicles,"Sakti, Chhattisgarh 495690, India",,2026-03-01 09:24:00+00:00
-479420,Odisha,21.85272,83.99909,1,,Ather Grid Charging Station,"2411, Plot no 2229&2229, Bypass Road, Infinity Hyundai, Sarasmal, Jharsuguda",,2026-03-01 09:24:00+00:00
-479413,Odisha,21.864104299999997,82.4621088,1,,BPCL Charging Station,"VF76+JRX, RO at Pamgarh, Pamgarh Shivrinarayan Road Di Nailajanjgir",,2026-03-01 09:24:00+00:00
-479419,Odisha,21.86703,83.966208,1,,Tata Power Charging Station,"Singh Brothers Works & Engineering (P) Limited, AT- NH-49, Power Grid Sub Station, H-Katapali, Budhipadar, Hansamurakatapali",,2026-03-01 09:24:00+00:00
-479416,Odisha,21.872869,83.38834899999999,1,,BPCL Charging Station,"V9FQ+48X, Industrial Area, Raigarh",,2026-03-01 09:24:00+00:00
-479412,Odisha,21.8833782,82.1504942,1,,Electric Vehicle Charging Station,"V5M2+955, Bartori",,2026-03-01 09:24:00+00:00
-311985,Madhya Pradesh,21.885670593234643,77.88399107096022,1,Danora,Village Vatika Restaurant And Hotel,NH-47,,2025-12-27 11:18:00+00:00
-479422,Odisha,21.909101,86.751335,1,,Ather Grid Charging Station,"SWAMPVILLA NH-5, PLOT NO-90/523, MANCHABANDHA, BUDHI KHAMARI, baripada, Baripada",,2026-03-01 09:24:00+00:00
-462380,Madhya Pradesh,21.91423639914423,79.52636658703716,1,Mohgaon,Cube Stop NH-44,Nagpur To Jabakpur Hughway,,2025-10-25 12:39:00+00:00
-479418,Odisha,21.917408,83.38266,1,,Ather Grid Charging Station,"No. 1/3, Shop, Jindal Rd, Hotel Shreshtha, Bhagwanpur, Raigarh",,2026-03-01 09:24:00+00:00
-479417,Odisha,21.920674,83.37071399999999,1,,Tata Power Charging Station,"W9CC+778, Jindal Rd, Sankar nagar, Shivam Vihar Colony, Bhagwanpur, Raigarh",,2026-03-01 09:24:00+00:00
-479423,Odisha,21.9265285,86.7319555,1,,WARIVO ELECTRIC SCOOTER SHOWROOM -PREMJIT MOTORS BARIPADA,"Dhipa Sahi, Plot No-556, Station Road, Station Bazar, Prafulla Nagar, Baripada",,2026-03-01 09:24:00+00:00
-479424,Odisha,21.940046,86.74460599999999,1,,Ather Grid Charging Station,"Ward No -19, Baghra Road, Darogahhai Shiv Mandir, Ward No.3, Sai Niketan, Baripada",,2026-03-01 09:24:00+00:00
-472439,Madhya Pradesh,21.997785954355106,77.86538182767944,1,,Midway Treat Khushi Inn Sakadehi Betul Hotel,Nagpur-Betul-Itarsi-Bhopal,460005.0,2026-02-15 02:21:00+00:00
-479434,Odisha,22.0015401,85.3279801,1,,Jio-bp,"Khata No 66/87, Plot No 586/728P Barbil, Bhadrasahi, Shree Metaliks Plant, Rugudi, Kendujhar",,2026-03-01 09:24:00+00:00
-479428,Odisha,22.1040381,84.0375432,1,,Ather charging station,"423Q+H22, Sundargarh",,2026-03-01 09:24:00+00:00
-479426,Odisha,22.105083,84.03789499999999,1,,Ather Grid Charging Station,"Plot No:- 949, Ujalpur",,2026-03-01 09:24:00+00:00
-479427,Odisha,22.1100379,83.99531890000002,1,,Jio-bp,"Khatian No 307, Plot No 986/3778, Raigarh - Sundargarh Rd, Bharat Petroleum Petrol Pump, Bandhapali, Sundargarh",,2026-03-01 09:24:00+00:00
-479435,Odisha,22.14025,85.71265,1,,Jio-bp,"Kh No 6, PN 2442, 2443 & 2453, Thana No522",,2026-03-01 09:24:00+00:00
-474366,Gujarat,22.170156061343988,73.08761282093997,1,Saraswani,Rest Area Mumbai - Vadodara Expressway,Mumbai - Vadodara Expressway,,2026-01-20 02:41:00+00:00
-474365,Gujarat,22.180225932979837,73.08990857907611,1,Saraswani,NE4 Eest Area Saraswani,NE4,,2026-01-20 02:41:00+00:00
-479431,Odisha,22.2267046,84.8641165,1,,Ather Grid Charging Station,"Railway Station, Junction, Madhusudan Marg, Daily Market, Udit Nagar, Rourkela",,2026-03-01 09:24:00+00:00
-479430,Odisha,22.2268099,84.79603639999999,1,,Tata Power Charging Station,"6QGW+PCF, Dayanand Nagar, Dandiapali, Rourkela",,2026-03-01 09:24:00+00:00
-479429,Odisha,22.2278125,84.81838739999999,2,,Ather Charging Station,"Ground floor, Ekka Furniture Dua Complex, plot no- 11/352, Madhusudan Road, Civil Township, Rourkela",,2026-03-01 09:24:00+00:00
-479432,Odisha,22.23666,84.77015,1,,Ather Grid Charging Station,"Khata NO-6, IDCO Plot NO: 5G/3, Pahadi Bar, Vedvyas, Rourkela",,2026-03-01 09:24:00+00:00
-479433,Odisha,22.243665999999997,84.827354,3,,Ather Grid Charging Station,"KHATA NO.- 3/1, UNIT-4, NEAR BANK COLONY, PLOT NO.- 94/95, Chhend Colony, Rourkela",,2026-03-01 09:24:00+00:00
-479438,Odisha,22.2869608,86.7909833,1,,Tata Power Charging Station,"7QPR+Q9Q, Mumbai - Kolkata Hwy, Chhota Arjuna, , Baharagora",,2026-03-01 09:24:00+00:00
-469522,Gujarat,22.287645146764476,73.13222578916577,2,Vadodara,Regenta Fairlark,Bhayli Road,,2025-11-21 12:39:00+00:00
-469488,Gujarat,22.288523232161836,73.13209856350943,1,Vadodara ,Regenta Fairlark Jio,Regenta Fairlark ,,2025-11-21 09:04:00+00:00
-307151,Gujarat,22.437681215334734,69.96337421027647,2,Vasai,"MobiLane Charging Station, Jamanagar","Hotel Highway Hari, Rajkot-Dwarka Highway",361325.0,2025-01-23 07:54:00+00:00
-307136,Gujarat,22.445354501742827,70.11665544824245,2,Jamnagar,JCR - The Entertainment World,Survey No. 612 - Theba Chokdi,361120.0,2025-01-23 07:54:00+00:00
-479437,Odisha,22.4497441,86.59494370000002,2,,Hindustan Petroleum Corporation Limited Charging Station,"33, National Highway, Dhalbhumgarh",,2026-03-01 09:24:00+00:00
-479436,Odisha,22.4498584,86.5950411,1,,Hindustan Petroleum Corporation Limited,"Ground Floor, NH 18, Tata Baharagora Road, Kokpara",,2026-03-01 09:24:00+00:00
-307144,Gujarat,22.56718089038999,71.77418877290575,2,Limbdi,HFM - Highway Food Mall,"Nr. Limbdi Over Bridge, NH 8A",363421.0,2025-01-23 07:54:00+00:00
-312058,West Bengal,22.573505558470004,88.40230025526728,1,Kolkata,FC - Tata Power - Taj Raajkutir,"Taj Raajkutir, EM Bypass",700054.0,2025-05-01 16:04:00+00:00
-303772,West Bengal,22.5796706,88.44328991347192,1,Kolkata,technoPolis,"Sector 5, Salt lake",700091.0,2024-09-06 06:39:00+00:00
-312059,West Bengal,22.70657211558681,88.37434853401237,1,Khardaha,FC - Jio-BP - Khardaha,"Jio-BP Petrol Pump, Barakpur Trunk Road",700115.0,2025-05-01 16:14:00+00:00
-146678,Madhya Pradesh,22.71655434470766,75.85496372756984,1,Indore,Jawahar Marg,Jawahar Marg,452001.0,2020-01-13 20:22:00+00:00
-473032,Gujarat,22.794234488352203,73.85882625545071,1,Piplod,Hotel Annapura,Piplod Dahod Highway,,2026-01-15 15:24:00+00:00
-469742,Gujarat,22.81045961560405,74.30068522366184,2,Dahod,Avantika Resort EV Cosmos,Dahod,,2025-11-24 16:04:00+00:00
-312060,West Bengal,22.839467099235264,88.38586414053952,1,Barrakpore,FC - JioBP - WBSDCL Athupur,"Behind WBSDCL Sub-Station, E Kapte Para Road",743128.0,2025-05-01 16:29:00+00:00
-312061,West Bengal,22.922668495049702,88.45628433804325,1,Kalyani,FC - JioBP - The Bengal Dhaba,The Bengal Dhaba,743145.0,2025-05-01 16:34:00+00:00
-189037,Gujarat,22.95898656230746,72.57343764720804,1,Ahmedabad,Shawadi Road,"Shawadi Road, Narolgam",382405.0,2023-03-23 23:05:00+00:00
-258753,Gujarat,22.9966818,72.3581511,1,Ahmedabad,Fortum Charge & Drive Charging Station,"701, Sarkhej - Gandhinagar Highway, Makarba",380051.0,2023-03-26 21:56:00+00:00
-307143,Gujarat,23.006252965087157,71.08590884054081,2,Kedariya,Honest Restaurant- Amardeep food court,Near Adani CNG Pump,363351.0,2025-01-23 07:54:00+00:00
-189046,Gujarat,23.01811407692714,72.67117696624051,1,Ahmedabad,Sardar Patel Ring Road,Sardar Patel Ring Road,380001.0,2021-09-05 15:01:00+00:00
-259197,Gujarat,23.0239226,72.4589304,1,Ahmedabad,GoElectrify-EV Charger ,"J & D AUTO, opp. SHREE LAXMI NARAYAN RESIDENCY, nr. Aarohi Club Road, Plots, South Bopal",380058.0,2023-03-28 20:46:00+00:00
-257048,Gujarat,23.0675460902371,72.6648092874053,1,Gandhinagar,Agora Mall Charging Station,"Nr Tapovan Circle, SP Ring Road",382424.0,2024-12-16 11:24:00+00:00
-257047,Gujarat,23.067645727534423,72.66492752114209,1,Ahmedabad,Capital EV Charging Station (Kalupur),"2JF2+X5J, Kalupur Railway Station Rd, Laxmi Bazar, Kalupur",380002.0,2023-03-26 11:50:00+00:00
-258336,Gujarat,23.075554346771156,72.56854041975487,2,Ahmedabad ,Taj Hotel,Nr Taj Lane,380058.0,2023-03-21 17:51:00+00:00
-307457,Gujarat,23.091109433821416,72.03001388889709,2,Viramgam,Kesar Hotel & Restaurant,"GJ SH-7 Highway, Viramgam Rural",382150.0,2025-01-23 07:49:00+00:00
-258302,Gujarat,23.1664285,72.6839839,1,Gandhinagar,MobiLane Charging Station,"Beside Fire Station, Gujarat International Finance Tec-City",382355.0,2023-03-30 16:39:00+00:00
-258754,Gujarat,23.175841,72.6267489,1,Gandhinagar,ChargePod Charging Station,"5JGH+9H3, Urjanagar 1, Kudasan",382421.0,2024-08-08 12:49:00+00:00
-258294,Gujarat,23.178342756362767,72.61224558603294,1,Gandhinagar,Sargasan Cross Rd,5JH9+9GW,382421.0,2023-03-23 23:04:00+00:00
-258572,Gujarat,23.231491,72.6673639,1,Gandhinagar,Ather Grid Charging Station,"Basement of INOX theatre mall, Sector 21 Rd, Sector 21",382021.0,2023-03-23 20:25:00+00:00
-307460,Gujarat,23.338355438219764,72.70008026097105,2,Gandhinagar,Anantam Clubs & Resorts,"Mahudi, Highway, Pindarda Village",382610.0,2025-01-23 07:49:00+00:00
-473031,Madhya Pradesh,23.386513324612196,75.05985128378688,1,Ratlam,Shree Kanha International Chargezone,NH156,,2026-01-15 15:19:00+00:00
-307459,Gujarat,23.42888479352183,72.39415885013261,2,Mandali,"Laxura Restaurant, Banquet & Rooms","Mehsana Highway, Opposite Pallavi Guest House, Ahmedabad",382732.0,2025-01-23 07:49:00+00:00
-307458,Gujarat,23.44652295440467,72.39375007283695,2,Baliyasan,Tectonic Power Charging Station,"C9WV+CG, Celebrations Chowk near Nirma Plant Mandali",382732.0,2025-01-23 07:49:00+00:00
-307150,Gujarat,23.654372067989897,73.31678698527378,2,Samalaji,MobiLane Charging Station,Hotel Asopalav Shamalaji,383355.0,2025-01-23 07:54:00+00:00
-461021,West Bengal,23.66383145481386,87.0578281055806,1,Asansol,FC - TataPower - TMSC Chandrani Enterprises,"Tata Motors Service Center, Bogra",713332.0,2025-09-11 10:34:00+00:00
-307456,Gujarat,23.751380803051447,72.3669715507989,2,Unava,Hotel Decent,"Ahmedabad Palanpur State Highway, SH 41",384160.0,2025-01-23 07:49:00+00:00
-461004,Jharkhand,23.765173283966945,86.80574019219654,1,Dhanbad,FC - TataPower - Hotel Sumandeep,Hotel Sumandeep,828203.0,2025-09-09 18:38:00+00:00
-307147,Rajasthan,23.931900176651595,73.5685552796017,2,Shishod,NEEL-GAGAN PUNJABI DHABA,"NH 48, ",314804.0,2025-01-23 07:54:00+00:00
-307146,Rajasthan,23.95904257704018,73.58165668548952,2,Badla,Hotel Atithi Palace,"NH8, Chagan Colony, Motli Circle, Kherwara Chhaoni",314011.0,2025-01-23 07:54:00+00:00
-471853,Madhya Pradesh,23.96396396396412,76.93830402560593,2,Biora,Hotel Shivani,NH-46 Agra Mumbai Road,,2025-12-28 02:30:00+00:00
-460960,Jharkhand,24.012189825746717,86.03378565807299,1,Dumri,Green Garden Family Restaurant,Pipradih Giridih & Madhuban,825167.0,2025-09-09 06:27:00+00:00
-307455,Gujarat,24.065470633155627,72.39331223471561,2,Palanpur,HOTEL LAGOON PARK,"Near Sherpura bus stand, state highway, 41, Ta- Vadgam, Kanodar",385520.0,2025-01-23 07:49:00+00:00
-471991,Madhya Pradesh,24.345261626028034,75.67832329584303,1,Garoth,DME Garoth Rest Area RHS,DME RHS,,2025-12-29 15:54:00+00:00
-471989,Madhya Pradesh,24.346875612361345,75.68155965704818,1,Garoth,Volttic Delhi Mumbai Expressway LHS Garoth,DME Garoth,,2025-12-29 15:59:00+00:00
-307454,Rajasthan,24.49438992248743,73.65647369621934,4,Udaipur,Ramee Royal Resort & Spa,"Near IIM, Balicha,Udaipur - Ahmedabad Highway,NH 8",313002.0,2025-01-23 07:49:00+00:00
-471854,Madhya Pradesh,24.54054054054054,77.20867783566665,2,Guna,Green Mountain Resort,NH-46,473110.0,2025-12-28 03:46:00+00:00
-307453,Rajasthan,24.591189874289228,74.69685913875196,2,Nimbahera,Hotel Raj Palace,"Marjivi choraya, Nimbahera Bypass, NH79",312601.0,2025-01-23 07:49:00+00:00
-307149,Rajasthan,24.594579460875863,73.76870844314362,1,Udaipur,Statiq Charging Station,"Plot no. 10, Valley View, Airport Rd, near Transport Nagar, Pratap Nagar",313003.0,2025-01-23 07:54:00+00:00
-307148,Rajasthan,24.612250005902663,74.07281591552953,1,Vallabhnagar,Tata Power Charging Station,"J36G+QXQ, Menar",313601.0,2025-01-23 07:54:00+00:00
-307141,Rajasthan,24.757758927696145,73.01997678514408,2,Pindwara,Hotel Choudhary Place,NH 27,307022.0,2025-01-23 07:54:00+00:00
-464405,Madhya Pradesh,24.81017906223033,79.91151232004376,2,Khajuraho,Khajuraho Airport,Airport Authority Of India,,2025-11-14 06:24:00+00:00
-307452,Rajasthan,24.83430627434863,74.56974239797614,4,Chittorgarh,Chitrakoot Resorts and Restaurant,"Diamond Circle NH 76-79, Udaipur Road Village-Rithola",312001.0,2025-01-23 07:49:00+00:00
-462394,Madhya Pradesh,24.841217998336436,79.92095530109164,1,Khajuraho,Hotel Bundela,Temple Road,,2025-10-27 03:14:00+00:00
-475337,Rajasthan,24.89141834594497,75.96482113417042,2,,Ishyu Restaurant Jetcharge,Near Gopalpura Interchange ,,2026-02-01 14:21:00+00:00
-307376,Rajasthan,25.147720402033546,75.32436697656817,2,Bijolia,Statiq Charging Station,"Shree Jee food square, NH 27",311602.0,2025-01-23 07:49:00+00:00
-307145,Rajasthan,25.15231408684812,74.62321291254148,2,Hamirgarh,Hotel Green Plaza,"NH79, Bhilwara Chittar",311025.0,2025-01-23 07:54:00+00:00
-307378,Rajasthan,25.160056858780635,75.8817631296132,2,Thegda,Xobolt Charging Station,Located in Radhika Marriage Garden & Amusement Park,325201.0,2025-01-23 07:49:00+00:00
-472326,Rajasthan,25.162225667133868,76.1663600759789,1,Kota District,Lakshya Water Park,Baran Rd,325208.0,2026-01-03 11:33:00+00:00
-475659,Uttar Pradesh,25.252444564396335,80.74364419320561,6,,Bundelkhand Expressway Chitrakoot Toll,Bundelkhand Expressway बुंदेलखंड एक्सप्रेसवे,210202.0,2026-02-11 04:06:00+00:00
-307140,Rajasthan,25.77983333524196,74.62386820407255,2,Roopaheli,Hotel Tiranga,QJHF+GJ,311021.0,2025-01-23 07:54:00+00:00
-307296,Rajasthan,25.932108425803833,72.22682392023125,2,Sambhra,Tata Power Vehicle Charging Station,DAANA PANI FOOD ZONE,344032.0,2025-01-23 07:49:00+00:00
-149812,Bihar,26.156965,85.899512,4,Darbhanga,Electrify Bihar EV Charging Station,"Shop # 40, K.M. Tank Market, Laheria Sarai",846004.0,2023-03-28 19:20:00+00:00
-167208,Assam,26.1619712,91.76678400000004,1,Guwahati,Assam Electric Point ,Society,787059.0,2023-03-26 11:51:00+00:00
-307295,Rajasthan,26.261765442877945,73.00007960825451,2,Jodhpur,Xobolt Charging Station,"Light Industrial Estate, Plot no. 21, Cazri Rd, Near ITI Road",342001.0,2025-01-23 07:49:00+00:00
-307294,Rajasthan,26.31760840648693,72.8685610073752,1,Jodhpur,Statiq Charging Station,"Shri Aaian Motors, near Sharma Honda, Keroo",342001.0,2025-01-23 07:49:00+00:00
-475660,Uttar Pradesh,26.33694245728,79.37007254737911,7,,Bundelkhand Expressway 188 Km Rest Area,Bundelkhand Expressway बुंदेलखंड एक्सप्रेसवे,,2026-02-11 06:52:00+00:00
-471992,Rajasthan,26.37735801667959,76.25375666945047,1,Bonli,DME Bonli Jio BP LHS,DME LHS,,2025-12-29 15:49:00+00:00
-472327,Rajasthan,26.378544178688983,76.25327630896135,1,Bonli,Rest Area Jio BP  RHS,Delhi - Vadodara Expressway,,2026-01-03 11:38:00+00:00
-307382,Rajasthan,26.426092708593004,74.68143813174765,2,Ajmer,Tata Power Charging Station,"Ratanzila, Sedariya",305025.0,2025-01-23 07:49:00+00:00
-307381,Rajasthan,26.59302924560663,74.9270945358154,2,Tolamal,Xobolt Charging Station,"N.H.-8, JAIPUR ROAD, NEAR G.V.K.TOLL PLAZA",305801.0,2025-01-23 07:49:00+00:00
-475886,Rajasthan,26.63638296566327,75.10221733386027,2,Dudu,Old Rao Hotel,Adani,,2026-02-13 08:02:00+00:00
-474363,Assam,26.6975,91.8512,1,Hailakandi,Home,COLLEGE ROAD,788151.0,2026-01-22 14:29:00+00:00
-307380,Rajasthan,26.746036944331507,75.32142486724729,2,Mozamabad,Volttic Charging Station,Jaipur Kishangarh Expressway,303009.0,2025-01-23 07:49:00+00:00
-307139,Rajasthan,26.781055656145412,75.82683190631099,2,Jaipur,Novotel Jaipur Convention Centre,"Sitapur Industrial Area, Tonk Road, NH 12",302022.0,2025-01-23 07:54:00+00:00
-307379,Rajasthan,26.807014914448104,75.6426501962062,2,Jaipur,Statiq Charging Station,"Entrance Gate, Mahindra World City",302037.0,2025-01-23 07:49:00+00:00
-475941,Rajasthan,26.83003059112643,75.57120343985028,4,,Hotel Highway King,Jaipur Kishangarh Expressway,303007.0,2026-02-13 14:35:00+00:00
-464531,Uttar Pradesh,26.837999215582457,80.98672704173009,2,LUCKNOW,GLIDA JANESHWAR MISHRA PARK ,"Gomti Nagar, Lucknow, Uttar Pradesh, 226010, India",226010.0,2025-11-14 06:24:00+00:00
-473117,Uttar Pradesh,26.838270570472844,80.85377711286401,1,Lucknow,Tata Power Hotel Elite,Para Road,226017.0,2026-01-16 13:19:00+00:00
-307137,Rajasthan,26.84202738178776,75.79630011082236,2,Jaipur,Jaipur Marriott Hotel,"Ashram Marg, Near Jawahar Circle",302015.0,2025-01-23 07:54:00+00:00
-464530,Uttar Pradesh,26.85721068820618,80.98223515437166,4,LUCKNOW,GLIDA LOHIA PARK,"VISHWAS KHAND, LUCKNOW ",226012.0,2025-11-14 06:24:00+00:00
-472808,Uttar Pradesh,27.153405340639026,78.07073593311952,1,Agra,Statiq Jaypee Agra,SH62,,2026-01-12 16:44:00+00:00
-469744,Rajasthan,27.287131064283074,76.77469481284459,2,Rajpura,Volttic LHS DME,Rajpura,,2025-11-24 16:09:00+00:00
-307281,Rajasthan,27.287327648985737,76.7732319452175,2,Jodhpura,Volttic Charging Station,"CH125+650, 7QMF+PV, LHS, Delhi - Mumbai Expy, Pinan",301413.0,2026-01-20 02:41:00+00:00
-307283,Rajasthan,27.34229196424971,75.60268350952094,1,Reengus,AARGO EV Charging Station,Hotel Jhankar Sikar Highway Sargoth,332404.0,2025-01-23 07:49:00+00:00
-307284,Rajasthan,27.34580386334075,75.60212199955231,2,Parasrampura,Xobolt Charging Station,"Vishwakarma Hotel and Restaurant, Near Ganpati Dhaam ",332404.0,2025-01-23 07:49:00+00:00
-307286,Rajasthan,27.359134549100673,75.58965654877659,2,Dheerajpura,Statiq Charging Station,"Aryan Hotel, Sikar Rd ",332404.0,2025-01-23 07:49:00+00:00
-307282,Rajasthan,27.488589068869302,76.05286559100546,2,Shahpura,Statiq Charging Station,"Hotel Highway King, Main, Delhi - Jaipur Expy",303119.0,2025-01-23 07:49:00+00:00
-472810,Uttar Pradesh,27.55039596637711,77.75506264207092,2,Yamuna Expressway,Tata Power Yamuna Expressway Mathura Exit LHS,Yamuna Expressway,281204.0,2026-01-12 16:49:00+00:00
-475873,Rajasthan,27.56240731948739,76.07497800868437,4,Paota,Mannat,Paota,303106.0,2026-02-13 14:35:00+00:00
-475875,Rajasthan,27.56255202357048,76.07508906161235,2,Paota,Earthtron EV,Mannat,303106.0,2026-02-13 14:35:00+00:00
-306976,Uttar Pradesh,27.57529195154285,77.61453111592505,1,,Krishna Valley Vrindavan,"5.8Krishna Valley Vrindavan HJG7+9M3, Jait",281406.0,2025-01-23 07:54:00+00:00
-472811,Uttar Pradesh,27.61204701128193,77.74185073192439,2,Yamuna Expressway ,Tata PowerYamuna Expressway Mathura RHS,Yamuna Expressway,281202.0,2026-01-12 16:55:00+00:00
-307293,Rajasthan,27.66703607364714,73.3682070115093,2,Bhamatsar,Xobolt Charging Station,Hotel Aapni Dhani,334801.0,2025-01-23 07:49:00+00:00
-307290,Rajasthan,27.67981935402383,75.09126198462002,2,Jaipur,Xobolt Charging Station,Hotel Highway Haveli,332315.0,2025-01-23 07:49:00+00:00
-477284,Haryana,27.73556257243409,76.98387710828884,2,,NE-4 KFC Parking,Delhi - Vadodara Expressway,,2026-02-13 14:35:00+00:00
-306972,Uttar Pradesh,27.816316212144997,77.42763146414052,1,,Asli Pappu Dhaba,"RCM8+4RH, Mathura",281403.0,2025-01-23 07:54:00+00:00
-306973,Uttar Pradesh,27.8239739802016,77.42520025285648,2,,Asli Pappu Dhaba (2),"RCM9+3J9, NH19",281403.0,2025-01-23 07:54:00+00:00
-306974,Uttar Pradesh,27.824117649824004,77.42561288952334,1,,Haldiram,"RCM9+G98, Kosi Kalan",281403.0,2025-01-23 07:54:00+00:00
-306975,Uttar Pradesh,27.829224383124156,77.42106579590018,1,,Kosi Gulshan Dhaba,"RCW5+XPC, Kotwan",281403.0,2025-01-23 07:54:00+00:00
-307135,Rajasthan,27.85741685352949,76.26572512526513,2,Behror,Hotel Express Highway,"NH-8, Delhi - Jaipur Expy",301701.0,2025-01-23 07:54:00+00:00
-307289,Haryana,27.86220684239082,76.12080241555566,1,Haryana ,eDRIVE Charging Station,Kataria,123023.0,2025-01-23 07:49:00+00:00
-307134,Rajasthan,27.874214065578784,76.27630696056292,2,Behror,"Hotel Highway Express, Delhi Side",Behror Sherpur,301701.0,2025-01-23 07:54:00+00:00
-172465,Rajasthan,27.9383458,75.2314383,1,Mukundgarh Mandi,Bharay,Shree Nath Stone,333705.0,2021-02-03 17:34:00+00:00
-307288,Rajasthan,27.978348871208837,76.40048625643271,1,Neemrana,GLIDA Charging Station,"Hotel Tokas, NH-8",301705.0,2025-01-23 07:49:00+00:00
-307292,Rajasthan,28.026865089968226,73.26409414813043,2,Bikaner,Jio-BP pulse,"Ground Floor, NH 15, Bikaner - Kolayat Rd",334804.0,2025-01-23 07:49:00+00:00
-307291,Rajasthan,28.056081181508542,74.60426740521302,2,Ratangarh,Tata Power Charging Station,Pawan Hotel,331022.0,2025-01-23 07:49:00+00:00
-306979,Haryana,28.125636634536335,76.63806418146169,1,Rewari,Hans Resorts,"91 Milestone, Delhi-Jaipur Highway, near Kasola Chowk",123401.0,2025-01-23 07:54:00+00:00
-306978,Rajasthan,28.201921293010187,76.80953730765009,1,Bhiwadi,Subway,"A2, Bhagat Singh Colony, Rajupet, U.I.T.",123106.0,2025-01-23 07:54:00+00:00
-307132,Haryana,28.237237961267223,77.1503866624762,2,Sohna,The Westin Sohna Resort and Spa,"Vatika Complex PO Dhaula, Karanki, Road",122103.0,2025-01-23 07:54:00+00:00
-307131,Haryana,28.249526490822745,76.81701147473859,2,Gurugram,Fortune Park Orange,"K.M.Stone 67, NH-8, Near Raman Munjal Hospital",122413.0,2025-01-23 07:54:00+00:00
-306971,Haryana,28.289400191910403,77.29664110996032,1,,Golden Galaxy Hotels & Resorts,77QW+36J Golden Galaxy Hotels & Resorts,121004.0,2025-01-23 07:54:00+00:00
-306977,Haryana,28.32326782698212,76.90113916868142,1,Gurugram,Bikanerwala,"55th Mile Stone, NH 48, Kukrola, Panchgaon",122001.0,2025-01-23 07:54:00+00:00
-306953,Haryana,28.36285993060297,77.31481074746614,1,Faridabad,TML Autovikas,"170, Mathura Rd, Pocket 1, Sector 5",121001.0,2025-01-23 07:54:00+00:00
-307133,Haryana,28.371639714661967,77.21052937134061,2,Faridabad,Courtyard by Marriott Aravali Resort,1 Village Pakhal,121001.0,2025-01-23 07:54:00+00:00
-312635,Uttar Pradesh,28.455186365944098,77.5035852134958,1,G B Nagar,Mansavi SuperCharge Point,"A 14, B Block , Golf Links 1",201310.0,2025-05-19 05:24:00+00:00
-307032,Haryana,28.45909303657504,77.3063966954278,2,Faridabad,Statiq Charging Station,"13/6, Mathura Rd, near Main Entry Gate",121003.0,2025-01-23 07:54:00+00:00
-307109,Haryana,28.460598168650066,77.08066395788569,2,Gurgaon,Courtyard by Marriott,"Sushant Lok, Phase 1",122002.0,2025-01-23 07:54:00+00:00
-279447,Uttar Pradesh,28.46223750240044,77.49128580570192,1,Greater Noida,Knowledge park,NIET,,2023-10-29 16:59:00+00:00
-306877,Haryana,28.463932542013964,77.04874615195718,1,Gurugram,JMD Pacific Square Charging Station,"Ground Level Parking, 95A PartII, Chander Nagar, Sector 15",122022.0,2025-01-23 07:59:00+00:00
-307030,Uttar Pradesh,28.464612993216704,77.50846718859088,2,Noida,Savoy Suites Charging Station,Greater Noida ,201310.0,2025-01-23 07:54:00+00:00
-306878,Haryana,28.46770866011975,77.08175816547879,2,Gurugram,Galleria Charging Station,"Front of Nathu's, Galleria Market",122022.0,2025-01-23 07:59:00+00:00
-306875,Haryana,28.467984401584445,77.05976818576823,1,Gurgaon,Crowne Plaza Gurgaon,Crowne Plaza Gurgaon Site No 2,122007.0,2025-01-23 07:59:00+00:00
-306876,Haryana,28.468828107284295,77.0638839883693,2,Gurugram,Bikanervala Sec-29 Charging Station,"7, near Bikanervala",122001.0,2025-01-23 07:59:00+00:00
-307108,Haryana,28.476847227732307,77.07067560452117,2,Gurgaon,Hotel Westinn,"1, MG Road, Sector 29",122002.0,2025-01-23 07:54:00+00:00
-306768,Uttar Pradesh,28.478099467287123,77.52147469500414,1,Noida,Omaxe India Trade Centre,"Block I, Sector Alpha II",201308.0,2024-12-08 15:14:00+00:00
-307110,Haryana,28.480171554411314,77.108377979588,2,Gurgaon,Le Meridien,"Sunset Boulevard, Sector 26",122002.0,2025-01-23 07:54:00+00:00
-307111,Haryana,28.487569787312736,77.07332084916482,6,,Sarhol Charging Hub,"K39, Near Sun Pharma",122001.0,2025-01-23 07:54:00+00:00
-306952,Haryana,28.488169168514048,77.30577306018859,10,Faridabad,FBD ONE CORPORATION PARK,"Block G, Molar band Extension",121003.0,2025-01-23 07:54:00+00:00
-306769,Uttar Pradesh,28.48878386342696,77.51396501181864,1,Greater Noida,Omaxe Connaught Place Mall,"Block H, Beta II",201308.0,2024-12-08 15:19:00+00:00
-306970,Delhi,28.492717258554805,77.14844072914548,1,,Powerbank Ghitorni Metro Station Parking Area,Mehrauli-Gurgaon Rd,110030.0,2025-01-23 07:54:00+00:00
-306874,Haryana,28.49765504797452,77.09311557895808,1,Gurugram,Statiq Charging Station,"F3XV+25H, DLF Cyber City",122010.0,2025-01-23 07:59:00+00:00
-306770,Uttar Pradesh,28.50091069973459,77.409924693363,1,Noida,Advant IT Park,"Plot no.7, Sector 142",201305.0,2024-12-08 15:29:00+00:00
-306873,Haryana,28.507954891453252,77.08585156719187,1,Gurugram,Gulf Adiba,"Plot No. 272, Phase II, Udyog Vihar",122008.0,2025-01-23 07:59:00+00:00
-307034,Delhi,28.51319677910506,77.18607061379248,1,,Statiq Charging Station,Qutab Minar Metro Station,110016.0,2025-01-23 07:54:00+00:00
-306969,Delhi,28.51413815545962,77.18681117158155,4,,Qutab Minar Metro Station,"Anuvrat Marg, Mittal Garden, Sainik Farm",110016.0,2025-01-23 07:54:00+00:00
-307031,Delhi,28.51873185562343,77.29479543197851,2,"Badarpur, New Delhi",Statiq Charging Station,"MCD Parking, near Metro Station Mohan Estate",110044.0,2025-01-23 07:54:00+00:00
-480402,Delhi,28.527351121599693,77.22113007205314,2,NewDelhi,RashMishi DLF South Court,South Court Mall,110017.0,2026-03-19 09:32:00+00:00
-306791,Uttar Pradesh,28.54219545502093,77.34071382694901,2,Noida,Windsor Grand DC Charger,"Near BMS Office, Plot number 1 C",201313.0,2024-12-09 12:24:00+00:00
-306802,Delhi,28.543766504559187,77.11959582440068,2,New Delhi,Radisson Blu Plaza Delhi Airport,"NH 8, near Mahipalpur Extension",110037.0,2024-12-09 16:49:00+00:00
-306790,Uttar Pradesh,28.544712416209663,77.3271934556941,3,Noida,Windsor IT Park,"Sector Rd, Sector 125",201313.0,2024-12-09 12:19:00+00:00
-307035,Delhi,28.54476924809605,77.18614532390507,2,New Delhi,Statiq Charging Station,"Indian Institute of Technology Delhi, Hauz Khas",110016.0,2025-01-23 07:54:00+00:00
-306801,Delhi,28.54490648632479,77.20691680157188,2,Delhi,Hauz Khas Metro Station Parking Area,Sri Krishna Chaitanya Mahaprabhu Marg,110016.0,2024-12-09 16:44:00+00:00
-311813,Uttar Pradesh,28.54753,77.44491,3,Gautaum Buddha Nagar ,Mahalaxmi EV Charging STATION,Shop No 1 Heritage One ,201306.0,2025-04-28 11:02:00+00:00
-306803,Delhi,28.552367614043742,77.12382001094556,2,Delhi,Aloft,"5B IGI T3 Road, Aerocity",110037.0,2024-12-16 18:17:00+00:00
-306804,Delhi,28.553139997543852,77.1212200291775,2,Delhi,JW Marriott - Aerocity,"Asset Area 4 - Hospitality District, Aerocity",110037.0,2024-12-16 18:17:00+00:00
-307107,Delhi,28.55336145830492,77.12361595842049,2,New Delhi,Hotel Pullman,"IGI Road, Aerocity",110037.0,2025-01-23 07:54:00+00:00
-307033,Delhi,28.561322292839435,77.2696681570884,2,New Delhi,Statiq Charging Station,"Hotel, The Suryaa",110025.0,2025-01-23 07:54:00+00:00
-306951,Delhi,28.564370488731058,77.23404016562915,4,,Moolchand Metro Station,"Vikram Vihar, Lajpat Nagar IV",110048.0,2025-01-23 07:54:00+00:00
-306792,Uttar Pradesh,28.567208346058862,77.32153396083322,2,Noida,DLF Mall Of India,"Plot M-03, Sector 18",201301.0,2024-12-09 12:34:00+00:00
-306793,Uttar Pradesh,28.569778844167317,77.32328834017244,5,Noida,Wave One,"L-2A, Pocket G, Sector 18",201301.0,2024-12-09 12:44:00+00:00
-307029,Uttar Pradesh,28.56991650768512,77.32208501201194,2,Noida,MLCP Zone3 Captive Charging Station,"MLCP Parking, Sector 18",201301.0,2025-01-23 07:54:00+00:00
-306950,Delhi,28.574190481126507,77.2310862606812,2,,"A-359, Varun Marg, Market, near Gol Gumbad","Block A, Defence Colony",110024.0,2025-01-23 07:54:00+00:00
-307028,Uttar Pradesh,28.5745444478665,77.3134826809137,2,Noida,Berger Tower Charging Station,"DND Flyover, Sector 16B",201301.0,2025-01-23 07:54:00+00:00
-306798,Uttar Pradesh,28.58017235100563,77.31546217299456,2,Noida,Savoy Suites Noida,A-44A,201301.0,2024-12-09 16:34:00+00:00
-306986,Delhi,28.583694883108265,77.22222640417203,1,,EESL Charging Station ,"9, Lodi Colony, New Delhi, Delhi 110003, India",110003.0,2025-01-23 07:54:00+00:00
-307027,Uttar Pradesh,28.58796762381138,77.35208697620214,1,Noida,EESL Charging Station ,"Near RTO Office, Sector 33A",201301.0,2025-01-23 07:54:00+00:00
-307105,Uttar Pradesh,28.596229451349316,77.33062463881606,2,Noida,"Mercedes Benz Silver Arrows, Noida","D7, Dallupura Rd, Opp. Sahara India Financial Corporation",201301.0,2025-01-23 07:54:00+00:00
-306968,Delhi,28.597342023009503,77.17318309763425,2,,ITC Maurya,Sardar Patel Marg,110021.0,2025-01-23 07:54:00+00:00
-306967,Delhi,28.60069401609546,77.22615763260933,1,,EESL Charging Station ,"Prithviraj Market, Rabindra Nagar",110003.0,2025-01-23 07:54:00+00:00
-306981,Delhi,28.60189430645605,77.18621160709097,1,,EESL Charging Station ,"NMDC Parking, Dharma Marg, Block Y, Diplomatic Enclave",110021.0,2025-01-23 07:54:00+00:00
-303178,Delhi,28.614253161153925,77.2034289006848,1,,Kartavya Path,Kartavya Path,110004.0,2024-08-31 05:59:00+00:00
-307106,Delhi,28.618401012446768,77.21783619594248,2,New Delhi,Le Méridien,Raisina Road,110001.0,2025-01-23 07:54:00+00:00
-306937,Delhi,28.622301091027023,77.09545065018688,1,New Delhi,IOCL Citi Fuels,"Lal Sain Mandir Marg, Block VB, Virender Nagar",110058.0,2025-01-23 07:54:00+00:00
-306797,Delhi,28.62519716761517,77.3054969707548,1,Delhi,TERRA CHARGE BSES,"IP EXTENSION, NEAR INDIAN OIL PUMP",110092.0,2024-12-09 16:24:00+00:00
-306796,Delhi,28.62961907980423,77.31211257020607,1,Delhi,Terra Charge,"I.P.Extension, Patparganj",110092.0,2024-12-09 16:19:00+00:00
-306984,Delhi,28.631607433900697,77.2219265686017,1,,EESL Charging Station ,"J6JC+MR8, N Block, Middle Cir, Block N",110001.0,2025-01-23 07:54:00+00:00
-469517,Delhi,28.633242086746723,77.22494621242714,1,New Delhi``,EESL - Devinder Collections,"EESL Charging Station Outside Devinder Collections,",110001.0,2025-11-21 09:44:00+00:00
-306983,Delhi,28.633589917686507,77.2235540442191,1,,EESL Charging Station ,"NDMC Parking, Outside Devinder Collections",110001.0,2025-01-23 07:54:00+00:00
-306938,Delhi,28.633595060545176,77.2235355713151,1,New Delhi,EESL Charging Station ,"NDMC Parking, Outside Devinder Collections",110001.0,2024-12-16 11:23:00+00:00
-306767,Delhi,28.633896593694388,77.2207759805442,1,Delhi,Near Snow White,"Block D, Connaught Place",110001.0,2024-12-08 15:04:00+00:00
-306985,Delhi,28.633916381579937,77.21759418912825,1,,EESL Charging Station ,"J6M9+H27, opposite Iqbal Brothers Tailoring Shop",110001.0,2025-01-23 07:54:00+00:00
-306982,Delhi,28.634996929264886,77.21967228284348,1,,EESL Charging Station ,"H-1, Middle Cir, Block H",110001.0,2025-01-23 07:54:00+00:00
-195339,Delhi,28.656025225797094,77.23119760294571,1,Delhi,Chandni Chowk,Chandni Chowk,110006.0,2022-08-30 08:26:00+00:00
-306980,Delhi,28.699035764255783,77.20399239975757,4,,GTB Nagar Metro Station Parking,"65, Ring Rd, Tagore Park Extension, GTB Nagar",110009.0,2025-05-01 09:59:00+00:00
-312046,Delhi,28.706611759021953,77.18210759629983,4,Delhi,Azadpur Metro Station,"Ground Floor, near Metro Car Parking",110052.0,2025-05-01 09:59:00+00:00
-464560,Uttarakhand,28.870833636540105,79.51648005148428,1,Kichha,Yash Filling Station,SATUIA,263148.0,2025-11-17 09:04:00+00:00
-464559,Uttarakhand,28.89269395171297,79.50956370102392,1,Kichha,2012531-PRAKASH PETROLEUM,BP Petrol Pump,263148.0,2025-11-17 09:04:00+00:00
-464561,Uttarakhand,28.931216494533412,79.51703689220533,1,Kichha,Sagar Tranport Company,BANDIYA PARGANA,263148.0,2025-11-17 09:04:00+00:00
-469353,Uttarakhand,28.9758485356967,79.38954231232401,1,Rudrapur, Rudra Continental,"Hotel Rudra Continental, Rudra Chowk",263153.0,2025-11-16 08:39:00+00:00
-469354,Uttarakhand,28.978596821134563,79.40045316567043,1,Rudrapur,PREM SINGH & SONS (BPCL Charging Station),"Near DD Chowk, JagatPura",263153.0,2025-11-16 08:49:00+00:00
-469355,Uttarakhand,28.994841574837153,79.40068624557932,1,Rudrapur,BP-RUDRAPUR,"COLLECTORATE, Rudrapur",263153.0,2025-11-16 08:54:00+00:00
-469357,Uttarakhand,28.998167113138976,79.41578575985898,2,Rudrapur,Tata Power- Ginger Hotel Pantnagar,"Ginger Hotel, Commercial Sector",263153.0,2025-11-16 09:14:00+00:00
-469356,Uttarakhand,29.00038213149669,79.3998773770921,1,Rudrapur,Ecoplug Radisson Blu Hotel,opposite sidcul plot no. a nh 87,263153.0,2025-11-16 08:59:00+00:00
-307462,Haryana,29.004736226674396,77.03264404293509,2,Sonipat,Tata Power Charging Station,Sector 14,131001.0,2025-01-23 07:49:00+00:00
-307463,Haryana,29.157943138865303,77.03586564376201,1,Sonipat,Tata Power Charging Station,Grand Trunk Rd,131101.0,2025-01-23 07:49:00+00:00
-461160,Uttarakhand,29.163755,79.522706,1,Haldwani,Tata Power - Electric Vehicle Charging Station,"5G7C+8MM, Arjunpur Rd, Gorapadao, Patwadanagar",263139.0,2025-09-18 09:19:00+00:00
-469384,Uttarakhand,29.176436522821103,79.49640945838406,1,Haldwani,Shree Bihariji Filling Station,"Rampur Road, Bera Pokhara",263139.0,2025-11-17 09:09:00+00:00
-469380,Uttarakhand,29.18654205912064,79.52084262648205,1,Haldwani,Bharat Petroleum - Janta Petrol Pump,"BP Petrol Pump NH-87, Transport Nagar",263139.0,2025-11-21 09:04:00+00:00
-469381,Uttarakhand,29.214919408875087,79.52798465647824,1,Haldwani,Bikanerwala Sweets Haldwani (Aargo),"KMVN SHOPPING COMPLEX, Heera Nagar",263139.0,2025-11-17 08:44:00+00:00
-469383,Uttarakhand,29.22417745217187,79.50104336869471,1,Haldwani,BPCL Royal Fuel Station,"6GF2+P9M, Kaladhungi Rd, Shiv Puram Phase -I",263139.0,2025-11-17 09:04:00+00:00
-469382,Uttarakhand,29.245389718988378,79.53597170568463,1,Haldwani,Fortune Walkway Mall,"Walkway Mall, Bareilly - Nainital Rd, Bhotia Parao",263139.0,2025-11-17 08:54:00+00:00
-307464,Haryana,29.72690645197947,76.97863197299682,1,Karnal,Statiq Charging Station,"Mayur Dhaba, Indian Oil Pump",132001.0,2025-01-23 07:49:00+00:00
-307465,Haryana,29.74507284886263,76.97268654292156,2,Uchana,Haryana Tourism Resort,"Haryana Tourism Resort, Grand Trunk Road",132116.0,2025-01-23 07:49:00+00:00
-472820,Rajasthan,29.88678759214764,73.92823039326373,1,Ganganagar,KR RESORT,2ML HANUMANGADH ROAD ,335001.0,2026-01-12 18:35:00+00:00
-472798,Rajasthan,29.88699156029739,73.92473793102454,1,Ganganagar,KR RESORT,2ML NEAR FLY OVER HANUMANGARH ROAD,335001.0,2026-01-12 01:32:00+00:00
-307469,Haryana,29.94598010805896,76.89940448453899,3,Kurukshetra,Hotel Golden hut,"Umri Chowk, NH1",136131.0,2025-01-23 07:49:00+00:00
-307466,Haryana,29.975157543755643,76.89180888505803,4,Kurukshetra,BHEL Charging Station,"Pipli Rd, near GEETA DAWAAR, Sector 2",136118.0,2025-01-23 07:49:00+00:00
-307467,Haryana,30.28270919063476,77.0127542970456,2,Ambala,The Gillz-Hotel & Restaurant,"Ambala Jagadhari Highway, Opp. Sangam Dhaba",134203.0,2025-01-23 07:49:00+00:00
-307468,Punjab,30.544472740517435,76.82153643075878,2,Gholu Majra,"Golden Hut, Dera Bassi",NH152,140507.0,2025-01-23 07:49:00+00:00
-307480,Haryana,30.70039971954031,76.78958546140177,2,Chandigarh,Tata Power Charging Station,"Audi Chandigarh, Industrial Area Phase II",160002.0,2025-01-23 07:49:00+00:00
-307481,Punjab,30.702540312547555,76.72955327773525,1,Chandigarh,Powerbank Charging Station,"Sector 61, Sahibzada Ajit Singh Nagar",160062.0,2025-04-01 09:08:00+00:00
-475671,Himachal Pradesh,32.21450538531376,76.31693962970235,2,Dharamshala ,BPCL EV Dharamshala Road,Dharamshala Road,176200.0,2026-02-08 09:16:00+00:00
