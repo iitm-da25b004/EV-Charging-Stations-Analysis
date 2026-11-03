@@ -43,7 +43,7 @@ osm = pd.read_csv(FILES["osm"])
 combined = pd.read_csv(FILES["combined"])
 ocm_raw = pd.read_csv(FILES["ocm_raw"], low_memory=False)
 osm_raw = pd.read_csv(FILES["osm_raw"], encoding="utf-8-sig", low_memory=False)
-cleaning_log = pd.read_csv(FILES["cleaning_log"])
+cleaning_log = pd.read_csv(FILES["cleaning_log"]).iloc[:-1].copy()  # Ignore the erroneous final CSV row.
 ocm_total = pd.read_csv(FILES["ocm_total"], low_memory=False)
 with FILES["geo"].open(encoding="utf-8") as fh:
     geojson = json.load(fh)
@@ -888,31 +888,64 @@ def make_missing_heatmap():
 
 
 def make_cleaning_log():
-    log = cleaning_log.copy()
+    # The final CSV row is known to be erroneous and is excluded even if the
+    # dataframe is later reloaded without the load-time slice above.
+    log = cleaning_log.iloc[:-1].copy()
     required = {"source", "cleaning_step", "action", "rows_affected"}
     if not required.issubset(log.columns):
         fig = go.Figure()
         fig.add_annotation(text="Cleaning log columns are unavailable", x=0.5, y=0.5,
                            xref="paper", yref="paper", showarrow=False)
         return finish_figure(fig, "Cleaning operations", 390)
-    log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce").fillna(0)
-    log["label"] = log["source"].astype(str) + " · " + log["cleaning_step"].astype(str)
-    removed = log[log["action"].astype(str).str.contains("removed", case=False)].nlargest(12, "rows_affected")
-    modified = log[~log["action"].astype(str).str.contains("removed", case=False)].nlargest(12, "rows_affected")
-    all_rows = log.nlargest(14, "rows_affected")
-    fig = go.Figure()
-    for label, frame, color, visible in [("All actions", all_rows, COLORS["combined"], True),
-                                         ("Rows removed", removed, COLORS["bad"], False),
-                                         ("Values modified", modified, COLORS["warning"], False)]:
-        fig.add_trace(go.Bar(y=frame["label"], x=frame["rows_affected"], orientation="h", name=label,
-                             marker_color=color, visible=visible, customdata=frame[["action"]],
-                             hovertemplate="%{y}<br>%{x:,} rows<br>%{customdata[0]}<extra></extra>"))
-    fig.update_yaxes(autorange="reversed", title="Cleaning action")
-    fig.update_xaxes(title="Rows affected (records)")
-    add_plot_buttons(fig, [visibility_button("All actions", [True, False, False]),
-                           visibility_button("Rows removed", [False, True, False]),
-                           visibility_button("Values modified", [False, False, True])])
-    return finish_figure(fig, "Cleaning operations · records affected", 470)
+
+    log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce")
+    log = log.dropna(subset=["rows_affected"])
+    log = log.loc[log["rows_affected"] > 0].copy()
+    if log.empty:
+        fig = go.Figure()
+        fig.add_annotation(text="No valid cleaning-log records to display", x=0.5, y=0.5,
+                           xref="paper", yref="paper", showarrow=False)
+        return finish_figure(fig, "Cleaning operations", 390)
+
+    log["source"] = log["source"].astype(str).str.strip()
+    log["cleaning_step"] = log["cleaning_step"].astype(str).str.strip()
+    log["action"] = log["action"].astype(str).str.strip()
+    flow = (log.groupby(["source", "cleaning_step", "action"], as_index=False,
+                        dropna=False)["rows_affected"].sum()
+            .nlargest(50, "rows_affected"))
+    sources = list(dict.fromkeys(flow["source"].tolist()))
+    steps = list(dict.fromkeys(flow["cleaning_step"].tolist()))
+    labels = sources + steps
+    node_index = {label: i for i, label in enumerate(labels)}
+
+    def source_color(source):
+        normalized = str(source).casefold()
+        if "ocm" in normalized:
+            return COLORS["ocm"]
+        if "osm" in normalized:
+            return COLORS["osm"]
+        return COLORS["combined"]
+
+    node_colors = [source_color(source) for source in sources] + [COLORS["before"] for _ in steps]
+    link_colors = [hex_rgba(source_color(source), 0.48) for source in flow["source"]]
+    fig = go.Figure(go.Sankey(
+        arrangement="snap",
+        node=dict(label=labels, color=node_colors, pad=18, thickness=18,
+                  line=dict(color=COLORS["line"], width=0.7)),
+        link=dict(source=[node_index[source] for source in flow["source"]],
+                  target=[node_index[step] for step in flow["cleaning_step"]],
+                  value=flow["rows_affected"].tolist(), color=link_colors,
+                  customdata=flow[["action", "source", "cleaning_step"]].to_numpy(),
+                  hovertemplate="%{customdata[1]} → %{customdata[2]}<br>"
+                                "%{customdata[0]}<br>%{value:,} rows affected<extra></extra>")))
+    fig.update_layout(margin=dict(l=12, r=12, t=12, b=12),
+                      annotations=[dict(x=0.01, y=1.08, xref="paper", yref="paper",
+                                        text="Sources", showarrow=False,
+                                        font=dict(color=COLORS["muted"])),
+                                   dict(x=0.99, y=1.08, xref="paper", yref="paper",
+                                        text="Cleaning steps", showarrow=False, xanchor="right",
+                                        font=dict(color=COLORS["muted"]))])
+    return finish_figure(fig, "Cleaning operations · source to cleaning step", 470)
 
 
 def make_before_after():
@@ -1083,7 +1116,7 @@ QUALITY = page_wrap("Data Quality Analysis", "Review missing fields, cleaning ac
          "quality-missing", make_missing_chart(), 590, wide=True),
     card("Raw missingness pattern", "Sampled rows; red marks a missing field. Hover for source and field.",
          "quality-heatmap", make_missing_heatmap(), 500, wide=True),
-    card("Cleaning log", "Largest logged actions by number of affected records.",
+    card("Cleaning log", "Cleaning-log flows by source and step; OCM and OSM use separate colors.",
          "quality-cleaning-log", make_cleaning_log(), 480, wide=True),
     card("Before and after by state", "Sorted by combined record count; raw rows with no resolved state appear as Unmapped.",
          "quality-state-counts", make_before_after(), 650, wide=True),
