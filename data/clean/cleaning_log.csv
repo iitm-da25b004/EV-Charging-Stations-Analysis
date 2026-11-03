@@ -1,3 +1,11 @@
 source,cleaning_step,action,rows_affected
 OSM,duplicate records,Rows removed,1
 OSM,"state typos, case, spaces",State label repaired,0
+OCM,"state typos, case, spaces",State label repaired,135
+OCM,duplicate records,Rows removed,6
+OCM,Imputating Power,"Grouped by States, level id and current id and imputed their median",39
+OSM,Imputed Quantity,Grouped by state and type id and then imputed their mode,10
+OCM,Imputed Level ID,"Grouped by state, type id and current id and imputed",14
+OCM,Imputed Current type ID,"Grouped by state, type id, level id and imputed their mode",5
+OCM,"impossible power values(kw, 0 or > 450)",Values Blanked,0
+OCM,Impossible Quantity Values(>15),Values Blanked,1465
