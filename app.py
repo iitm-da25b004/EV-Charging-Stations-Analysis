@@ -31,7 +31,7 @@ FILES = {
     "osm": DATA_CLEAN / "osm_clean_2026-10-23.csv",
     "combined": DATA_CLEAN / "osm_ocm_cleaned_2026-10-23.csv",
     "ocm_raw": DATA_RAW / "ocm_export_stations_raw_2026-10-20.csv",
-    "osm_raw": DATA_RAW / "osm_stations_raw.csv",
+    "osm_raw": DATA_RAW / "osm_stations_raw_2026-10-20.csv",
     "cleaning_log": DATA_CLEAN / "cleaning_log.csv",
     "geo": DATA_CLEAN / "india_states_dashboard.geojson",
     "ocm_total": DATA_CLEAN / "ocm_export_total_cleaned_2026-10-27.csv",
@@ -47,6 +47,57 @@ cleaning_log = pd.read_csv(FILES["cleaning_log"])
 ocm_total = pd.read_csv(FILES["ocm_total"], low_memory=False)
 with FILES["geo"].open(encoding="utf-8") as fh:
     geojson = json.load(fh)
+
+
+def state_key(value):
+    return re.sub(r"\s+", " ", str(value).strip()).casefold()
+
+OFFICIAL_STATE = {state_key(s): str(s).strip() for s in official["state"].dropna()}
+
+def canonical_state(values):
+    labels = values.astype("string").str.strip().str.replace(r"\s+", " ", regex=True)
+    return labels.str.casefold().map(OFFICIAL_STATE).fillna(labels)
+
+
+SOUTHERN_STATES = {
+    "Andhra Pradesh",
+    "Karnataka",
+    "Kerala",
+    "Tamil Nadu",
+    "Telangana",
+}
+SOUTHERN_STATE_KEYS = {state_key(state) for state in SOUTHERN_STATES}
+
+for frame_name in ("official", "ocm", "osm", "combined"):
+    frame = globals()[frame_name]
+    globals()[frame_name] = frame.loc[frame["state"].isin(SOUTHERN_STATES)].copy()
+
+ocm_total["state"] = canonical_state(ocm_total["state"])
+ocm_total = ocm_total.loc[ocm_total["state"].isin(SOUTHERN_STATES)].copy()
+
+southern_ocm_state_names = {
+    "andhra pradesh", "karnataka", "karnatak", "ka", "bangalore urban",
+    "kerala", "keraka", "keral", "lerala", "tamil nadu", "tamilnadu",
+    "tamil nasdu", "chennai", "villupuram", "telangana",
+}
+raw_ocm_state_column = "AddressInfo_StateOrProvince"
+if raw_ocm_state_column in ocm_raw.columns:
+    raw_ocm_state_keys = ocm_raw[raw_ocm_state_column].map(state_key)
+    ocm_raw = ocm_raw.loc[raw_ocm_state_keys.isin(southern_ocm_state_names)].copy()
+
+osm_raw_id = "osm_id" if "osm_id" in osm_raw.columns else "uid"
+def station_key(values):
+    values = values.astype("string")
+    return values.str.extract(r"(\d+)$", expand=False).fillna(values.str.strip())
+
+southern_osm_ids = set(station_key(osm["uid"]).dropna())
+osm_raw_keys = station_key(osm_raw[osm_raw_id])
+osm_raw = osm_raw.loc[osm_raw_keys.isin(southern_osm_ids)].copy()
+
+geojson["features"] = [
+    feature for feature in geojson["features"]
+    if state_key(feature["properties"].get("state", "")) in SOUTHERN_STATE_KEYS
+]
 
 # The cleaned CSV exports remain the auditable project files; SQLite is the
 # dashboard's typed runtime store for filtering and parameterized queries.
@@ -77,14 +128,6 @@ combined = store_and_check_cleaned("combined", combined)
 cleaning_log = cleaning_log.loc[:, [c for c in cleaning_log.columns
                                     if c != "" and not str(c).startswith("Unnamed:")]]
 
-def state_key(value):
-    return re.sub(r"\s+", " ", str(value).strip()).casefold()
-
-OFFICIAL_STATE = {state_key(s): str(s).strip() for s in official["state"].dropna()}
-def canonical_state(values):
-    labels = values.astype("string").str.strip().str.replace(r"\s+", " ", regex=True)
-    return labels.str.casefold().map(OFFICIAL_STATE).fillna(labels)
-
 for frame in (official, ocm, osm, combined):
     if "state" in frame.columns:
         frame["state"] = canonical_state(frame["state"])
@@ -98,7 +141,7 @@ state_counts["Coverage_pct"] = np.where(
     state_counts["Official"] > 0, state_counts["Combined"] / state_counts["Official"] * 100, 0
 )
 state_counts = state_counts.reset_index()
-STATE_OPTIONS = ["All states / UTs"] + state_counts["state"].tolist()
+STATE_OPTIONS = ["All southern states"] + state_counts["state"].tolist()
 
 # Keep the dashboard's cleaned state summary in a typed SQLite table. SQLite is
 # used here because the state selector can filter with bound parameters, and a
@@ -117,7 +160,7 @@ if not state_counts["state"].notna().all() or state_counts[["Official", "OCM", "
 def query_state_counts(state=None):
     """Fetch state totals with bound SQL parameters; never interpolate form data."""
     with STATE_DB_LOCK:
-        if state and state != "All states / UTs":
+        if state and state != "All southern states":
             return pd.read_sql_query(
                 "SELECT * FROM state_counts WHERE state = ?", STATE_DB, params=(state,)
             )
@@ -334,7 +377,7 @@ def visibility_button(label, visibility):
     return dict(label=label, method="update", args=[{"visible": visibility}])
 
 def selected_rows(frame, state):
-    if state and state != "All states / UTs":
+    if state and state != "All southern states":
         return frame.loc[frame["state"] == state]
     return frame
 
@@ -425,10 +468,10 @@ def page_wrap(title, subtitle, children):
     return html.Div([page_heading(title, subtitle), dbc.Row(grid_children, className="dashboard-grid-row")],
                     className="page-enter")
 
-def make_source_counts(state="All states / UTs"):
+def make_source_counts(state="All southern states"):
     available = query_state_counts()
     d = available.nlargest(12, "Combined").sort_values("Combined")
-    if state and state != "All states / UTs":
+    if state and state != "All southern states":
         d = query_state_counts(state)
     fig = go.Figure()
     for label in ["Official", "OCM", "OSM", "Combined"]:
@@ -447,7 +490,7 @@ def make_source_counts(state="All states / UTs"):
     return finish_figure(fig, "Stations by state: official, OCM, OSM, and combined", 430)
 
 
-def make_station_map(source="both", state="All states / UTs"):
+def make_station_map(source="both", state="All southern states"):
     frames = [
         ("OCM", ocm_points, COLORS["ocm"], "title"),
         ("OSM", osm_points, COLORS["osm"], "uid"),
@@ -510,7 +553,7 @@ def polygon_xy(feature):
     return xs, ys
 
 
-def make_state_map(source="both", metric="stations", focus_state="All states / UTs"):
+def make_state_map(source="both", metric="stations", focus_state="All southern states"):
     names = [feature["properties"]["state"] for feature in geojson["features"]]
     source_columns = [("Total", "Combined"), ("OCM", "OCM"), ("OSM", "OSM"), ("Official", "Official")]
     max_count = max(float(state_counts[[col for _, col in source_columns]].to_numpy().max()), 1)
@@ -562,7 +605,7 @@ def make_state_map(source="both", metric="stations", focus_state="All states / U
     return finish_figure(fig, "State station totals · Total (OCM + OSM)", 610)
 
 
-def make_state_ranking(source="both", state="All states / UTs"):
+def make_state_ranking(source="both", state="All southern states"):
     source_columns = [
         ("Total", "Combined", COLORS["combined"]),
         ("OCM", "OCM", COLORS["ocm"]),
@@ -573,7 +616,7 @@ def make_state_ranking(source="both", state="All states / UTs"):
     tickvals = list(range(10)) + list(range(13, 23))
     labels_by_source = {}
     for label, column, color in source_columns:
-        if state and state != "All states / UTs":
+        if state and state != "All southern states":
             ranked = state_counts.loc[state_counts["state"] == state].copy()
             y_values = [0] * len(ranked)
         else:
@@ -591,7 +634,7 @@ def make_state_ranking(source="both", state="All states / UTs"):
             customdata=ranked["state"],
             hovertemplate="<b>%{customdata}</b><br>" + label + ": %{x:,}<extra></extra>",
         ))
-    if state and state != "All states / UTs":
+    if state and state != "All southern states":
         tickvals, initial_labels = [0], labels_by_source["Total"]
         y_range = [1, -1]
     else:
@@ -695,12 +738,12 @@ def make_density_map():
                      scaleanchor="x", scaleratio=1 / np.cos(np.radians(22)))
     return finish_figure(fig, "India station density · shared scale across sources", 560)
 
-def make_state_gap(state="All states / UTs"):
+def make_state_gap(state="All southern states"):
     frame = state_counts.copy()
     frame["Gap"] = frame["OCM"] - frame["OSM"]
     frame["Gap_pct"] = np.where(frame[["OCM", "OSM"]].max(axis=1) > 0,
                                 frame["Gap"] / frame[["OCM", "OSM"]].max(axis=1) * 100, 0)
-    if state and state != "All states / UTs":
+    if state and state != "All southern states":
         frame = frame.loc[frame["state"] == state]
     else:
         frame = frame.reindex(frame["Gap"].abs().sort_values(ascending=False).index).head(18)
@@ -1001,9 +1044,9 @@ OVERVIEW = page_wrap("Overview", "A clear view of station coverage, source balan
         html.Label("Focus the state comparison", htmlFor="state-filter",
                    style={"fontSize": "12px", "fontWeight": 600, "color": COLORS["muted"]}),
         dcc.Dropdown(id="state-filter", options=[{"label": item, "value": item} for item in STATE_OPTIONS],
-                     value="All states / UTs", clearable=False,
+                     value="All southern states", clearable=False,
                      style={"maxWidth": "420px", "marginTop": "6px", "color": "#152033"}),
-        html.Div("Showing the 12 highest combined state totals.", id="state-filter-summary",
+        html.Div("Showing all southern states.", id="state-filter-summary",
                  style={"fontSize": "12px", "color": COLORS["muted"], "marginTop": "7px"}),
     ], className="glass-card", style={**CARD_STYLE, "padding": "14px 18px"}), xs=12, className="dashboard-grid-col"),
     kpi("OCM stations", f"{len(ocm):,}", "Cleaned station records", COLORS["ocm"]),
@@ -1369,13 +1412,13 @@ print("Dashboard ready. Each chart has its own local buttons.")
 )
 def update_state_filter_summary(selected_state, shared_state_data):
     filtered = query_state_counts(selected_state)
-    if selected_state and selected_state != "All states / UTs":
+    if selected_state and selected_state != "All southern states":
         match = next((row for row in (shared_state_data or []) if row.get("state") == selected_state), None)
         summary = (f"{selected_state}: {int(filtered.iloc[0]['Combined']):,} combined records from "
                    f"{int(match['Official']):,} official stations." if match and not filtered.empty
                    else "No state totals are available.")
     else:
-        summary = "Showing the 12 highest combined state totals. Select one state to inspect its source counts."
+        summary = "Showing all southern states. Select one state to inspect its source counts."
     return summary
 
 
