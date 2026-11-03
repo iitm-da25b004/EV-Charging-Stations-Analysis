@@ -942,13 +942,6 @@ def make_cleaning_log():
                            xref="paper", yref="paper", showarrow=False)
         return finish_figure(fig, "Cleaning operations", 390)
 
-    flow = (log.groupby(["source", "cleaning_step", "action"], as_index=False)["rows_affected"]
-            .sum().nlargest(80, "rows_affected"))
-    source_names = list(dict.fromkeys(flow["source"].tolist()))
-    step_names = list(dict.fromkeys(flow["cleaning_step"].tolist()))
-    labels = source_names + step_names
-    node_index = {name: i for i, name in enumerate(labels)}
-
     def source_color(source):
         key = str(source).casefold()
         if "ocm" in key:
@@ -957,29 +950,41 @@ def make_cleaning_log():
             return COLORS["osm"]
         return COLORS["combined"]
 
-    link_colors = [hex_rgba(source_color(source), 0.46) for source in flow["source"]]
-    actions = flow["action"].tolist()
+    # One ribbon per source-to-step path; action details remain available on hover.
+    flow = (log.groupby(["source", "cleaning_step"], as_index=False)
+            .agg(rows_affected=("rows_affected", "sum"),
+                 actions=("action", lambda values: "; ".join(dict.fromkeys(values.astype(str))))))
+    source_names = list(dict.fromkeys(flow["source"].tolist()))
+    step_names = list(dict.fromkeys(flow["cleaning_step"].tolist()))
+    labels = source_names + step_names
+    source_index = {name: i for i, name in enumerate(source_names)}
+    step_index = {name: len(source_names) + i for i, name in enumerate(step_names)}
+    source_y = np.linspace(0.08, 0.92, len(source_names)).tolist() if len(source_names) > 1 else [0.5]
+    step_y = np.linspace(0.04, 0.96, len(step_names)).tolist() if len(step_names) > 1 else [0.5]
+    node_x = [0.02] * len(source_names) + [0.98] * len(step_names)
+    node_y = source_y + step_y
     fig = go.Figure(go.Sankey(
-        arrangement="snap",
-        node=dict(label=labels,
+        arrangement="fixed",
+        node=dict(label=labels, x=node_x, y=node_y,
                   color=[source_color(source) for source in source_names]
                         + [COLORS["before"] for _ in step_names],
-                  pad=18, thickness=20,
+                  pad=18, thickness=22,
                   line=dict(color=COLORS["line"], width=0.8)),
-        link=dict(source=[node_index[source] for source in flow["source"]],
-                  target=[node_index[step] for step in flow["cleaning_step"]],
-                  value=flow["rows_affected"].tolist(), color=link_colors,
-                  customdata=np.array(actions, dtype=object),
+        link=dict(source=[source_index[source] for source in flow["source"]],
+                  target=[step_index[step] for step in flow["cleaning_step"]],
+                  value=flow["rows_affected"].tolist(),
+                  color=[hex_rgba(source_color(source), 0.5) for source in flow["source"]],
+                  customdata=flow["actions"].tolist(),
                   hovertemplate="%{source.label} → %{target.label}<br>%{customdata}"
                                 "<br>%{value:,} records affected<extra></extra>")))
-    fig.update_layout(margin=dict(l=16, r=16, t=34, b=14),
+    fig.update_layout(margin=dict(l=18, r=18, t=34, b=14),
                       annotations=[
-                          dict(text="Data source", x=0.01, y=1.08, xref="paper", yref="paper",
+                          dict(text="Data source", x=0.02, y=1.08, xref="paper", yref="paper",
                                showarrow=False, font=dict(color=COLORS["muted"])),
-                          dict(text="Cleaning step", x=0.99, y=1.08, xref="paper", yref="paper",
+                          dict(text="Cleaning step", x=0.98, y=1.08, xref="paper", yref="paper",
                                xanchor="right", showarrow=False,
                                font=dict(color=COLORS["muted"]))])
-    return finish_figure(fig, "Cleaning operations · affected records flowing through each step", 500)
+    return finish_figure(fig, "Cleaning operations · source-to-step Sankey flow", 500)
 
 
 def make_before_after():
@@ -994,30 +999,48 @@ def make_before_after():
     )
     frame = frame.sort_values("Before", ascending=True).reset_index(drop=True)
 
-    categories, measures, values, texts, customdata = [], [], [], [], []
+    before_y, before_x, before_text = [], [], []
+    change_y, change_x, change_base, change_text, change_colors = [], [], [], [], []
+    after_y, after_x, after_text = [], [], []
+    tick_order = []
     for row in frame.itertuples(index=False):
-        pct_label = "New" if row.Before == 0 and row.After > 0 else f"{row.change_pct:+.1f}%"
-        categories.extend([f"{row.state} · Before", f"{row.state} · Change", f"{row.state} · After"])
-        measures.extend(["absolute", "relative", "total"])
-        values.extend([row.Before, row.change, row.After])
-        texts.extend([f"{row.Before:,}", f"{row.change:+,} ({pct_label})", f"{row.After:,}"])
-        customdata.extend([[row.state, row.Before, row.After, pct_label]] * 3)
+        before_label = f"{row.state} · Before"
+        change_label = f"{row.state} · Change"
+        after_label = f"{row.state} · After"
+        before_y.append(before_label)
+        before_x.append(row.Before)
+        before_text.append(f"{row.Before:,}")
+        change_y.append(change_label)
+        change_x.append(abs(row.change))
+        change_base.append(min(row.Before, row.After))
+        pct = "New" if row.Before == 0 and row.After > 0 else f"{row.change_pct:+.1f}%"
+        change_text.append(f"{row.change:+,} ({pct})")
+        change_colors.append(COLORS["osm"] if row.change >= 0 else COLORS["bad"])
+        after_y.append(after_label)
+        after_x.append(row.After)
+        after_text.append(f"{row.After:,}")
+        tick_order.extend([before_label, change_label, after_label])
 
-    fig = go.Figure(go.Waterfall(
-        orientation="h", measure=measures, y=categories, x=values,
-        text=texts, textposition="outside", textfont=dict(color=COLORS["ink"], size=10),
-        customdata=customdata, name="Before → change → after",
-        increasing=dict(marker=dict(color=COLORS["osm"])),
-        decreasing=dict(marker=dict(color=COLORS["bad"])),
-        totals=dict(marker=dict(color=COLORS["before"])),
-        connector=dict(line=dict(color=COLORS["muted"], width=1)),
-        hovertemplate="<b>%{customdata[0]}</b><br>%{y}<br>"
-                      "Before: %{customdata[1]:,}<br>After: %{customdata[2]:,}<br>"
-                      "Change: %{customdata[3]}<extra></extra>"))
-    fig.update_layout(showlegend=False, margin=dict(l=12, r=34, t=18, b=12))
-    fig.update_yaxes(title="State / UT", autorange="reversed", tickfont=dict(size=10))
+    fig = go.Figure()
+    fig.add_trace(go.Bar(y=before_y, x=before_x, orientation="h", name="Before",
+                         marker_color=COLORS["before"], text=before_text, textposition="inside",
+                         insidetextanchor="end", textfont=dict(color=COLORS["ink"], size=11),
+                         hovertemplate="<b>%{y}</b><br>Before: %{x:,}<extra></extra>"))
+    fig.add_trace(go.Bar(y=change_y, x=change_x, base=change_base, orientation="h", name="Change",
+                         marker_color=change_colors, text=change_text, textposition="outside",
+                         textfont=dict(color=COLORS["ink"], size=10),
+                         hovertemplate="<b>%{y}</b><br>Change: %{text}<extra></extra>"))
+    fig.add_trace(go.Bar(y=after_y, x=after_x, orientation="h", name="After",
+                         marker_color=COLORS["osm"], text=after_text, textposition="inside",
+                         insidetextanchor="end", textfont=dict(color="#050811", size=11),
+                         hovertemplate="<b>%{y}</b><br>After: %{x:,}<extra></extra>"))
+    fig.update_layout(barmode="overlay", showlegend=True,
+                      legend=dict(orientation="h", y=1.12, x=0),
+                      margin=dict(l=12, r=56, t=30, b=12))
+    fig.update_yaxes(title="State / UT · each state has Before, Change, After rows",
+                     categoryorder="array", categoryarray=tick_order, autorange="reversed")
     fig.update_xaxes(title="Station records", rangemode="tozero")
-    return finish_figure(fig, "Before → change → after by state", max(520, 92 * len(frame)))
+    return finish_figure(fig, "Before bar → change bar → after bar by state", max(560, 96 * len(frame)))
 
 
 def make_record_totals():
@@ -1167,8 +1190,8 @@ QUALITY = page_wrap("Data Quality Analysis", "Review missing fields, cleaning ac
     card("Raw missingness pattern", "Sampled rows; red marks a missing field. Hover for source and field.",
          "quality-heatmap", make_missing_heatmap(), 500, wide=True),
     card("Cleaning log", "Sankey flow shows records moving from each source into its cleaning steps; OCM and OSM have distinct colors.",
-         "quality-cleaning-log", make_cleaning_log(), 480, wide=True),
-    card("Before and after by state", "Each state shows a starting bar, a floating change bar labeled with count and percent change, and the final bar.",
+         "quality-cleaning-log", make_cleaning_log(), 520, wide=True),
+    card("Before and after by state", "Each state has a Before bar, a floating Change bar (red for a decrease, green for an increase), and an After bar.",
          "quality-state-counts", make_before_after(), 650, wide=True),
     card("Overall record totals",
          "Values above each bar pair show the raw-to-cleaned reduction and percent change.",
