@@ -43,7 +43,7 @@ osm = pd.read_csv(FILES["osm"])
 combined = pd.read_csv(FILES["combined"])
 ocm_raw = pd.read_csv(FILES["ocm_raw"], low_memory=False)
 osm_raw = pd.read_csv(FILES["osm_raw"], encoding="utf-8-sig", low_memory=False)
-cleaning_log = pd.read_csv(FILES["cleaning_log"]).iloc[:-1].copy()  # Ignore the erroneous final CSV row.
+cleaning_log = pd.read_csv(FILES["cleaning_log"]).iloc[:-1].copy()  # Exclude the erroneous final CSV row exactly once.
 ocm_total = pd.read_csv(FILES["ocm_total"], low_memory=False)
 with FILES["geo"].open(encoding="utf-8") as fh:
     geojson = json.load(fh)
@@ -888,9 +888,7 @@ def make_missing_heatmap():
 
 
 def make_cleaning_log():
-    # The final CSV row is known to be erroneous and is excluded even if the
-    # dataframe is later reloaded without the load-time slice above.
-    log = cleaning_log.iloc[:-1].copy()
+    log = cleaning_log.copy()
     required = {"source", "cleaning_step", "action", "rows_affected"}
     if not required.issubset(log.columns):
         fig = go.Figure()
@@ -900,52 +898,55 @@ def make_cleaning_log():
 
     log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce")
     log = log.dropna(subset=["rows_affected"])
-    log = log.loc[log["rows_affected"] > 0].copy()
-    if log.empty:
+    log = log.loc[log["rows_affected"] >= 0].copy()
+    log["source_key"] = log["source"].astype(str).str.strip().str.casefold()
+    log["cleaning_step"] = log["cleaning_step"].astype(str).str.strip()
+    log["action"] = log["action"].astype(str).str.strip()
+
+    panels = []
+    for source_name, keys, color in [
+        ("OCM", ("ocm",), COLORS["ocm"]),
+        ("OSM", ("osm",), COLORS["osm"]),
+    ]:
+        subset = log[log["source_key"].isin(keys)]
+        grouped = (subset.groupby(["cleaning_step", "action"], as_index=False)["rows_affected"]
+                   .sum())
+        panels.append((source_name, color, grouped))
+
+    steps = sorted(set().union(*(set(frame["cleaning_step"]) for _, _, frame in panels)))
+    actions = sorted(set().union(*(set(frame["action"]) for _, _, frame in panels)))
+    if not steps or not actions:
         fig = go.Figure()
-        fig.add_annotation(text="No valid cleaning-log records to display", x=0.5, y=0.5,
+        fig.add_annotation(text="No OCM or OSM cleaning-log records to display", x=0.5, y=0.5,
                            xref="paper", yref="paper", showarrow=False)
         return finish_figure(fig, "Cleaning operations", 390)
 
-    log["source"] = log["source"].astype(str).str.strip()
-    log["cleaning_step"] = log["cleaning_step"].astype(str).str.strip()
-    log["action"] = log["action"].astype(str).str.strip()
-    flow = (log.groupby(["source", "cleaning_step", "action"], as_index=False,
-                        dropna=False)["rows_affected"].sum()
-            .nlargest(50, "rows_affected"))
-    sources = list(dict.fromkeys(flow["source"].tolist()))
-    steps = list(dict.fromkeys(flow["cleaning_step"].tolist()))
-    labels = sources + steps
-    node_index = {label: i for i, label in enumerate(labels)}
-
-    def source_color(source):
-        normalized = str(source).casefold()
-        if "ocm" in normalized:
-            return COLORS["ocm"]
-        if "osm" in normalized:
-            return COLORS["osm"]
-        return COLORS["combined"]
-
-    node_colors = [source_color(source) for source in sources] + [COLORS["before"] for _ in steps]
-    link_colors = [hex_rgba(source_color(source), 0.48) for source in flow["source"]]
-    fig = go.Figure(go.Sankey(
-        arrangement="snap",
-        node=dict(label=labels, color=node_colors, pad=18, thickness=18,
-                  line=dict(color=COLORS["line"], width=0.7)),
-        link=dict(source=[node_index[source] for source in flow["source"]],
-                  target=[node_index[step] for step in flow["cleaning_step"]],
-                  value=flow["rows_affected"].tolist(), color=link_colors,
-                  customdata=flow[["action", "source", "cleaning_step"]].to_numpy(),
-                  hovertemplate="%{customdata[1]} → %{customdata[2]}<br>"
-                                "%{customdata[0]}<br>%{value:,} rows affected<extra></extra>")))
-    fig.update_layout(margin=dict(l=12, r=12, t=12, b=12),
-                      annotations=[dict(x=0.01, y=1.08, xref="paper", yref="paper",
-                                        text="Sources", showarrow=False,
-                                        font=dict(color=COLORS["muted"])),
-                                   dict(x=0.99, y=1.08, xref="paper", yref="paper",
-                                        text="Cleaning steps", showarrow=False, xanchor="right",
-                                        font=dict(color=COLORS["muted"]))])
-    return finish_figure(fig, "Cleaning operations · source to cleaning step", 470)
+    fig = go.Figure()
+    for source_name, color, grouped in panels:
+        grid = (grouped.pivot(index="cleaning_step", columns="action", values="rows_affected")
+                .reindex(index=steps, columns=actions).fillna(0))
+        fig.add_trace(go.Heatmap(
+            z=grid.to_numpy(), x=actions, y=steps, name=source_name,
+            colorscale=[[0, COLORS["plot"]], [1, color]], showscale=False,
+            customdata=np.stack([grid.to_numpy()] * 2, axis=-1),
+            hovertemplate=f"{source_name}<br>%{{y}}<br>%{{x}}<br>%{{z:,}} rows affected<extra></extra>"
+        ))
+    fig.update_layout(
+        margin=dict(l=12, r=12, t=12, b=12),
+        xaxis=dict(title="Cleaning action", domain=[0, 0.47], tickangle=-35),
+        xaxis2=dict(title="Cleaning action", domain=[0.53, 1], tickangle=-35),
+        yaxis=dict(title="Cleaning step", autorange="reversed"),
+        yaxis2=dict(title="", autorange="reversed", matches="y"),
+        annotations=[
+            dict(text="OCM", x=0.235, y=1.12, xref="paper", yref="paper", showarrow=False,
+                 font=dict(color=COLORS["ocm"], size=14)),
+            dict(text="OSM", x=0.765, y=1.12, xref="paper", yref="paper", showarrow=False,
+                 font=dict(color=COLORS["osm"], size=14)),
+        ])
+    # Keep the OCM and OSM heatmaps in separate side-by-side panels.
+    fig.data[0].update(xaxis="x", yaxis="y")
+    fig.data[1].update(xaxis="x2", yaxis="y2")
+    return finish_figure(fig, "Cleaning operations · affected records by source", 470)
 
 
 def make_before_after():
@@ -1116,7 +1117,7 @@ QUALITY = page_wrap("Data Quality Analysis", "Review missing fields, cleaning ac
          "quality-missing", make_missing_chart(), 590, wide=True),
     card("Raw missingness pattern", "Sampled rows; red marks a missing field. Hover for source and field.",
          "quality-heatmap", make_missing_heatmap(), 500, wide=True),
-    card("Cleaning log", "Cleaning-log flows by source and step; OCM and OSM use separate colors.",
+    card("Cleaning log", "Heatmaps compare cleaning actions by source; OCM and OSM use separate colors.",
          "quality-cleaning-log", make_cleaning_log(), 480, wide=True),
     card("Before and after by state", "Sorted by combined record count; raw rows with no resolved state appear as Unmapped.",
          "quality-state-counts", make_before_after(), 650, wide=True),
