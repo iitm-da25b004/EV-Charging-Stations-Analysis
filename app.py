@@ -8,6 +8,7 @@ from threading import RLock
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import plotly.io as pio
 from plotly.colors import sample_colorscale
 import dash_bootstrap_components as dbc
@@ -998,49 +999,46 @@ def make_before_after():
         np.where(frame["After"] > 0, 100.0, 0.0),
     )
     frame = frame.sort_values("Before", ascending=True).reset_index(drop=True)
+    states = frame["state"].tolist()
+    before_color = COLORS["combined"]
+    after_color = COLORS["ocm"]
+    change_colors = [COLORS["osm"] if value >= 0 else COLORS["bad"]
+                     for value in frame["change_pct"]]
+    change_labels = ["New" if b == 0 and a > 0 else f"{pct:+.1f}%"
+                     for b, a, pct in zip(frame["Before"], frame["After"], frame["change_pct"])]
 
-    before_y, before_x, before_text = [], [], []
-    change_y, change_x, change_base, change_text, change_colors = [], [], [], [], []
-    after_y, after_x, after_text = [], [], []
-    tick_order = []
-    for row in frame.itertuples(index=False):
-        before_label = f"{row.state} · Before"
-        change_label = f"{row.state} · Change"
-        after_label = f"{row.state} · After"
-        before_y.append(before_label)
-        before_x.append(row.Before)
-        before_text.append(f"{row.Before:,}")
-        change_y.append(change_label)
-        change_x.append(abs(row.change))
-        change_base.append(min(row.Before, row.After))
-        pct = "New" if row.Before == 0 and row.After > 0 else f"{row.change_pct:+.1f}%"
-        change_text.append(f"{row.change:+,} ({pct})")
-        change_colors.append(COLORS["osm"] if row.change >= 0 else COLORS["bad"])
-        after_y.append(after_label)
-        after_x.append(row.After)
-        after_text.append(f"{row.After:,}")
-        tick_order.extend([before_label, change_label, after_label])
-
-    fig = go.Figure()
-    fig.add_trace(go.Bar(y=before_y, x=before_x, orientation="h", name="Before",
-                         marker_color=COLORS["before"], text=before_text, textposition="inside",
-                         insidetextanchor="end", textfont=dict(color=COLORS["ink"], size=11),
-                         hovertemplate="<b>%{y}</b><br>Before: %{x:,}<extra></extra>"))
-    fig.add_trace(go.Bar(y=change_y, x=change_x, base=change_base, orientation="h", name="Change",
-                         marker_color=change_colors, text=change_text, textposition="outside",
-                         textfont=dict(color=COLORS["ink"], size=10),
-                         hovertemplate="<b>%{y}</b><br>Change: %{text}<extra></extra>"))
-    fig.add_trace(go.Bar(y=after_y, x=after_x, orientation="h", name="After",
-                         marker_color=COLORS["osm"], text=after_text, textposition="inside",
-                         insidetextanchor="end", textfont=dict(color="#050811", size=11),
-                         hovertemplate="<b>%{y}</b><br>After: %{x:,}<extra></extra>"))
-    fig.update_layout(barmode="overlay", showlegend=True,
-                      legend=dict(orientation="h", y=1.12, x=0),
-                      margin=dict(l=12, r=56, t=30, b=12))
-    fig.update_yaxes(title="State / UT · each state has Before, Change, After rows",
-                     categoryorder="array", categoryarray=tick_order, autorange="reversed")
-    fig.update_xaxes(title="Station records", rangemode="tozero")
-    return finish_figure(fig, "Before bar → change bar → after bar by state", max(560, 96 * len(frame)))
+    fig = make_subplots(
+        rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0.12,
+        column_widths=[0.64, 0.36],
+        subplot_titles=("Station totals · before and after", "Change after cleaning"))
+    fig.add_trace(go.Bar(
+        x=frame["Before"], y=states, orientation="h", name="Before",
+        marker_color=before_color, offsetgroup="counts",
+        hovertemplate="<b>%{y}</b><br>Before: %{x:,}<extra></extra>"), row=1, col=1)
+    fig.add_trace(go.Bar(
+        x=frame["After"], y=states, orientation="h", name="After",
+        marker_color=after_color, offsetgroup="after",
+        hovertemplate="<b>%{y}</b><br>After: %{x:,}<extra></extra>"), row=1, col=1)
+    fig.add_trace(go.Bar(
+        x=frame["change_pct"], y=states, orientation="h", name="% change",
+        marker_color=change_colors, text=change_labels, textposition="outside",
+        textfont=dict(color=COLORS["ink"], size=11),
+        customdata=frame[["Before", "After", "change"]].to_numpy(),
+        hovertemplate="<b>%{y}</b><br>Before: %{customdata[0]:,}<br>"
+                      "After: %{customdata[1]:,}<br>Change: %{x:+.2f}% "
+                      "(%{customdata[2]:+,} records)<extra></extra>"), row=1, col=2)
+    fig.update_layout(barmode="group", legend=dict(orientation="h", y=1.14, x=0),
+                      margin=dict(l=12, r=48, t=88, b=18))
+    fig.update_xaxes(title="Station records", rangemode="tozero", row=1, col=1)
+    low = min(0.0, float(frame["change_pct"].min()))
+    high = max(0.0, float(frame["change_pct"].max()))
+    pad = max((high - low) * 0.22, 0.18)
+    fig.update_xaxes(title="Percent change", ticksuffix="%", range=[low - pad, high + pad],
+                     zeroline=True, zerolinecolor=COLORS["muted"], zerolinewidth=1.5,
+                     row=1, col=2)
+    fig.update_yaxes(title="State / UT", autorange="reversed", row=1, col=1)
+    fig.update_yaxes(showticklabels=False, row=1, col=2)
+    return finish_figure(fig, "Before and after by state · counts and change", 560)
 
 
 def make_record_totals():
@@ -1191,7 +1189,7 @@ QUALITY = page_wrap("Data Quality Analysis", "Review missing fields, cleaning ac
          "quality-heatmap", make_missing_heatmap(), 500, wide=True),
     card("Cleaning log", "Sankey flow shows records moving from each source into its cleaning steps; OCM and OSM have distinct colors.",
          "quality-cleaning-log", make_cleaning_log(), 520, wide=True),
-    card("Before and after by state", "Each state has a Before bar, a floating Change bar (red for a decrease, green for an increase), and an After bar.",
+    card("Before and after by state", "Side-by-side Before and After bars show counts; the adjacent panel shows percentage change in red or green.",
          "quality-state-counts", make_before_after(), 650, wide=True),
     card("Overall record totals",
          "Values above each bar pair show the raw-to-cleaned reduction and percent change.",
