@@ -361,7 +361,7 @@ def finish_figure(fig, title, height=400):
     return fig
 
 
-def add_map_layout(fig, zoom=3.6, center=(22.5, 80.0)):
+def add_map_layout(fig, zoom=5.0, center=(13.3, 78.5)):
     fig.update_layout(**{MAP_LAYOUT_KEY: dict(style="carto-darkmatter", zoom=zoom,
                                               center=dict(lat=center[0], lon=center[1]))})
     return fig
@@ -588,10 +588,10 @@ def make_state_map(source="both", metric="stations", focus_state="All southern s
             visible=(source_label == default_source), showlegend=has_zero,
         ))
         trace_groups[source_label] = list(range(start, len(fig.data)))
-    fig.update_xaxes(visible=True, title="Longitude (°)", range=[66.5, 99.5], constrain="domain",
+    fig.update_xaxes(visible=True, title="Longitude (°)", range=[73.0, 83.5], constrain="domain",
                      showgrid=False, zeroline=False)
-    fig.update_yaxes(visible=True, title="Latitude (°)", range=[5.5, 38.5],
-                     scaleanchor="x", scaleratio=1 / np.cos(np.radians(22)), showgrid=False, zeroline=False)
+    fig.update_yaxes(visible=True, title="Latitude (°)", range=[6.5, 20.5],
+                     scaleanchor="x", scaleratio=np.cos(np.radians(13.5)), showgrid=False, zeroline=False)
     fig.update_layout(legend=dict(x=0.02, y=0.02, bgcolor="rgba(0,0,0,0)", groupclick="togglegroup"))
     n_traces = len(fig.data)
     buttons = []
@@ -605,55 +605,39 @@ def make_state_map(source="both", metric="stations", focus_state="All southern s
     return finish_figure(fig, "State station totals · Total (OCM + OSM)", 610)
 
 
-def make_state_ranking(source="both", state="All southern states"):
-    source_columns = [
-        ("Total", "Combined", COLORS["combined"]),
-        ("OCM", "OCM", COLORS["ocm"]),
-        ("OSM", "OSM", COLORS["osm"]),
-        ("Official", "Official", COLORS["official"]),
-    ]
-    fig = go.Figure()
-    tickvals = list(range(10)) + list(range(13, 23))
-    labels_by_source = {}
-    for label, column, color in source_columns:
-        if state and state != "All southern states":
-            ranked = state_counts.loc[state_counts["state"] == state].copy()
-            y_values = [0] * len(ranked)
-        else:
-            top = state_counts.nlargest(10, column).sort_values(column, ascending=False)
-            bottom = state_counts.nsmallest(10, column).sort_values(column, ascending=True)
-            ranked = pd.concat([top, bottom], ignore_index=True)
-            y_values = tickvals
-        labels = ranked["state"].astype(str).tolist()
-        labels_by_source[label] = labels
-        fig.add_trace(go.Bar(
-            x=ranked[column], y=y_values, orientation="h", name=label,
-            visible=(label == "Total"),
-            marker=dict(color=[COLORS["highlight"] if value == ranked[column].max() else color for value in ranked[column]],
-                        line=dict(color="#070B16", width=0.8)),
-            customdata=ranked["state"],
-            hovertemplate="<b>%{customdata}</b><br>" + label + ": %{x:,}<extra></extra>",
-        ))
+def make_geographic_scatter(state="All southern states"):
+    """Bubble map of state-level station totals at approximate state centroids."""
+    totals = state_counts.copy()
     if state and state != "All southern states":
-        tickvals, initial_labels = [0], labels_by_source["Total"]
-        y_range = [1, -1]
-    else:
-        initial_labels = labels_by_source["Total"]
-        y_range = [23, -1]
-        fig.add_hline(y=11, line_color=COLORS["line"], line_dash="dot", line_width=1.3)
-    fig.update_yaxes(range=y_range, tickmode="array", tickvals=tickvals,
-                     ticktext=initial_labels, title="Top 10 states / UTs  ·  gap  ·  Bottom 10")
-    fig.update_xaxes(title="Station count (stations)")
-    buttons = []
-    for index, (label, _, _) in enumerate(source_columns):
-        visible = [i == index for i in range(len(source_columns))]
-        buttons.append({
-            "label": "Total (OCM + OSM)" if label == "Total" else label,
-            "method": "update",
-            "args": [{"visible": visible}, {"yaxis.ticktext": labels_by_source[label]}],
-        })
-    add_plot_buttons(fig, buttons)
-    return finish_figure(fig, "State ranking · top and bottom states shown separately", 560)
+        totals = totals.loc[totals["state"] == state].copy()
+    centroids = []
+    for feature in geojson["features"]:
+        name = feature["properties"]["state"]
+        geometry = feature["geometry"]
+        coords = []
+        for polygon in geometry["coordinates"]:
+            coords.extend(polygon[0][:-1])
+        if coords:
+            centroids.append({"state": name, "lon": float(np.mean([pt[0] for pt in coords])),
+                              "lat": float(np.mean([pt[1] for pt in coords]))})
+    points = pd.DataFrame(centroids).merge(totals, on="state", how="inner")
+    fig = go.Figure(go.Scatter(
+        x=points["lon"], y=points["lat"], mode="markers+text", text=points["state"],
+        textposition="top center", name="State totals",
+        marker={"size": np.maximum(12, np.sqrt(points["Combined"].clip(lower=0)) * 1.7),
+                "color": points["Coverage_pct"], "colorscale":[[0,"#FF5A36"],[0.5,"#FFD447"],[1,"#39FF88"]],
+                "cmin":0,"cmax":max(100, float(points["Coverage_pct"].max()) if not points.empty else 100),
+                "showscale":True,"colorbar":{"title":"Coverage %"},
+                "line":{"color":COLORS["ink"],"width":1},"opacity":0.88},
+        customdata=points[["Official","OCM","OSM","Combined","Coverage_pct"]],
+        hovertemplate="<b>%{text}</b><br>Longitude: %{x:.2f}°<br>Latitude: %{y:.2f}°<br>"
+                      "Combined stations: %{customdata[3]:,.0f}<br>Official: %{customdata[0]:,.0f}<br>"
+                      "OCM: %{customdata[1]:,.0f} · OSM: %{customdata[2]:,.0f}<br>"
+                      "Coverage: %{customdata[4]:.1f}%<extra></extra>"))
+    fig.update_xaxes(title="Longitude (°)", range=[73,83.5], dtick=2, constrain="domain")
+    fig.update_yaxes(title="Latitude (°)", range=[6.5,20.5], dtick=2,
+                     scaleanchor="x", scaleratio=np.cos(np.radians(13.5)))
+    return finish_figure(fig, "Geographic footprint by state · bubble size = combined stations", 540)
 
 
 def make_coverage_figure():
@@ -683,7 +667,7 @@ def make_coverage_figure():
 
 def make_density_map():
     frames = [("Total", combined_points), ("OCM", ocm_points), ("OSM", osm_points)]
-    lon_range, lat_range = (68, 98), (6, 38)
+    lon_range, lat_range = (73, 83.5), (6.5, 20.5)
     bins_x, bins_y = 48, 48
     range_2d = [lon_range, lat_range]
     common_max = max(
@@ -720,7 +704,7 @@ def make_density_map():
             autocontour=False, zmin=0, zmax=common_max,
             contours=dict(start=1, end=common_max,
                           size=max(1, common_max / 12), coloring="fill"),
-            colorscale=NEON_SCALE,
+            colorscale=[[0,"#3B1717"],[0.20,"#8F241D"],[0.45,"#E84A27"],[0.72,"#FF9B32"],[1,"#FFE66D"]],
             colorbar=dict(outlinewidth=0, title="Stations / grid cell", tickmode="linear",
                           tick0=0, dtick=max(1, round(common_max / 5))),
             line_smoothing=0.75, line_width=0, showscale=(label == "Total"),
@@ -735,8 +719,9 @@ def make_density_map():
     ])
     fig.update_xaxes(title="Longitude (°)", range=lon_range, dtick=5, gridcolor=COLORS["line"])
     fig.update_yaxes(title="Latitude (°)", range=lat_range, dtick=5, gridcolor=COLORS["line"],
-                     scaleanchor="x", scaleratio=1 / np.cos(np.radians(22)))
-    return finish_figure(fig, "India station density · shared scale across sources", 560)
+                     scaleanchor="x", scaleratio=np.cos(np.radians(13.5)))
+    fig.update_layout(plot_bgcolor="#171312", paper_bgcolor="#0F1218")
+    return finish_figure(fig, "Southern India station density · shared scale across sources", 560)
 
 def make_state_gap(state="All southern states"):
     frame = state_counts.copy()
@@ -988,26 +973,19 @@ def make_power_levels():
     level_counts = pd.DataFrame({"OCM": ocm["charger_level"].value_counts(),
                                  "OSM": osm["charger_level"].value_counts()}).reindex(LEVELS).fillna(0)
     fig = go.Figure()
-    for metric in ["Share", "Stations"]:
-        for level, color in zip(LEVELS, LEVEL_COLORS):
-            counts = level_counts.loc[level]
-            values = counts / level_counts.sum() * 100 if metric == "Share" else counts
-            fig.add_bar(x=level_counts.columns, y=values, name=level, legendgroup=level,
-                        visible=(metric == "Share"), marker_color=color, customdata=counts.values,
-                        text=[f"{v:.0f}%" if metric == "Share" and v >= 4 else (f"{v:,.0f}" if metric == "Stations" else "")
-                              for v in values], textposition="inside",
-                        hovertemplate="<b>%{x}</b><br>" + level + ": %{customdata:,.0f} stations · %{y:.1f}<extra></extra>")
-    fig.update_layout(barmode="stack", yaxis=dict(range=[0, 100], ticksuffix="%", title="Share of stations"),
-                      legend=dict(orientation="h", y=-0.22, x=0))
-    add_plot_buttons(fig, [
-        dict(label="Share %", method="update",
-             args=[{"visible": [True] * 4 + [False] * 4},
-                   {"yaxis.range": [0, 100], "yaxis.ticksuffix": "%", "yaxis.title.text": "Share of stations"}]),
-        dict(label="Station counts", method="update",
-             args=[{"visible": [False] * 4 + [True] * 4},
-                   {"yaxis.autorange": True, "yaxis.ticksuffix": "", "yaxis.title.text": "Station count"}]),
-    ])
-    return finish_figure(fig, "Charger level from rated power", 430)
+    # Two pie traces share one chart; chart buttons switch between sources.
+    for idx, source in enumerate(["OCM", "OSM"]):
+        vals = level_counts[source].to_numpy()
+        fig.add_trace(go.Pie(labels=LEVELS, values=vals, name=source, hole=0.42,
+                             marker={"colors":LEVEL_COLORS,"line":{"color":COLORS["background"],"width":2}},
+                             textinfo="percent", sort=False, visible=(idx == 0),
+                             customdata=vals,
+                             hovertemplate="<b>%{label}</b><br>"+source+": %{value:,.0f} stations · %{percent}<extra></extra>"))
+    add_plot_buttons(fig, [visibility_button("OCM", [True, False]),
+                           visibility_button("OSM", [False, True])])
+    fig.update_layout(legend=dict(orientation="h", y=-0.08, x=0.05),
+                      uniformtext_minsize=11, uniformtext_mode="hide")
+    return finish_figure(fig, "Power levels by source · share of stations", 430)
 
 
 def make_power_box():
@@ -1036,7 +1014,7 @@ official_station_total = int(pd.to_numeric(official["total"], errors="coerce").f
 source_counts_initial = make_source_counts()
 station_map_initial = make_station_map()
 state_map_initial = make_state_map()
-state_ranking_initial = make_state_ranking()
+state_geography_initial = make_geographic_scatter()
 state_gap_initial = make_state_gap()
 
 OVERVIEW = page_wrap("Overview", "A clear view of station coverage, source balance, and where points are located.", [
@@ -1068,11 +1046,11 @@ OVERVIEW = page_wrap("Overview", "A clear view of station coverage, source balan
 GEOGRAPHY = page_wrap("Geographical Analysis", "Compare state-level coverage with the distribution and density of station points.", [
     card("State station totals", "Buttons select Total (OCM + OSM), OCM, OSM, or Official. Color intensity uses one shared log scale; hover for exact counts.",
          "geo-state-map", state_map_initial, 610, wide=True),
-    card("State ranking", "Switch sources to compare rankings; the top 10 and bottom 10 states are separated by a gap.",
-         "geo-state-ranking", state_ranking_initial, 520),
+    card("Geographic footprint", "Each bubble marks an approximate state centroid; bubble size shows combined stations and color shows coverage of official totals.",
+         "geo-state-geography", state_geography_initial, 540),
     card("Coverage by source", "Buttons select OCM, OSM, or Total; PIB official totals are the denominator for every percentage.",
          "geo-coverage", make_coverage_figure(), 560),
-    card("Station density", "Switch between OCM, OSM, and combined point-density hotspots. PIB publishes state totals without station coordinates, so official counts are shown in the adjacent state map rather than represented as point locations.", "geo-density", make_density_map(), 560, wide=True),
+    card("Station density", "Warm colors show OCM, OSM, and combined point-density hotspots. PIB publishes state totals without station coordinates, so official counts are shown in the adjacent state map rather than represented as point locations.", "geo-density", make_density_map(), 560, wide=True),
 ])
 
 COMPARISON = page_wrap("OCM vs OSM Comparison", "Spatial matching uses each OSM station's nearest OCM station and a 100 m radius.", [
@@ -1134,7 +1112,7 @@ add_plot_buttons(complete_power_fig, [visibility_button("OCM + OSM", [True, True
 complete_power_fig = finish_figure(complete_power_fig, "Stations with usable power data", 430)
 
 INFRASTRUCTURE = page_wrap("Charging Infrastructure", "Power categories are derived from rated kW for OCM and OSM.", [
-    card("Power levels by source", "Level 1 ≤ 3.7 · Level 2 AC > 3.7–22 · DC fast > 22. OSM numeric capacity values are used as the power input; blanks and non-numeric values remain missing.",
+    card("Power levels by source", "Pie slices show each source’s share in Level 1, Level 2 AC, DC fast, and not recorded categories. Use the chart buttons to switch OCM and OSM.",
          "infra-power-levels", make_power_levels(), 450, wide=True),
     card("Power ratings", "OCM uses cleaned connection power; OSM uses capacity converted to numeric as requested, without filling missing values.",
          "infra-power-ratings", make_power_box(), 430),
