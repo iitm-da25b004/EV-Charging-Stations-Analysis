@@ -8,6 +8,7 @@ from threading import RLock
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import plotly.io as pio
 from plotly.colors import sample_colorscale
 import dash_bootstrap_components as dbc
@@ -43,7 +44,7 @@ osm = pd.read_csv(FILES["osm"])
 combined = pd.read_csv(FILES["combined"])
 ocm_raw = pd.read_csv(FILES["ocm_raw"], low_memory=False)
 osm_raw = pd.read_csv(FILES["osm_raw"], encoding="utf-8-sig", low_memory=False)
-cleaning_log = pd.read_csv(FILES["cleaning_log"])
+cleaning_log = pd.read_csv(FILES["cleaning_log"]).iloc[:-1].copy()  # Exclude the erroneous final CSV row exactly once.
 ocm_total = pd.read_csv(FILES["ocm_total"], low_memory=False)
 with FILES["geo"].open(encoding="utf-8") as fh:
     geojson = json.load(fh)
@@ -811,27 +812,44 @@ def make_overlap():
 
 def make_distance_histogram():
     distances = osm_points["nearest_ocm_m"].clip(lower=1)
-    logs = np.log10(distances)
+    logs = np.log10(distances.to_numpy(dtype=float))
     start, end = float(logs.min()), float(logs.max())
     size = (end - start) / 44 if end > start else 0.05
+    threshold = np.log10(MATCH_M)
+    grid = np.linspace(start, end if end > start else start + 0.05, 320)
+    sample = logs if len(logs) <= 5000 else logs[np.linspace(0, len(logs) - 1, 5000).astype(int)]
+    bandwidth = max(1.06 * np.std(sample) * len(sample) ** (-1 / 5), 0.035) if len(sample) > 1 else 0.1
+    density = np.exp(-0.5 * ((grid[:, None] - sample[None, :]) / bandwidth) ** 2).mean(axis=1)
+    density /= bandwidth * np.sqrt(2 * np.pi)
+    density *= len(logs) * size  # Express KDE in histogram-count units.
     fig = go.Figure()
     masks = [(distances <= MATCH_M, f"Within {MATCH_M} m", COLORS["osm"]),
              (distances > MATCH_M, f"Beyond {MATCH_M} m", COLORS["bad"])]
     for mask, label, color in masks:
-        fig.add_trace(go.Histogram(x=logs.loc[mask], name=label, visible=True,
-                                   xbins=dict(start=start, end=end, size=size), opacity=0.82,
+        fig.add_trace(go.Histogram(x=np.log10(distances.loc[mask]), name=label, visible=True,
+                                   xbins=dict(start=start, end=end, size=size), opacity=0.48,
                                    marker_color=color, marker_line_color=COLORS["background"], marker_line_width=0.5,
                                    hovertemplate="log₁₀ distance: %{x:.2f}<br>Stations: %{y}<extra></extra>"))
-    fig.add_vline(x=np.log10(MATCH_M), line_dash="dash", line_color=COLORS["gold"], line_width=2,
+    for side, color, selected in [
+        ("Within 100 m · KDE", COLORS["osm"], grid <= threshold),
+        ("Beyond 100 m · KDE", COLORS["bad"], grid >= threshold),
+    ]:
+        x = grid[selected]
+        y = density[selected]
+        fig.add_trace(go.Scatter(x=x, y=y, mode="lines", name=side, line=dict(color=color, width=2.5),
+                                 fill="tozeroy", fillcolor=hex_rgba(color, 0.17),
+                                 hovertemplate="Distance: %{x:.2f} log₁₀ m<br>KDE: %{y:.2f}<extra></extra>"))
+    fig.add_vline(x=threshold, line_dash="dash", line_color=COLORS["gold"], line_width=2,
                   annotation_text="100 m match radius", annotation_position="top right",
                   annotation_font_color=COLORS["gold"])
     fig.update_layout(barmode="overlay", legend=dict(orientation="h", y=1.12, x=0), bargap=0.04)
     fig.update_xaxes(tickvals=np.log10([1, 10, 100, 1000, 10000, 100000]),
                      ticktext=["1 m", "10 m", "100 m", "1 km", "10 km", "100 km"],
                      title="Nearest OCM station distance · log scale")
-    add_plot_buttons(fig, [visibility_button("Both", [True, True]),
-                           visibility_button("Within 100 m", [True, False]),
-                           visibility_button("Beyond 100 m", [False, True])])
+    fig.update_yaxes(title="Stations / KDE (histogram-count scale)")
+    add_plot_buttons(fig, [visibility_button("Both + KDE", [True, True, True, True]),
+                           visibility_button("Within 100 m", [True, False, True, False]),
+                           visibility_button("Beyond 100 m", [False, True, False, True])])
     return finish_figure(fig, "Distance from each OSM station to nearest OCM station", 420)
 
 
@@ -877,19 +895,37 @@ def make_southern_comparison():
 
 def make_missing_chart():
     fig = go.Figure()
-    summaries = []
-    for source, frame, color in [("OCM", ocm_raw, COLORS["ocm"]), ("OSM", osm_raw, COLORS["osm"])]:
+    source_traces = []
+    rows = []
+    for source, frame, color, stem_color in [
+        ("OCM", ocm_raw, COLORS["ocm"], "rgba(0,229,255,0.42)"),
+        ("OSM", osm_raw, COLORS["osm"], "rgba(57,255,136,0.42)"),
+    ]:
         missing = frame.isna().mean().mul(100).sort_values(ascending=False).head(12)
         d = pd.DataFrame({"field": [f"{source} · {col}" for col in missing.index], "value": missing.values})
         d = d.sort_values("value", ascending=True)
-        bar_colors = [COLORS["highlight"] if value == d["value"].max() else color for value in d["value"]]
-        fig.add_trace(go.Bar(y=d["field"], x=d["value"], orientation="h", name=source, marker_color=bar_colors,
-                             visible=True, hovertemplate="%{y}<br>Missing: %{x:.1f}%<extra></extra>"))
+        rows.append((source, d, color, stem_color))
+    # Stems and endpoints use two coordinated shades per source.
+    for source, d, color, stem_color in rows:
+        xs, ys = [], []
+        for field, value in zip(d["field"], d["value"]):
+            xs.extend([0, value, None])
+            ys.extend([field, field, None])
+        stem_index = len(fig.data)
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", name=f"{source} range",
+                                 line=dict(color=stem_color, width=3), hoverinfo="skip", visible=True,
+                                 showlegend=False))
+        dot_index = len(fig.data)
+        fig.add_trace(go.Scatter(x=d["value"], y=d["field"], mode="markers", name=source,
+                                 marker=dict(color=color, size=10, line=dict(color=COLORS["ink"], width=0.7)),
+                                 customdata=d[["value"]], visible=True,
+                                 hovertemplate="%{y}<br>Missing: %{x:.1f}%<extra></extra>"))
+        source_traces.append((stem_index, dot_index))
     fig.update_xaxes(ticksuffix="%", range=[0, 105], title="Missing fields (%)")
     fig.update_yaxes(title="Source and field")
-    add_plot_buttons(fig, [visibility_button("OCM + OSM", [True, True]),
-                           visibility_button("OCM", [True, False]),
-                           visibility_button("OSM", [False, True])])
+    add_plot_buttons(fig, [visibility_button("OCM + OSM", [True, True, True, True]),
+                           visibility_button("OCM", [True, True, False, False]),
+                           visibility_button("OSM", [False, False, True, True])])
     return finish_figure(fig, "Fields with the most missing values in raw data", 590)
 
 
@@ -927,46 +963,114 @@ def make_cleaning_log():
         fig.add_annotation(text="Cleaning log columns are unavailable", x=0.5, y=0.5,
                            xref="paper", yref="paper", showarrow=False)
         return finish_figure(fig, "Cleaning operations", 390)
-    log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce").fillna(0)
-    log["label"] = log["source"].astype(str) + " · " + log["cleaning_step"].astype(str)
-    removed = log[log["action"].astype(str).str.contains("removed", case=False)].nlargest(12, "rows_affected")
-    modified = log[~log["action"].astype(str).str.contains("removed", case=False)].nlargest(12, "rows_affected")
-    all_rows = log.nlargest(14, "rows_affected")
-    fig = go.Figure()
-    for label, frame, color, visible in [("All actions", all_rows, COLORS["combined"], True),
-                                         ("Rows removed", removed, COLORS["bad"], False),
-                                         ("Values modified", modified, COLORS["warning"], False)]:
-        fig.add_trace(go.Bar(y=frame["label"], x=frame["rows_affected"], orientation="h", name=label,
-                             marker_color=color, visible=visible, customdata=frame[["action"]],
-                             hovertemplate="%{y}<br>%{x:,} rows<br>%{customdata[0]}<extra></extra>"))
-    fig.update_yaxes(autorange="reversed", title="Cleaning action")
-    fig.update_xaxes(title="Rows affected (records)")
-    add_plot_buttons(fig, [visibility_button("All actions", [True, False, False]),
-                           visibility_button("Rows removed", [False, True, False]),
-                           visibility_button("Values modified", [False, False, True])])
-    return finish_figure(fig, "Cleaning operations · records affected", 470)
+    log["rows_affected"] = pd.to_numeric(log["rows_affected"], errors="coerce")
+    log = log.dropna(subset=["rows_affected"])
+    log = log.loc[log["rows_affected"] > 0].copy()
+    log["source"] = log["source"].astype(str).str.strip()
+    log["cleaning_step"] = log["cleaning_step"].astype(str).str.strip()
+    log["action"] = log["action"].astype(str).str.strip()
+    if log.empty:
+        fig = go.Figure()
+        fig.add_annotation(text="No valid cleaning-log records to display", x=0.5, y=0.5,
+                           xref="paper", yref="paper", showarrow=False)
+        return finish_figure(fig, "Cleaning operations", 390)
+
+    def source_color(source):
+        key = str(source).casefold()
+        if "ocm" in key:
+            return COLORS["ocm"]
+        if "osm" in key:
+            return COLORS["osm"]
+        return COLORS["combined"]
+
+    # One ribbon per source-to-step path; action details remain available on hover.
+    flow = (log.groupby(["source", "cleaning_step"], as_index=False)
+            .agg(rows_affected=("rows_affected", "sum"),
+                 actions=("action", lambda values: "; ".join(dict.fromkeys(values.astype(str))))))
+    source_names = list(dict.fromkeys(flow["source"].tolist()))
+    step_names = list(dict.fromkeys(flow["cleaning_step"].tolist()))
+    labels = source_names + step_names
+    source_index = {name: i for i, name in enumerate(source_names)}
+    step_index = {name: len(source_names) + i for i, name in enumerate(step_names)}
+    source_y = np.linspace(0.08, 0.92, len(source_names)).tolist() if len(source_names) > 1 else [0.5]
+    step_y = np.linspace(0.04, 0.96, len(step_names)).tolist() if len(step_names) > 1 else [0.5]
+    node_x = [0.02] * len(source_names) + [0.98] * len(step_names)
+    node_y = source_y + step_y
+    fig = go.Figure(go.Sankey(
+        arrangement="fixed",
+        node=dict(label=labels, x=node_x, y=node_y,
+                  color=[source_color(source) for source in source_names]
+                        + [COLORS["before"] for _ in step_names],
+                  pad=18, thickness=22,
+                  line=dict(color=COLORS["line"], width=0.8)),
+        link=dict(source=[source_index[source] for source in flow["source"]],
+                  target=[step_index[step] for step in flow["cleaning_step"]],
+                  value=flow["rows_affected"].tolist(),
+                  color=[hex_rgba(source_color(source), 0.5) for source in flow["source"]],
+                  customdata=flow["actions"].tolist(),
+                  hovertemplate="%{source.label} → %{target.label}<br>%{customdata}"
+                                "<br>%{value:,} records affected<extra></extra>")))
+    fig.update_layout(margin=dict(l=18, r=18, t=34, b=14),
+                      annotations=[
+                          dict(text="Data source", x=0.02, y=1.08, xref="paper", yref="paper",
+                               showarrow=False, font=dict(color=COLORS["muted"])),
+                          dict(text="Cleaning step", x=0.98, y=1.08, xref="paper", yref="paper",
+                               xanchor="right", showarrow=False,
+                               font=dict(color=COLORS["muted"]))])
+    return finish_figure(fig, "Cleaning operations · source-to-step Sankey flow", 500)
 
 
 def make_before_after():
     before = state_before.reindex(state_counts["state"], fill_value=0)
     after = state_after.reindex(state_counts["state"], fill_value=0)
     frame = pd.DataFrame({"state": state_counts["state"], "Before": before.values, "After": after.values})
-    frame["total"] = frame["Before"] + frame["After"]
-    frame = frame.sort_values("total", ascending=True)
-    fig = go.Figure()
-    fig.add_bar(y=frame["state"], x=frame["Before"], orientation="h", name="Before",
-                marker_color=COLORS["before"], visible=True,
-                hovertemplate="<b>%{y}</b><br>Before: %{x:,}<extra></extra>")
-    fig.add_bar(y=frame["state"], x=frame["After"], orientation="h", name="After",
-                marker_color=COLORS["osm"], visible=True,
-                hovertemplate="<b>%{y}</b><br>After: %{x:,}<extra></extra>")
-    fig.update_layout(barmode="group", legend=dict(orientation="h", y=1.12, x=0))
-    fig.update_yaxes(autorange="reversed", title="State / UT")
-    fig.update_xaxes(title="Station records")
-    add_plot_buttons(fig, [visibility_button("Before + after", [True, True]),
-                           visibility_button("Before", [True, False]),
-                           visibility_button("After", [False, True])])
-    return finish_figure(fig, "State totals before and after cleaning · sorted by total", 640)
+    frame["change"] = frame["After"] - frame["Before"]
+    frame["change_pct"] = np.where(
+        frame["Before"] > 0,
+        frame["change"] / frame["Before"] * 100,
+        np.where(frame["After"] > 0, 100.0, 0.0),
+    )
+    frame = frame.sort_values("Before", ascending=True).reset_index(drop=True)
+    states = frame["state"].tolist()
+    before_color = COLORS["combined"]
+    after_color = COLORS["ocm"]
+    change_colors = [COLORS["osm"] if value >= 0 else COLORS["bad"]
+                     for value in frame["change_pct"]]
+    change_labels = ["New" if b == 0 and a > 0 else f"{pct:+.1f}%"
+                     for b, a, pct in zip(frame["Before"], frame["After"], frame["change_pct"])]
+
+    fig = make_subplots(
+        rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0.12,
+        column_widths=[0.64, 0.36],
+        subplot_titles=("Station totals · before and after", "Change after cleaning"))
+    fig.add_trace(go.Bar(
+        x=frame["Before"], y=states, orientation="h", name="Before",
+        marker_color=before_color, offsetgroup="counts",
+        hovertemplate="<b>%{y}</b><br>Before: %{x:,}<extra></extra>"), row=1, col=1)
+    fig.add_trace(go.Bar(
+        x=frame["After"], y=states, orientation="h", name="After",
+        marker_color=after_color, offsetgroup="after",
+        hovertemplate="<b>%{y}</b><br>After: %{x:,}<extra></extra>"), row=1, col=1)
+    fig.add_trace(go.Bar(
+        x=frame["change_pct"], y=states, orientation="h", name="% change",
+        marker_color=change_colors, text=change_labels, textposition="outside",
+        textfont=dict(color=COLORS["ink"], size=11),
+        customdata=frame[["Before", "After", "change"]].to_numpy(),
+        hovertemplate="<b>%{y}</b><br>Before: %{customdata[0]:,}<br>"
+                      "After: %{customdata[1]:,}<br>Change: %{x:+.2f}% "
+                      "(%{customdata[2]:+,} records)<extra></extra>"), row=1, col=2)
+    fig.update_layout(barmode="group", legend=dict(orientation="h", y=1.14, x=0),
+                      margin=dict(l=12, r=48, t=88, b=18))
+    fig.update_xaxes(title="Station records", rangemode="tozero", row=1, col=1)
+    low = min(0.0, float(frame["change_pct"].min()))
+    high = max(0.0, float(frame["change_pct"].max()))
+    pad = max((high - low) * 0.22, 0.18)
+    fig.update_xaxes(title="Percent change", ticksuffix="%", range=[low - pad, high + pad],
+                     zeroline=True, zerolinecolor=COLORS["muted"], zerolinewidth=1.5,
+                     row=1, col=2)
+    fig.update_yaxes(title="State / UT", autorange="reversed", row=1, col=1)
+    fig.update_yaxes(showticklabels=False, row=1, col=2)
+    return finish_figure(fig, "Before and after by state · counts and change", 560)
 
 
 def make_record_totals():
@@ -1088,7 +1192,7 @@ GEOGRAPHY = page_wrap("Geographical Analysis", "Compare state-level coverage and
 COMPARISON = page_wrap("OCM vs OSM Comparison", "The state comparisons use five southern states; spatial matching uses each OSM station's nearest OCM station and a 100 m radius.", [
     card("Spatial overlap", "The circles summarize nearest-neighbour matches; circle size is illustrative.",
          "compare-overlap", make_overlap(), 400),
-    card("Distance to the nearest OCM station", "Colors split points inside and outside the 100 m match radius.",
+    card("Distance to the nearest OCM station", "Histogram with a KDE overlay; the area left of 100 m is shaded green and the area right of it red.",
          "compare-distance", make_distance_histogram(), 430),
     card("Distance reference curve", "Share of OSM stations within several distance thresholds.",
          "compare-ecdf", make_distance_ecdf(), 430, wide=True),
@@ -1111,13 +1215,13 @@ record_reduction_note = "Net fewer stations after cleaning: " + " · ".join(
 )
 
 QUALITY = page_wrap("Data Quality Analysis", "Review missing fields, cleaning actions, and record counts before and after cleaning.", [
-    card("Missing values by field", "The 12 fields with the most missing values in each raw source.",
+    card("Missing values by field", "Lollipop plot of the 12 fields with the most missing values in each raw source.",
          "quality-missing", make_missing_chart(), 590, wide=True),
     card("Raw missingness pattern", "Sampled rows; red marks a missing field. Hover for source and field.",
          "quality-heatmap", make_missing_heatmap(), 500, wide=True),
-    card("Cleaning log", "Largest logged actions by number of affected records.",
-         "quality-cleaning-log", make_cleaning_log(), 480, wide=True),
-    card("Before and after by state", "Sorted by combined record count; raw rows with no resolved state appear as Unmapped.",
+    card("Cleaning log", "Sankey flow shows records moving from each source into its cleaning steps; OCM and OSM have distinct colors.",
+         "quality-cleaning-log", make_cleaning_log(), 520, wide=True),
+    card("Before and after by state", "Side-by-side Before and After bars show counts; the adjacent panel shows percentage change in red or green.",
          "quality-state-counts", make_before_after(), 650, wide=True),
     card("Overall record totals",
          "Values above each bar pair show the raw-to-cleaned reduction and percent change.",
