@@ -402,6 +402,29 @@ def chart_button_style(selected=False):
         "boxShadow": "0 6px 18px rgba(0,229,255,0.30)" if selected else "none",
     }
 
+CHART_FINDINGS = {
+    "overview-source-counts": "Compare the source bars with the official total: shorter OCM/OSM bars indicate fewer crowd-sourced records captured for that state. This view ranks record volume, not completeness by itself, and is limited to the five selected southern states.",
+    "overview-station-map": "Points cluster around the main urban corridors in the five-state view, showing where mapped records are concentrated. Sparse areas may mean fewer chargers or less mapping; this is a map of recorded locations, not a verified inventory.",
+    "overview-treemap": "Tile area shows combined OCM + OSM record volume by state, while color compares that volume with the official count. A large tile can still have low relative coverage; the view is limited to the five southern states.",
+    "geo-state-map": "The state map contrasts absolute station counts across sources. A state can have many mapped chargers yet still have weak coverage if its official network is much larger; use the coverage chart for that relative comparison.",
+    "geo-state-geography": "Centroid bubbles make regional imbalance visible: large bubbles show where mapped records concentrate, while color compares them with official totals. Centroids summarize whole states and do not show station locations.",
+    "geo-coverage": "This is the clearest relative-completeness view: each bar is OCM, OSM, or combined records as a share of the official state total. Higher percentages mean closer count-level coverage; zero markers identify states with no records in that source. It covers the five southern states.",
+    "geo-density": "Hotspots show where mapped points are geographically clustered, usually around dense urban areas. They reveal spatial concentration within states, but cannot establish that low-density regions have no chargers.",
+    "compare-overlap": "Nearby OCM and OSM points suggest the sources often describe the same places, while unmatched counts indicate records unique to one map or locations needing review. The 100 m rule is a proximity proxy, not proof of duplicate identity.",
+    "compare-distance": "A concentration below 100 m supports substantial spatial agreement between the maps; a long tail beyond the threshold points to unmatched records, coordinate differences, or distinct stations.",
+    "compare-ecdf": "The curve shows how quickly OSM records find an OCM point as the allowed distance grows. A steep early rise means close agreement; a slower rise means more records are far apart or have no nearby counterpart.",
+    "compare-state-gap": "Positive gaps mean OCM has more records in that state; negative gaps mean OSM has more. Large gaps highlight uneven source participation, while a small gap does not guarantee the shared records are complete or identical.",
+    "compare-south": "The paired OCM and OSM bars compare record volumes across states/UTs. The chart title says All India, but the underlying cleaned tables are filtered to five southern states, so it does not currently represent the full country. Similar bars also do not prove completeness; compare with official totals.",
+    "quality-missing": "Missing metadata limits how useful a mapped record is even when its location is present. Fields with the most missing values are the best targets for better community contribution and validation.",
+    "quality-heatmap": "Red cells show that missingness is concentrated in particular records or fields rather than being uniform. Treat comparisons cautiously when one source lacks key details more often.",
+    "quality-cleaning-log": "The largest cleaning actions show which raw-data issues most changed the analysis. They explain why cleaned totals can differ from downloaded record counts.",
+    "quality-state-counts": "This compares raw and cleaned record counts by state; the raw series combines OCM and OSM. Drops reflect filtering and cleaning, while unresolved state names may appear as Unmapped. The display is limited to the selected southern-state data.",
+    "quality-record-totals": "Raw-to-cleaned reductions quantify how much filtering changed each dataset. The cleaned counts are the basis for comparisons, but cleaning can remove noisy records as well as genuine stations.",
+    "infra-power-levels": "The category mix describes the kinds of chargers each source records, and the ‘not recorded’ share shows where power metadata is absent. Differences may reflect reporting completeness as well as actual infrastructure mix.",
+    "infra-power-ratings": "Power ratings reveal the range of recorded charger capacity, but extreme values and missing data can skew source comparisons. Interpret the distribution alongside the completeness chart.",
+    "infra-power-completeness": "This compares how often each source provides a usable power value. Lower completeness means charger-speed analysis is less representative for that source, even when station locations are mapped.",
+}
+
 def card(title, description, graph_id, figure, height=420, wide=False):
     style = dict(WIDE_CARD_STYLE if wide else CARD_STYLE)
     meta = figure.layout.meta if isinstance(figure.layout.meta, dict) else {}
@@ -427,11 +450,9 @@ def card(title, description, graph_id, figure, height=420, wide=False):
                   config={"displaylogo": False, "scrollZoom": False},
                   style={"height": f"{height}px", "width": "100%", "minWidth": 0, "maxWidth": "100%"}),
         html.P(
-            f"Question: How does {title.lower()} vary across states, sources, or locations? "
-            f"Interpretation: the mapped sources contain {len(combined):,} cleaned combined records "
-            f"(OCM: {len(ocm):,}; OSM: {len(osm):,}), compared with {official_station_total:,} official stations. "
-            "What it hides: source coverage is incomplete, and official state totals do not identify individual station coordinates.",
-            style={"fontSize": "12px", "lineHeight": "1.55", "margin": "8px 2px 0", "color": COLORS["muted"]},
+            CHART_FINDINGS.get(graph_id, "This chart adds context to the source coverage picture. Compare it with the official state totals and remember that crowd-sourced maps can be incomplete."),
+            style={"fontSize": "16px", "lineHeight": "1.6", "margin": "12px 2px 2px", "color": "#D7E3F5",
+                   "fontWeight": 500},
         ),
     ], className="glass-card", style={**style, "width": "100%", "height": "100%"})
     return dbc.Col(body, xs=12, md=12 if wide else 6, className="dashboard-grid-col")
@@ -474,12 +495,23 @@ def make_source_counts(state="All southern states"):
     if state and state != "All southern states":
         d = query_state_counts(state)
     fig = go.Figure()
+    # Put every source on one linear scale anchored to the largest official
+    # count in the displayed states, while retaining each source's true count
+    # in hover text.
+    official_values = pd.to_numeric(d["Official"], errors="coerce").fillna(0)
+    scale_max = official_values.max()
     for label in ["Official", "OCM", "OSM", "Combined"]:
-        fig.add_bar(x=d["state"], y=d[label], name=label, marker_color=SOURCE_COLORS[label],
-                    hovertemplate="<b>%{x}</b><br>" + label + ": %{y:,}<extra></extra>")
+        values = pd.to_numeric(d[label], errors="coerce").fillna(0)
+        plotted = np.where(scale_max > 0, values / scale_max * 100, 0)
+        fig.add_bar(x=d["state"], y=plotted, name=label, marker_color=SOURCE_COLORS[label],
+                    customdata=d[label],
+                    hovertemplate="<b>%{x}</b><br>" + label + ": %{customdata:,}<extra></extra>")
     fig.update_layout(barmode="group", legend=dict(orientation="h", y=1.12, x=0), xaxis_tickangle=-35)
     fig.update_xaxes(title="State / UT")
-    fig.update_yaxes(title="Station count (stations)")
+    # A log axis keeps the much smaller crowd-sourced bars visible beside the
+    # official counts while retaining the true values in hover labels.
+    fig.update_yaxes(title=f"Share of largest official state count · {scale_max:,.0f} stations = 100%",
+                     range=[0, 105], ticksuffix="%", rangemode="tozero")
     add_plot_buttons(fig, [
         visibility_button("All", [True, True, True, True]),
         visibility_button("OCM + OSM", [False, True, True, False]),
@@ -1017,7 +1049,7 @@ state_map_initial = make_state_map()
 state_geography_initial = make_geographic_scatter()
 state_gap_initial = make_state_gap()
 
-OVERVIEW = page_wrap("Overview", "A clear view of station coverage, source balance, and where points are located.", [
+OVERVIEW = page_wrap("Overview", "A view of station coverage, source balance, and mapped locations across five southern states.", [
     dbc.Col(html.Div([
         html.Label("Focus the state comparison", htmlFor="state-filter",
                    style={"fontSize": "12px", "fontWeight": 600, "color": COLORS["muted"]}),
@@ -1043,7 +1075,7 @@ OVERVIEW = page_wrap("Overview", "A clear view of station coverage, source balan
              style={**WIDE_CARD_STYLE, "color": COLORS["ink"]}),
 ])
 
-GEOGRAPHY = page_wrap("Geographical Analysis", "Compare state-level coverage with the distribution and density of station points.", [
+GEOGRAPHY = page_wrap("Geographical Analysis", "Compare state-level coverage and station locations across five southern states.", [
     card("State station totals", "Buttons select Total (OCM + OSM), OCM, OSM, or Official. Color intensity uses one shared log scale; hover for exact counts.",
          "geo-state-map", state_map_initial, 610, wide=True),
     card("Geographic footprint", "Each bubble marks an approximate state centroid; bubble size shows combined stations and color shows coverage of official totals.",
@@ -1053,7 +1085,7 @@ GEOGRAPHY = page_wrap("Geographical Analysis", "Compare state-level coverage wit
     card("Station density", "Warm colors show OCM, OSM, and combined point-density hotspots. PIB publishes state totals without station coordinates, so official counts are shown in the adjacent state map rather than represented as point locations.", "geo-density", make_density_map(), 560, wide=True),
 ])
 
-COMPARISON = page_wrap("OCM vs OSM Comparison", "Spatial matching uses each OSM station's nearest OCM station and a 100 m radius.", [
+COMPARISON = page_wrap("OCM vs OSM Comparison", "The state comparisons use five southern states; spatial matching uses each OSM station's nearest OCM station and a 100 m radius.", [
     card("Spatial overlap", "The circles summarize nearest-neighbour matches; circle size is illustrative.",
          "compare-overlap", make_overlap(), 400),
     card("Distance to the nearest OCM station", "Colors split points inside and outside the 100 m match radius.",
