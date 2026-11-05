@@ -551,26 +551,31 @@ def make_treemap():
     ids = ["India"] + frame["state"].tolist()
     labels = ids
     parents = [""] + ["India"] * len(frame)
-    values = [frame["Combined"].sum()] + frame["Combined"].tolist()
-    custom = [[None, None]] + frame[["Coverage_pct", "Official"]].values.tolist()
+    combined_values = [frame["Combined"].sum()] + frame["Combined"].tolist()
+    official_values = [frame["Official"].sum()] + frame["Official"].tolist()
+    custom = [[None, None, None]] + frame[["Coverage_pct", "Official", "Combined"]].values.tolist()
     fig = go.Figure()
-    for mode, colors, visible in [
-        ("Coverage", [None] + frame["Coverage_pct"].tolist(), True),
-        ("Stations", [None] + frame["Combined"].tolist(), False),
+    for mode, colors, values, visible, suffix, hover in [
+        ("Coverage", [None] + frame["Coverage_pct"].tolist(), combined_values, True, "%",
+         "<b>%{label}</b><br>Stations: %{value:,}<br>Coverage: %{customdata[0]:.1f}%<br>Official: %{customdata[1]:,}<extra></extra>"),
+        ("Stations", [None] + frame["Combined"].tolist(), combined_values, False, "",
+         "<b>%{label}</b><br>Stations: %{value:,}<br>Coverage: %{customdata[0]:.1f}%<br>Official: %{customdata[1]:,}<extra></extra>"),
+        ("Official", [None] + frame["Official"].tolist(), official_values, False, "",
+         "<b>%{label}</b><br>Official stations: %{value:,}<br>Mapped (OCM + OSM): %{customdata[2]:,}<br>Coverage: %{customdata[0]:.1f}%<extra></extra>"),
     ]:
         fig.add_trace(go.Treemap(
             ids=ids, labels=labels, parents=parents, values=values, branchvalues="total",
             marker=dict(colors=colors,
               colorscale=NEON_SCALE, line=dict(color=COLORS["background"], width=1.5),
               showscale=True, colorbar=dict(outlinewidth=0, title=dict(text=mode, font=dict(color=COLORS["ink"])),
-                                           ticksuffix="%" if mode == "Coverage" else "",
+                                           ticksuffix=suffix,
                                            tickfont=dict(color=COLORS["muted"]))),
             customdata=custom, texttemplate="<b>%{label}</b><br>%{value:,}", visible=visible,
-            hovertemplate="<b>%{label}</b><br>Stations: %{value:,}<br>Coverage: %{customdata[0]:.1f}%"
-                          "<br>Official: %{customdata[1]:,}<extra></extra>"))
-    add_plot_buttons(fig, [visibility_button("Color by coverage", [True, False]),
-                           visibility_button("Color by stations", [False, True])])
-    return finish_figure(fig, "State distribution · tile size = combined stations", 500)
+            hovertemplate=hover))
+    add_plot_buttons(fig, [visibility_button("Color by coverage", [True, False, False]),
+                           visibility_button("Color by stations", [False, True, False]),
+                           visibility_button("Official totals", [False, False, True])])
+    return finish_figure(fig, "State distribution · tile size = combined stations (or official total)", 500)
 
 def polygon_xy(feature):
     xs, ys = [], []
@@ -727,14 +732,23 @@ def make_bivariate_scatter():
                           "<br>Record-count ratio: %{customdata[0]:.1f}%"
                           "<br>Difference from official count: %{customdata[1]:,.0f}<extra></extra>"))
 
+    x_off = frame["Official"].to_numpy(dtype=float)
+    fig.add_trace(go.Scatter(
+        x=x_off, y=x_off, mode="markers+text", text=frame["state"], textposition="top center",
+        name="Official", visible=False,
+        marker=dict(size=12 + 15 * np.sqrt(x_off / max(float(x_off.max()), 1.0)), color=COLORS["official"],
+                    line=dict(color=COLORS["ink"], width=1), opacity=0.9),
+        hovertemplate="<b>%{text}</b><br>Official: %{x:,.0f}<extra></extra>"))
+
     fig.update_xaxes(title="Official station count (PIB)", range=[0, axis_max], rangemode="tozero")
     fig.update_yaxes(title="Records in selected crowd source", range=[0, axis_max],
                      scaleanchor="x", scaleratio=1)
     fig.update_layout(legend=dict(orientation="h", y=1.12, x=0))
     add_plot_buttons(fig, [
-        visibility_button("Total (OCM + OSM)", [True, True, False, False]),
-        visibility_button("OCM", [True, False, True, False]),
-        visibility_button("OSM", [True, False, False, True]),
+        visibility_button("Total (OCM + OSM)", [True, True, False, False, False]),
+        visibility_button("OCM", [True, False, True, False, False]),
+        visibility_button("OSM", [True, False, False, True, False]),
+        visibility_button("Official", [True, False, False, False, True]),
     ])
     return finish_figure(fig, "Official counts vs crowd-sourced records · bubble size = record-count gap", 560)
 
@@ -920,19 +934,19 @@ def make_distance_ecdf():
 def make_southern_comparison():
     frame = state_counts.sort_values("Combined", ascending=True)
     fig = go.Figure()
-    fig.add_trace(go.Bar(y=frame["state"], x=frame["OCM"], orientation="h", name="OCM",
-                         marker_color=COLORS["ocm"], visible=True,
-                         hovertemplate="<b>%{y}</b><br>OCM: %{x:,}<extra></extra>"))
-    fig.add_trace(go.Bar(y=frame["state"], x=frame["OSM"], orientation="h", name="OSM",
-                         marker_color=COLORS["osm"], visible=True,
-                         hovertemplate="<b>%{y}</b><br>OSM: %{x:,}<extra></extra>"))
+    for label, color in [("OCM", COLORS["ocm"]), ("OSM", COLORS["osm"]), ("Official", COLORS["official"])]:
+        fig.add_trace(go.Bar(y=frame["state"], x=frame[label], orientation="h", name=label,
+                             marker_color=color, visible=True,
+                             hovertemplate="<b>%{y}</b><br>" + label + ": %{x:,}<extra></extra>"))
     fig.update_layout(barmode="group", legend=dict(orientation="h", y=1.12, x=0))
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(title="Station count (stations)")
-    add_plot_buttons(fig, [visibility_button("OCM + OSM", [True, True]),
-                           visibility_button("OCM", [True, False]),
-                           visibility_button("OSM", [False, True])])
-    return finish_figure(fig, "Southern India · OCM and OSM station counts by state", 760)
+    add_plot_buttons(fig, [visibility_button("All", [True, True, True]),
+                           visibility_button("OCM + OSM", [True, True, False]),
+                           visibility_button("OCM", [True, False, False]),
+                           visibility_button("OSM", [False, True, False]),
+                           visibility_button("Official", [False, False, True])])
+    return finish_figure(fig, "Southern India · official, OCM and OSM station counts by state", 760)
 
 def make_missing_chart():
     fig = go.Figure()
@@ -1267,54 +1281,54 @@ def make_cleaning_log():
 def make_before_after():
     before = state_before.reindex(state_counts["state"], fill_value=0)
     after = state_after.reindex(state_counts["state"], fill_value=0)
-    frame = pd.DataFrame({"state": state_counts["state"], "Before": before.values, "After": after.values})
+    frame = pd.DataFrame({"state": state_counts["state"], "Before": before.values,
+                          "After": after.values})
     frame["change"] = frame["After"] - frame["Before"]
     frame["change_pct"] = np.where(
         frame["Before"] > 0,
         frame["change"] / frame["Before"] * 100,
         np.where(frame["After"] > 0, 100.0, 0.0),
     )
-    frame = frame.sort_values("Before", ascending=True).reset_index(drop=True)
-    states = frame["state"].tolist()
-    before_color = COLORS["combined"]
-    after_color = COLORS["ocm"]
-    change_colors = [COLORS["osm"] if value >= 0 else COLORS["bad"]
-                     for value in frame["change_pct"]]
-    change_labels = ["New" if b == 0 and a > 0 else f"{pct:+.1f}%"
-                     for b, a, pct in zip(frame["Before"], frame["After"], frame["change_pct"])]
-
-    fig = make_subplots(
-        rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0.12,
-        column_widths=[0.64, 0.36],
-        subplot_titles=("Station totals · before and after", "Change after cleaning"))
+    frame = frame.sort_values("Before", ascending=False).reset_index(drop=True)
+    # Each state is a stack of three touching rows: before bar, a change block, after bar.
+    # The change block spans the gap between the two bar ends, so it bridges before -> after.
+    stride = 4.0
+    y_before = np.arange(len(frame)) * stride
+    y_change, y_after = y_before + 1, y_before + 2
+    low = np.minimum(frame["Before"], frame["After"]).to_numpy(dtype=float)
+    size = frame["change"].abs().to_numpy(dtype=float)
+    fig = go.Figure()
     fig.add_trace(go.Bar(
-        x=frame["Before"], y=states, orientation="h", name="Before",
-        marker_color=before_color, offsetgroup="counts",
-        hovertemplate="<b>%{y}</b><br>Before: %{x:,}<extra></extra>"), row=1, col=1)
+        x=frame["Before"], y=y_before, base=0, width=0.95, orientation="h", name="Before cleaning",
+        marker_color=COLORS["before"],
+        text=frame["Before"].map(lambda n: f"{int(n):,}"), textposition="outside", cliponaxis=False,
+        customdata=frame["state"],
+        hovertemplate="<b>%{customdata}</b><br>Before: %{x:,}<extra></extra>"))
     fig.add_trace(go.Bar(
-        x=frame["After"], y=states, orientation="h", name="After",
-        marker_color=after_color, offsetgroup="after",
-        hovertemplate="<b>%{y}</b><br>After: %{x:,}<extra></extra>"), row=1, col=1)
+        x=size, y=y_change, base=low, width=0.95, orientation="h", name="Change",
+        marker_color=[COLORS["osm"] if v >= 0 else COLORS["bad"] for v in frame["change"]],
+        marker_line=dict(color=COLORS["ink"], width=0.8),
+        text=[f"{int(d):+,} ({p:+.1f}%)" for d, p in zip(frame["change"], frame["change_pct"])],
+        textposition="outside", cliponaxis=False,
+        customdata=np.column_stack([frame["state"], frame["Before"], frame["After"],
+                                    frame["change"], frame["change_pct"]]),
+        hovertemplate="<b>%{customdata[0]}</b><br>Before: %{customdata[1]:,}<br>After: %{customdata[2]:,}<br>"
+                      "Net change: %{customdata[3]:+,} records (%{customdata[4]:+.1f}%)<extra></extra>"))
     fig.add_trace(go.Bar(
-        x=frame["change_pct"], y=states, orientation="h", name="% change",
-        marker_color=change_colors, text=change_labels, textposition="outside",
-        textfont=dict(color=COLORS["ink"], size=11),
-        customdata=frame[["Before", "After", "change"]].to_numpy(),
-        hovertemplate="<b>%{y}</b><br>Before: %{customdata[0]:,}<br>"
-                      "After: %{customdata[1]:,}<br>Change: %{x:+.2f}% "
-                      "(%{customdata[2]:+,} records)<extra></extra>"), row=1, col=2)
-    fig.update_layout(barmode="group", legend=dict(orientation="h", y=1.14, x=0),
-                      margin=dict(l=12, r=48, t=88, b=18))
-    fig.update_xaxes(title="Station records", rangemode="tozero", row=1, col=1)
-    low = min(0.0, float(frame["change_pct"].min()))
-    high = max(0.0, float(frame["change_pct"].max()))
-    pad = max((high - low) * 0.22, 0.18)
-    fig.update_xaxes(title="Percent change", ticksuffix="%", range=[low - pad, high + pad],
-                     zeroline=True, zerolinecolor=COLORS["muted"], zerolinewidth=1.5,
-                     row=1, col=2)
-    fig.update_yaxes(title="State / UT", autorange="reversed", row=1, col=1)
-    fig.update_yaxes(showticklabels=False, row=1, col=2)
-    return finish_figure(fig, "Before and after by state · counts and change", 560)
+        x=frame["After"], y=y_after, base=0, width=0.95, orientation="h", name="After cleaning",
+        marker_color=COLORS["ocm"],
+        text=frame["After"].map(lambda n: f"{int(n):,}"), textposition="outside", cliponaxis=False,
+        customdata=frame["state"],
+        hovertemplate="<b>%{customdata}</b><br>After: %{x:,}<extra></extra>"))
+    # Legend swatches for the two change colours (the change trace is coloured per state).
+    for label, color in [("Records gained", COLORS["osm"]), ("Records lost", COLORS["bad"])]:
+        fig.add_trace(go.Bar(x=[None], y=[None], orientation="h", name=label, marker_color=color))
+    fig.update_layout(barmode="overlay", legend=dict(orientation="h", y=1.08, x=0),
+                      margin=dict(l=18, r=120, t=72, b=40))
+    fig.update_xaxes(title="Station records", showgrid=True, rangemode="tozero")
+    fig.update_yaxes(title="State / UT", autorange="reversed", showgrid=False, zeroline=False,
+                     tickmode="array", tickvals=(y_change).tolist(), ticktext=frame["state"].tolist())
+    return finish_figure(fig, "Before, change and after cleaning by state", 700)
 
 
 def make_record_totals():
@@ -1784,7 +1798,7 @@ GEOGRAPHY = page_wrap("Geographical Analysis", "Compare state-level coverage wit
     card("State station totals", "Buttons select Total (OCM + OSM), OCM, OSM, or Official. Color intensity uses one shared log scale; hover for exact counts.",
          "geo-state-map", state_map_initial, 610, wide=True),
     card("Geographic footprint", "Each bubble marks an approximate state centroid; bubble size shows combined stations and color shows coverage of official totals.",
-         "geo-state-geography", state_geography_initial, 540),
+         "geo-state-geography", state_geography_initial, 540, wide=True),
     card("Station density", "Warm colors show OCM, OSM, and combined point-density hotspots. PIB publishes state totals without station coordinates, so official counts are shown in the adjacent state map rather than represented as point locations.", "geo-density", make_density_map(), 560, wide=True),
 ])
 
@@ -1797,7 +1811,7 @@ COMPARISON = page_wrap("OCM vs OSM Comparison", "Spatial matching uses each OSM 
          "compare-ecdf", make_distance_ecdf(), 430, wide=True),
     card("OCM − OSM state gap", "Positive bars mean more OCM records; negative bars mean more OSM records.",
          "compare-state-gap", state_gap_initial, 520, wide=True),
-    card("Southern India by state", "OCM and OSM station counts for each southern state, sorted by combined volume.",
+    card("Southern India by state", "Official (PIB), OCM and OSM station counts for each southern state, sorted by combined volume. Use the buttons to isolate a series.",
          "compare-south", make_southern_comparison(), 400, wide=True),
     html.Div("A 100 m nearest-neighbour rule can match multiple OSM points to one OCM point. The overlap counts are reported separately for each source.",
              style={**WIDE_CARD_STYLE, "color": COLORS["muted"]}),
@@ -1826,8 +1840,8 @@ QUALITY = page_wrap("Data Quality Analysis", "Trace cleaning decisions, test whe
          "quality-level-power-lof", make_level_power_lof(), 500),
     card("Cleaning log", "Sankey groups affected records by source and cleaning step. Step counts may overlap; ribbon widths are not a sequential, conserved flow.",
          "quality-cleaning-log", make_cleaning_log(), 520, wide=True),
-    card("Before and after by state", "Side-by-side Before and After bars show counts; the adjacent panel shows percentage change in red or green.",
-         "quality-state-counts", make_before_after(), 650, wide=True),
+    card("Before and after by state", "For each state: the raw (before) count, the change block sitting between them (green = records gained, red = records lost) and the cleaned (after) count below. The change block spans exactly the gap between the two bar ends.",
+         "quality-state-counts", make_before_after(), 700, wide=True),
     card("Overall record totals",
          "Values above each bar pair show the raw-to-cleaned reduction and percent change.",
          "quality-record-totals", make_record_totals(), 430, wide=True),
@@ -1856,7 +1870,7 @@ INFRASTRUCTURE = page_wrap("Charging Infrastructure", "Power is derived from exp
     card("Power levels by source", "Pie slices show each source’s share in Level 1, Level 2 AC, DC fast, and not recorded categories. Use the chart buttons to switch OCM and OSM.",
          "infra-power-levels", make_power_levels(), 450, wide=True),
     card("Power completeness", "Missing OSM capacity values remain unrecorded; no values are imputed.",
-         "infra-power-completeness", complete_power_fig, 430),
+         "infra-power-completeness", complete_power_fig, 430, wide=True),
 ])
 
 TAB_ACCENT = COLORS["ocm"]
