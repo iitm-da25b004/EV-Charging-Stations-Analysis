@@ -1,0 +1,11 @@
+# Additional dependencies used by the analysis notebooks
+beautifulsoup4>=4.12,<5
+camelot-py>=0.10,<2
+matplotlib>=3.8,<4
+missingno>=0.5,<1
+rapidfuzz>=3.9,<4
+requests>=2.31,<3
+scipy>=1.13,<2
+seaborn>=0.13,<1
+statsmodels>=0.14,<1
+openpyxl>=3.1,<4
